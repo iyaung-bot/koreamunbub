@@ -629,6 +629,75 @@ input.err{border-color:var(--lose);box-shadow:0 0 0 3px rgba(178,58,46,.14)}
   *{animation-duration:.001s !important;transition-duration:.001s !important}
 }
 
+/* ═══════════ v3: 우리반 맞춤법 순위 · TTS · 학생 관리 · 실시간 동기화 ═══════════ */
+.rank-card{display:flex;flex-direction:column;gap:10px;background:linear-gradient(150deg,#FFFBF0 0%,#FFF7E4 55%,#FBF0D6 100%);border-color:#E9D7AE}
+.rank-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.rank-head h3{font-family:var(--ff-title);font-weight:400;font-size:19px;color:var(--gold-ink)}
+.rank-head-btns{display:flex;gap:6px;flex-wrap:wrap}
+.rank-head-btns .btn.on{background:var(--gold-soft);color:var(--gold-ink)}
+.rank-me{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;background:var(--burgundy);color:#fff;border-radius:16px;padding:11px 14px;box-shadow:0 4px 0 var(--burgundy-deep)}
+.rank-me-left{display:flex;align-items:center;gap:9px;min-width:0}
+.rank-me-rank{font-family:var(--ff-title);font-weight:400;font-size:22px;line-height:1;background:rgba(255,255,255,.18);border-radius:10px;padding:5px 9px;white-space:nowrap}
+.rank-me-name{font-weight:900;font-size:15.5px}
+.rank-me-name small{font-weight:700;font-size:11.5px;opacity:.85;margin-left:4px}
+.rank-me-right{display:flex;align-items:center;gap:6px;font-weight:800;font-size:13px;white-space:nowrap}
+.rank-me-right b{font-family:var(--ff-title);font-weight:400;font-size:26px;line-height:1}
+.rank-me-right .rank-grade{background:rgba(255,255,255,.18);color:#FFF7E6;padding:3px 8px;border-radius:999px;font-size:11.5px}
+.rank-me-break{font-size:11.5px;color:var(--gold-ink);background:rgba(255,255,255,.62);border:1px dashed #E2CDA2;border-radius:10px;padding:6px 9px;line-height:1.5;font-weight:700}
+.rank-list{display:flex;flex-direction:column;gap:6px}
+.rank-row{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:13px;background:var(--card);border:1px solid #EBDDC2;min-width:0}
+.rank-row.top1{border-color:#DDBB5E;background:linear-gradient(100deg,#FFFBEC,#FFF3D0)}
+.rank-row.top2{border-color:#CFC6B8;background:linear-gradient(100deg,#FFFDF8,#F2EEE7)}
+.rank-row.top3{border-color:#DFB593;background:linear-gradient(100deg,#FFF9F0,#F8E6D6)}
+.rank-row.me{outline:2px solid var(--burgundy);outline-offset:-1px}
+.rank-badge{width:30px;height:30px;border-radius:50%;background:var(--fill);color:var(--quiet);display:inline-flex;align-items:center;justify-content:center;font-weight:900;font-size:13px;flex-shrink:0}
+.rank-row.top1 .rank-badge,.rank-row.top2 .rank-badge,.rank-row.top3 .rank-badge{background:transparent;font-size:20px}
+.rank-name{flex:1;min-width:0;font-weight:900;font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rank-name small{font-size:11px;color:var(--quiet);font-weight:700;margin-left:5px}
+.rank-name em{font-style:normal;font-size:10.5px;background:var(--burgundy);color:#fff;border-radius:999px;padding:1px 6px;vertical-align:middle}
+.rank-grade{font-size:11px;font-weight:800;background:var(--gold-soft);color:var(--gold-ink);border-radius:999px;padding:3px 8px;white-space:nowrap}
+.rank-pts{font-size:13px;font-weight:800;color:var(--quiet);white-space:nowrap}
+.rank-pts b{font-family:var(--ff-title);font-weight:400;font-size:20px;color:var(--burgundy);margin-right:1px}
+.rank-more{width:100%}
+.rank-empty{padding:12px 4px}
+.rank-help{background:var(--card);border:1px solid #E9D7AE;border-radius:14px;padding:12px 13px;display:flex;flex-direction:column;gap:7px}
+.rank-help h4{font-size:13px;font-weight:900;color:var(--gold-ink)}
+.rank-help ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:#4A3A28;line-height:1.5}
+.rank-help b{color:var(--burgundy)}
+.rank-grades{display:flex;flex-wrap:wrap;gap:5px;font-size:11.5px;font-weight:800;color:var(--gold-ink)}
+.rank-grades span{background:var(--gold-soft);border-radius:999px;padding:3px 8px}
+.tts-row{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:2px}
+.tts-row .tts-btn{flex:1;min-width:120px;min-height:48px;font-size:14px}
+.tts-row .tts-blank{flex:0 1 auto;min-width:112px;border-width:2px}
+.h3-sub{font-size:11.5px;font-weight:700;color:var(--quiet);margin-left:5px}
+.sel-summary{font-size:12.5px;color:var(--quiet);font-weight:700;margin-top:7px;line-height:1.5}
+.sel-summary b{color:var(--burgundy)}
+.custom-count-wrap{margin-top:9px;max-width:280px}
+.sync-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 12px;box-shadow:0 2px 8px rgba(92,62,24,.05)}
+.sync-status{font-size:12.5px;font-weight:800;color:var(--quiet);line-height:1.5;flex:1;min-width:200px}
+.sync-status.ok{color:var(--teal-deep)}
+.sync-status.warn{color:#8E2A20}
+.sync-status.local{color:var(--quiet)}
+.sync-actions{display:flex;gap:6px;flex-wrap:wrap}
+.warn-inline{color:#8E2A20;font-weight:800}
+.rules-pre{margin:6px 0 0;background:var(--fill);border-radius:10px;padding:8px 10px;font-size:12px;line-height:1.5;overflow-x:auto;white-space:pre-wrap;word-break:break-all;font-family:ui-monospace,Menlo,Consolas,monospace}
+.roster-toolbar{display:flex;flex-direction:column;gap:10px}
+.roster-list{display:flex;flex-direction:column;gap:7px}
+.roster-row{display:flex;align-items:center;gap:9px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 11px;box-shadow:0 2px 8px rgba(92,62,24,.05);min-width:0}
+.roster-num{min-width:42px;text-align:center;font-weight:900;font-size:12.5px;color:var(--burgundy-deep);background:var(--burgundy-soft);border-radius:9px;padding:5px 6px;white-space:nowrap}
+.roster-name{flex:1;min-width:0;font-weight:900;font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.roster-name small{font-size:11px;color:var(--quiet);font-weight:700;margin-left:6px}
+.roster-pts{font-size:12px;font-weight:800;color:var(--quiet);white-space:nowrap}
+.roster-pts b{font-family:var(--ff-title);font-weight:400;font-size:18px;color:var(--burgundy);margin-right:1px}
+.roster-btns{display:flex;gap:4px;flex-shrink:0}
+.bulk-preview{background:var(--fill);border-radius:13px;padding:10px 11px;display:flex;flex-direction:column;gap:7px;min-height:44px}
+.bulk-sum{font-size:13px;font-weight:800;color:var(--ink)}
+.bulk-sum b{color:var(--burgundy);font-size:15px}
+.bulk-chips{display:flex;flex-wrap:wrap;gap:5px}
+@media (min-width:720px){
+  .roster-list{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+}
+
 </style>
 </head>
 <body>
@@ -680,7 +749,7 @@ input.err{border-color:var(--lose);box-shadow:0 0 0 3px rgba(178,58,46,.14)}
       </div>
 
       <div class="start-links">
-        <button class="btn ghost" id="btnOpenClassFromStart" type="button">🏫 우리반 시험 코드로 입장</button>
+        <button class="btn ghost" id="btnOpenClassFromStart" type="button">🏫 우리말 과거시험 코드로 입장</button>
         <button class="btn ghost" id="btnTeacherFromStart" type="button">👩‍🏫 교사용 대시보드</button>
       </div>
     </div>
@@ -693,7 +762,7 @@ input.err{border-color:var(--lose);box-shadow:0 0 0 3px rgba(178,58,46,.14)}
       <div class="tb-right">
         <button class="student-pill" id="btnStudentPill" type="button" title="학생 바꾸기">학생</button>
         <button class="sound-btn" id="btnSound" type="button" title="효과음 켜기/끄기" aria-label="효과음 켜기/끄기">🔊</button>
-        <button class="class-quick" id="btnClassQuick" type="button">🏫 우리반 시험</button>
+        <button class="class-quick" id="btnClassQuick" type="button">🏫 우리말 과거시험</button>
       </div>
     </header>
 
@@ -705,6 +774,7 @@ input.err{border-color:var(--lose);box-shadow:0 0 0 3px rgba(178,58,46,.14)}
             <h2>📚 배우기</h2>
             <button class="btn small teal" id="btnLearnLevelTest" type="button">🌟 실력 테스트 다시 보기</button>
           </div>
+          <div class="card rank-card" id="rankCard"></div>
           <div class="sejong-banner">
             <img id="learnSejongImg" alt="설명하는 세종대왕">
             <div class="sb-body">
@@ -728,7 +798,7 @@ input.err{border-color:var(--lose);box-shadow:0 0 0 3px rgba(178,58,46,.14)}
         <button class="btn ghost more-btn" id="btnLearnMore" type="button" hidden>더 보기</button>
       </section>
 
-      <!-- ② 퀴즈 (빈칸 퀴즈 · 쓰기 문제 · 우리반 시험) -->
+      <!-- ② 퀴즈 (빈칸 퀴즈 · 쓰기 문제 · 우리말 과거시험) -->
       <section class="tab" id="tab-quiz" hidden>
         <div class="tab-head">
           <h2>🎯 퀴즈</h2>
@@ -739,12 +809,18 @@ input.err{border-color:var(--lose);box-shadow:0 0 0 3px rgba(178,58,46,.14)}
         <div id="quizChoicePane" class="quiz-pane">
           <div class="card setup-card">
             <div class="setup-block">
-              <h3>1. 학년을 골라요</h3>
+              <h3>1. 학년을 골라요 <small class="h3-sub">여러 개 선택할 수 있어요</small></h3>
               <div id="quizGradeChips" class="chip-row"></div>
+              <div id="quizGradeSummary" class="sel-summary"></div>
             </div>
             <div class="setup-block">
               <h3>2. 몇 문제 풀까요?</h3>
               <div id="quizCountChips" class="chip-row"></div>
+              <div class="custom-count-wrap" id="quizCustomWrap" hidden>
+                <label class="field"><span>직접 입력할 문항 수</span>
+                  <input id="quizCustomCount" type="number" min="1" inputmode="numeric" value="12"></label>
+              </div>
+              <div id="quizPickSummary" class="sel-summary"></div>
             </div>
             <button class="btn primary big" id="btnStartQuiz" type="button">빈칸 퀴즈 시작!</button>
             <button class="btn teal" id="btnStartReviewChoice" type="button">📖 오답만 다시 풀기 (고르기)</button>
@@ -758,12 +834,18 @@ input.err{border-color:var(--lose);box-shadow:0 0 0 3px rgba(178,58,46,.14)}
         <div id="quizWritePane" class="quiz-pane" hidden>
           <div class="card setup-card">
             <div class="setup-block">
-              <h3>1. 학년을 골라요</h3>
+              <h3>1. 학년을 골라요 <small class="h3-sub">여러 개 선택할 수 있어요</small></h3>
               <div id="writeGradeChips" class="chip-row"></div>
+              <div id="writeGradeSummary" class="sel-summary"></div>
             </div>
             <div class="setup-block">
-              <h3>2. 몇 문제 쓸까요?</h3>
+              <h3>2. 몇 문제 풀까요?</h3>
               <div id="writeCountChips" class="chip-row"></div>
+              <div class="custom-count-wrap" id="writeCustomWrap" hidden>
+                <label class="field"><span>직접 입력할 문항 수</span>
+                  <input id="writeCustomCount" type="number" min="1" inputmode="numeric" value="12"></label>
+              </div>
+              <div id="writePickSummary" class="sel-summary"></div>
             </div>
             <button class="btn primary big" id="btnStartWrite" type="button">쓰기 문제 시작!</button>
             <button class="btn teal" id="btnStartReviewWrite" type="button">📖 오답만 다시 풀기 (쓰기)</button>
@@ -775,10 +857,10 @@ input.err{border-color:var(--lose);box-shadow:0 0 0 3px rgba(178,58,46,.14)}
         </div>
 
         <div class="card setup-card" id="classEntryCard">
-          <h3 class="ts-title">🏫 우리반 시험</h3>
+          <h3 class="ts-title">🏫 우리말 과거시험</h3>
           <p class="muted">선생님이 알려 준 <b>4자리 시험 코드</b>를 넣으면 우리 반 모두 같은 문제·순서로 함께 응시해요. 제출하면 선생님 대시보드에 자동으로 모여요.</p>
           <div class="code-row">
-            <input id="inExamCode" type="text" inputmode="numeric" maxlength="4" placeholder="0000" aria-label="우리반 시험 코드 4자리" autocomplete="off">
+            <input id="inExamCode" type="text" inputmode="numeric" maxlength="4" placeholder="0000" aria-label="우리말 과거시험 코드 4자리" autocomplete="off">
             <button class="btn primary" id="btnEnterExamCode" type="button">입장</button>
           </div>
           <div id="activeExamsList" class="active-exams"></div>
@@ -831,12 +913,20 @@ input.err{border-color:var(--lose);box-shadow:0 0 0 3px rgba(178,58,46,.14)}
           <div class="seg-row teacher-subnav" id="teacherSubnav">
             <button type="button" data-ts="records">📊 기록</button>
             <button type="button" data-ts="wrong">❌ 자주 틀리는 단어</button>
-            <button type="button" data-ts="exams">🏫 우리반 시험</button>
+            <button type="button" data-ts="students">👥 학생 관리</button>
+            <button type="button" data-ts="exams">🏫 우리말 과거시험</button>
             <button type="button" data-ts="settings">⚙️ 설정</button>
           </div>
 
           <!-- 교사: 기록 -->
           <div id="ts-records" class="ts-pane">
+            <div class="sync-bar" id="recSyncBar">
+              <div id="recSyncStatus" class="sync-status">☁ 실시간 동기화 확인 중…</div>
+              <div class="sync-actions">
+                <button class="btn small ghost" id="btnRecRefresh" type="button">🔄 새로고침</button>
+                <button class="btn small teal" id="btnBulkRoster" type="button">📋 학생 명단 일괄 등록</button>
+              </div>
+            </div>
             <div class="kpi-grid" id="kpiGrid"></div>
             <div class="card top5-card" id="top5Card"></div>
             <div class="card toolbar-card">
@@ -855,26 +945,40 @@ input.err{border-color:var(--lose);box-shadow:0 0 0 3px rgba(178,58,46,.14)}
             </div>
           </div>
 
+          <!-- 교사: 학생 관리 -->
+          <div id="ts-students" class="ts-pane" hidden>
+            <div class="card roster-toolbar">
+              <h3 class="ts-title">👥 학생 관리</h3>
+              <p class="muted">우리 반 학생 명단이에요. 엑셀·구글시트에서 복사한 <b>번호·이름</b> 명단을 한 번에 붙여넣거나 CSV 파일로 올려 등록할 수 있어요. 등록한 학생은 다른 기기에서 로그인해도 같은 학생으로 이어져요.</p>
+              <div class="inline-row">
+                <button class="btn primary" id="btnBulkRoster2" type="button">📋 학생 명단 일괄 등록</button>
+                <button class="btn ghost" id="btnRefreshRoster" type="button">🔄 새로고침</button>
+              </div>
+              <div id="rosterSummary" class="muted"></div>
+            </div>
+            <div id="rosterList" class="roster-list"></div>
+          </div>
+
           <!-- 교사: 자주 틀리는 단어 -->
           <div id="ts-wrong" class="ts-pane" hidden>
             <div class="card wrong-toolbar">
               <h3 class="ts-title">❌ 자주 틀리는 단어 집중 분석</h3>
-              <p class="muted">학생들이 실제로 적은 오답과 틀린 학생 이름까지 모아 보여 줘요. 이 단어들로 우리반 재시험도 한 번에 만들 수 있어요!</p>
+              <p class="muted">학생들이 실제로 적은 오답과 틀린 학생 이름까지 모아 보여 줘요. 이 단어들로 우리말 과거시험 재시험도 한 번에 만들 수 있어요!</p>
               <div id="wrongGradeChips" class="chip-row"></div>
-              <select id="wrongExamFilter" aria-label="우리반 시험별 필터"></select>
+              <select id="wrongExamFilter" aria-label="우리말 과거시험별 필터"></select>
               <div id="wrongSummary" class="wrong-summary"></div>
-              <button class="btn primary big" id="btnRetestWrong" type="button">🔁 이 단어들로 우리반 재시험 만들기</button>
+              <button class="btn primary big" id="btnRetestWrong" type="button">🔁 이 단어들로 우리말 과거시험 재시험 만들기</button>
             </div>
             <div id="wrongWordList" class="wrong-word-list"></div>
           </div>
 
-          <!-- 교사: 우리반 시험 -->
+          <!-- 교사: 우리말 과거시험 -->
           <div id="ts-exams" class="ts-pane" hidden>
             <div class="card exam-builder">
-              <h3>🏫 우리반 맞춤법 시험 만들기</h3>
+              <h3>🏫 우리말 과거시험 만들기</h3>
               <div class="field">
                 <span>시험 제목</span>
-                <input id="exTitle" type="text" maxlength="40" placeholder="예: 12월 4주차 2학년 1반 맞춤법 시험" autocomplete="off">
+                <input id="exTitle" type="text" maxlength="40" placeholder="예: 12월 4주차 2학년 1반 우리말 과거시험" autocomplete="off">
               </div>
               <div class="form-grid">
                 <label class="field"><span>대상 학년</span>
@@ -885,17 +989,20 @@ input.err{border-color:var(--lose);box-shadow:0 0 0 3px rgba(178,58,46,.14)}
                   </select>
                 </label>
                 <label class="field"><span>방식</span>
-                  <select id="exMode"><option value="write">✍️ 직접 쓰기</option><option value="choice">🎯 빈칸 고르기</option></select>
+                  <select id="exMode"><option value="choice">📝 빈칸 고르기</option><option value="write">✍️ 직접 쓰기</option><option value="mixed">🔀 혼합 (빈칸 + 쓰기)</option></select>
                 </label>
                 <label class="field"><span>문항 수</span>
                   <select id="exCount"><option value="5">5문제</option><option value="10">10문제</option><option value="15">15문제</option><option value="custom">직접 입력</option></select>
                 </label>
                 <label class="field"><span>제한 시간</span>
-                  <select id="exTime"><option value="0">없음</option><option value="5">5분</option><option value="10">10분</option><option value="15">15분</option></select>
+                  <select id="exTime"><option value="0">없음</option><option value="5">5분</option><option value="10">10분</option><option value="15">15분</option><option value="custom">직접 입력</option></select>
                 </label>
               </div>
               <div class="field" id="exCustomWrap" hidden><span>직접 입력할 문항 수 (1~20)</span>
                 <input id="exCustomCount" type="number" min="1" max="20" value="8" inputmode="numeric">
+              </div>
+              <div class="field" id="exCustomTimeWrap" hidden><span>직접 입력할 제한 시간 (분, 1~120)</span>
+                <input id="exCustomTime" type="number" min="1" max="120" value="10" inputmode="numeric">
               </div>
               <div class="seg-row" id="exSourceTabs">
                 <button type="button" data-src="random" class="on">① 학년 랜덤</button>
@@ -903,7 +1010,7 @@ input.err{border-color:var(--lose);box-shadow:0 0 0 3px rgba(178,58,46,.14)}
                 <button type="button" data-src="auto">③ 자주 틀리는 단어 자동 채우기</button>
               </div>
               <div id="exSourcePanel" class="src-panel"></div>
-              <button class="btn primary big" id="btnCreateExam" type="button">시험 만들기 → 코드 발급</button>
+              <button class="btn primary big" id="btnCreateExam" type="button">우리말 과거시험 만들기 → 코드 발급</button>
             </div>
             <div id="examList" class="exam-list"></div>
           </div>
@@ -936,6 +1043,7 @@ input.err{border-color:var(--lose);box-shadow:0 0 0 3px rgba(178,58,46,.14)}
                 <button class="btn teal" id="btnSaveFb" type="button">저장</button>
               </div>
               <div id="fbStatus" class="muted"></div>
+              <div id="fbRulesHint" class="muted"></div>
             </div>
             <div class="card settings-card">
               <h3>💾 백업 · 복원</h3>
@@ -1019,6 +1127,7 @@ function esc(s) {
     .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 }
 function norm(s) { return String(s == null ? '' : s).replace(/\u00a0/g, ' ').trim().replace(/\s+/g, ' '); }
+function normNum(v) { var d = String(v == null ? '' : v).replace(/[^0-9]/g, ''); return d.replace(/^0+(?=\d)/, ''); }
 function nowIso() { return new Date().toISOString(); }
 function pad2(n) { return (n < 10 ? '0' : '') + n; }
 function fmtDateTime(iso) {
@@ -1114,7 +1223,10 @@ let modalConfirmCb = null;
 let toastTimer = null;
 
 let learnGrade = 'all', learnStatus = 'all', learnQuery = '', learnLimit = 20, tipIdx = 0;
-let quizGrade = null, quizCount = 10, writeGrade = null, writeCount = 10;
+let quizGrades = null, writeGrades = null;               // 선택된 학년 배열 (복수 선택)
+let quizCountSel = '10', quizCustom = 12;               // '5'|'10'|'15'|'all'|'custom'
+let writeCountSel = '10', writeCustom = 12;
+let rankExpanded = false, rankHelpOpen = false;
 let quizMode = 'choice';
 let bookStatus = 'all', bookGrade = 'all';
 let recClass = 'all', recStudent = 'all', recGrade = 'all', recMode = 'all';
@@ -1191,15 +1303,19 @@ function uiConfirm(title, msg, okLabel, cb, cancelLabel) {
 function normClassCode(v) { return String(v == null ? '' : v).replace(/[^0-9]/g, '').slice(0, 4); }
 function clsCode() { return normClassCode(settings.classCode) || DEFAULT_CLASS; }
 function classOf(obj) { return (obj && obj.classCode) ? String(obj.classCode) : DEFAULT_CLASS; }
-function studentKey(name, num, grade) { return 'g' + grade + '|' + (norm(num) || '0') + '|' + norm(name); }
+/* studentKey: 학년 + 번호(숫자만) + 이름(앞뒤·중복 공백 정리)으로 만들어 어느 기기에서 로그인해도 같은 학생으로 묶여요 */
+function studentKey(name, num, grade) {
+  return 'g' + (Number(grade) || 0) + '|' + (normNum(num) || '0') + '|' + norm(name);
+}
 function touchStudent(name, num, grade, classCode) {
-  var nm = norm(name), nu = norm(num).replace(/[^0-9]/g, ''), gr = Number(grade);
+  var nm = norm(name), nu = normNum(num), gr = Number(grade);
   var cc = normClassCode(classCode);
   var key = studentKey(nm, nu, gr);
   var st = students.find(function (s) { return s.key === key; });
   if (!st) { st = { key: key, name: nm, num: nu, grade: gr, classCode: cc || clsCode(), lastSeen: nowIso() }; students.push(st); }
   else { st.name = nm; st.num = nu; st.grade = gr; if (cc) st.classCode = cc; st.lastSeen = nowIso(); }
   save(LS.students, students);
+  syncStudentDoc(st);
   return st;
 }
 function setCurrent(st) {
@@ -1209,6 +1325,292 @@ function setCurrent(st) {
 function latestLevelTest(sk) {
   var arr = levelTests[sk] || [];
   return arr.length ? arr[arr.length - 1] : null;
+}
+
+/* ═══════════════ 우리반 맞춤법 순위: 점수 변환 & 실시간 동기화 ═══════════════ */
+/* 배우기 완료 +5/쌍 · 빈칸 퀴즈 정답 +10/문항 · 쓰기 정답 +20/문항(초성 힌트 사용 시 +12)
+   · 오답 단어장 졸업 +15/낱말 · 우리말 과거시험 응시 +20 + 점수×1 · 실력 테스트 참여 +50 */
+function computeStudentPoints(sk) {
+  var doneCount = Object.keys(doneMap[sk] || {}).length;
+  var choiceCorrect = 0, writeCorrect = 0, hintCorrect = 0, examCount = 0, examPts = 0;
+  (records || []).forEach(function (rec) {
+    if (!rec || rec.studentKey !== sk) return;
+    if (rec.mode === 'choice') {
+      choiceCorrect += (Number(rec.correct) || 0);
+    } else if (rec.mode === 'write') {
+      var c = Number(rec.correct) || 0;
+      var hc = (rec.hintCorrect != null) ? (Number(rec.hintCorrect) || 0) : Math.min(Number(rec.hints) || 0, c);
+      writeCorrect += c;
+      hintCorrect += Math.min(Math.max(hc, 0), c);
+    } else if (rec.mode === 'class') {
+      examCount += 1;
+      examPts += 20 + (Number(rec.score) || 0);
+    }
+  });
+  var gradCount = 0;
+  var wb = wrongbook[sk] || {};
+  Object.keys(wb).forEach(function (k) { if (wb[k] && wb[k].status === 'graduated') gradCount++; });
+  var ltArr = levelTests[sk] || [];
+  var levelScore = 0, levelCount = ltArr.length;
+  ltArr.forEach(function (lt) { if ((Number(lt.score) || 0) > levelScore) levelScore = Number(lt.score) || 0; });
+  if (!levelCount) {
+    (records || []).forEach(function (rec) {
+      if (rec && rec.studentKey === sk && rec.mode === 'level-test') {
+        levelCount++;
+        if ((Number(rec.score) || 0) > levelScore) levelScore = Number(rec.score) || 0;
+      }
+    });
+  }
+  var learnedPts = doneCount * 5;
+  var choicePts = choiceCorrect * 10;
+  var writePts = writeCorrect * 20 - hintCorrect * 8; // 힌트 쓰고 맞힌 문항은 +20 대신 +12
+  var gradPts = gradCount * 15;
+  var levelPts = levelCount ? 50 : 0;
+  var total = learnedPts + choicePts + writePts + gradPts + examPts + levelPts;
+  return {
+    points: total, learnedCount: doneCount, quizCorrect: choiceCorrect, writeCorrect: writeCorrect,
+    graduatedCount: gradCount, examCount: examCount, levelScore: levelScore,
+    learnedPts: learnedPts, choicePts: choicePts, writePts: writePts, gradPts: gradPts, examPts: examPts, levelPts: levelPts,
+    hintCorrect: hintCorrect, levelTaken: levelCount > 0
+  };
+}
+function rankGradeTitle(pts) {
+  if (pts >= 700) return { icon: '👑', title: '어전 장원급제' };
+  if (pts >= 300) return { icon: '📜', title: '지혜로운 선비' };
+  if (pts >= 100) return { icon: '✏️', title: '집현전 견습생' };
+  return { icon: '🌱', title: '한글 새싹' };
+}
+function studentPointsFields(st) {
+  var p = computeStudentPoints(st.key);
+  var prev = Number(st.points) || 0;
+  if (prev > p.points) { // 다른 기기에서 받아온 더 높은 점수는 유지
+    p.points = prev;
+    p.learnedCount = Math.max(p.learnedCount, Number(st.learnedCount) || 0);
+    p.quizCorrect = Math.max(p.quizCorrect, Number(st.quizCorrect) || 0);
+    p.writeCorrect = Math.max(p.writeCorrect, Number(st.writeCorrect) || 0);
+    p.graduatedCount = Math.max(p.graduatedCount, Number(st.graduatedCount) || 0);
+    p.examCount = Math.max(p.examCount, Number(st.examCount) || 0);
+    p.levelScore = Math.max(p.levelScore, Number(st.levelScore) || 0);
+  }
+  return p;
+}
+function syncStudentDoc(st) {
+  if (!st || !st.key) return null;
+  var p = studentPointsFields(st);
+  st.points = p.points; st.learnedCount = p.learnedCount; st.quizCorrect = p.quizCorrect;
+  st.writeCorrect = p.writeCorrect; st.graduatedCount = p.graduatedCount; st.examCount = p.examCount; st.levelScore = p.levelScore;
+  save(LS.students, students);
+  if (current && current.key === st.key) {
+    current.points = st.points; current.learnedCount = st.learnedCount; current.quizCorrect = st.quizCorrect;
+    current.writeCorrect = st.writeCorrect; current.graduatedCount = st.graduatedCount; current.examCount = st.examCount; current.levelScore = st.levelScore;
+  }
+  putCloudStudent(st);
+  return p;
+}
+function refreshStudentPoints(sk) {
+  var st = students.find(function (s) { return s.key === sk; });
+  if (!st) return null;
+  return syncStudentDoc(st);
+}
+
+/* ── 실시간 동기화: c_students / c_records (항목별 키로 PUT — 배열 통째 PUT 금지) ── */
+var cloudSyncState = { ok: null, at: 0, err: '' };
+var cloudSyncBusy = false, cloudSyncAt = 0;
+var cloudStudentsSyncing = false, cloudStudentsAt = 0;
+function classCodeOfStudent(s) { return normClassCode(s && s.classCode) || clsCode(); }
+function studentDocOf(st) {
+  return {
+    key: st.key, num: st.num || '', name: st.name, grade: Number(st.grade),
+    classCode: classCodeOfStudent(st), lastSeenAt: st.lastSeen || nowIso(),
+    points: Number(st.points) || 0, learnedCount: Number(st.learnedCount) || 0,
+    quizCorrect: Number(st.quizCorrect) || 0, writeCorrect: Number(st.writeCorrect) || 0,
+    graduatedCount: Number(st.graduatedCount) || 0, examCount: Number(st.examCount) || 0,
+    levelScore: Number(st.levelScore) || 0
+  };
+}
+function putCloudStudent(st) {
+  if (!fbBase() || !st || !st.key) return Promise.resolve({ ok: false, skipped: true });
+  var cc = classCodeOfStudent(st);
+  return fbReq('c_students/' + cc + '/' + encodeURIComponent(st.key), 'PUT', studentDocOf(st));
+}
+function deleteCloudStudent(cc, key) {
+  if (!fbBase()) return Promise.resolve({ ok: false, skipped: true });
+  return fbReq('c_students/' + (normClassCode(cc) || clsCode()) + '/' + encodeURIComponent(key), 'DELETE');
+}
+function putCloudRecord(rec) {
+  if (!fbBase() || !rec || !rec.id) return Promise.resolve({ ok: false, skipped: true });
+  return fbReq('c_records/' + classOf(rec) + '/' + encodeURIComponent(rec.id), 'PUT', rec);
+}
+function deleteCloudRecord(rec) {
+  if (!fbBase() || !rec || !rec.id) return Promise.resolve({ ok: false, skipped: true });
+  return fbReq('c_records/' + classOf(rec) + '/' + encodeURIComponent(rec.id), 'DELETE');
+}
+function mergeCloudStudents(map) {
+  if (!map || typeof map !== 'object') return false;
+  var changed = false;
+  Object.keys(map).forEach(function (k) {
+    var d = map[k];
+    if (!d || typeof d !== 'object' || !norm(d.name)) return;
+    var key = d.key || k;
+    var st = students.find(function (s) { return s.key === key; });
+    if (!st) {
+      st = {
+        key: key, name: norm(d.name), num: normNum(d.num), grade: Number(d.grade) || 0,
+        classCode: normClassCode(d.classCode) || clsCode(), lastSeen: d.lastSeenAt || nowIso(), cloud: true
+      };
+      students.push(st); changed = true;
+    }
+    if (d.lastSeenAt && String(d.lastSeenAt) > String(st.lastSeen || '')) { st.lastSeen = d.lastSeenAt; changed = true; }
+    ['points', 'levelScore', 'learnedCount', 'quizCorrect', 'writeCorrect', 'graduatedCount', 'examCount'].forEach(function (f) {
+      var v = Number(d[f]) || 0;
+      if (v > (Number(st[f]) || 0)) { st[f] = v; changed = true; }
+    });
+    if (!st.classCode && d.classCode) { st.classCode = d.classCode; changed = true; }
+    if (!st.num && d.num) { st.num = normNum(d.num); changed = true; }
+    if (!st.grade && d.grade) { st.grade = Number(d.grade); changed = true; }
+  });
+  if (changed) save(LS.students, students);
+  return changed;
+}
+function mergeCloudRecords(map) {
+  if (!map || typeof map !== 'object') return false;
+  var ids = {};
+  records.forEach(function (r) { if (r && r.id) ids[r.id] = true; });
+  var changed = false;
+  Object.keys(map).forEach(function (id) {
+    var r = map[id];
+    if (!r || typeof r !== 'object' || !r.id) return;
+    if (!ids[r.id]) { records.push(r); ids[r.id] = true; changed = true; }
+  });
+  if (changed) {
+    records.sort(function (a, b) { return String(b.date || '').localeCompare(String(a.date || '')); });
+    if (records.length > 3000) records.length = 3000;
+    save(LS.records, records);
+  }
+  return changed;
+}
+async function syncClassCloud(opts) {
+  if (!fbBase()) return false;
+  var force = !!(opts && opts.force);
+  var now = Date.now();
+  if (cloudSyncBusy) return false;
+  if (!force && now - cloudSyncAt < 3000) return false;
+  cloudSyncBusy = true; cloudSyncAt = now;
+  var cc = clsCode();
+  try {
+    var rs = await Promise.all([
+      fbReq('c_students/' + cc, 'GET'),
+      fbReq('c_records/' + cc, 'GET')
+    ]);
+    var rS = rs[0] || {}, rR = rs[1] || {};
+    if (!rS.ok && !rR.ok) {
+      cloudSyncState = { ok: false, at: Date.now(), err: String(rS.status || rR.status || 'error') };
+      return false;
+    }
+    cloudSyncState = { ok: !!(rS.ok && rR.ok), at: Date.now(), err: !rS.ok ? 'c_students' : (!rR.ok ? 'c_records' : '') };
+    var changed = false;
+    if (rS.ok) changed = mergeCloudStudents(rS.data) || changed;
+    if (rR.ok) changed = mergeCloudRecords(rR.data) || changed;
+    return changed;
+  } catch (e) {
+    cloudSyncState = { ok: false, at: Date.now(), err: String(e) };
+    return false;
+  } finally { cloudSyncBusy = false; }
+}
+async function syncClassStudentsFromCloud(force) {
+  if (!fbBase()) return false;
+  var now = Date.now();
+  if (cloudStudentsSyncing) return false;
+  if (!force && now - cloudStudentsAt < 5000) return false;
+  cloudStudentsSyncing = true; cloudStudentsAt = now;
+  try {
+    var r = await fbReq('c_students/' + clsCode(), 'GET');
+    if (!r || !r.ok) return false;
+    return mergeCloudStudents(r.data);
+  } catch (e) { return false; }
+  finally { cloudStudentsSyncing = false; }
+}
+function rankEntries() {
+  var cc = clsCode();
+  var map = {};
+  students.forEach(function (s) { if (classCodeOfStudent(s) === cc) map[s.key] = s; });
+  records.forEach(function (r) {
+    if (!r || !r.studentKey) return;
+    if (classOf(r) === cc && !map[r.studentKey]) map[r.studentKey] = { key: r.studentKey, name: r.name, grade: r.grade, num: r.num, classCode: cc, points: 0 };
+  });
+  if (current && current.key && !map[current.key] && classCodeOfStudent(current) === cc) map[current.key] = current;
+  var myPts = current ? computeStudentPoints(current.key).points : 0;
+  var list = Object.keys(map).map(function (k) {
+    var s = map[k];
+    var isMe = !!(current && current.key === s.key);
+    return { key: s.key, name: s.name, grade: Number(s.grade) || 0, num: s.num || '', points: Math.max(Number(s.points) || 0, isMe ? myPts : 0), isMe: isMe };
+  });
+  list.sort(function (a, b) { return b.points - a.points || String(a.name).localeCompare(String(b.name)); });
+  return list;
+}
+function rankRowHTML(e, rank) {
+  var medal = rank === 1 ? '🥇' : rank === 2 ? '🥈' : rank === 3 ? '🥉' : String(rank);
+  var gt = rankGradeTitle(e.points);
+  return '<div class="rank-row' + (rank <= 3 ? ' top' + rank : '') + (e.isMe ? ' me' : '') + '">' +
+    '<span class="rank-badge">' + medal + '</span>' +
+    '<span class="rank-name">' + esc(e.name) + (e.isMe ? ' <em>나</em>' : '') +
+      '<small>' + gradeLabel(e.grade) + (e.num ? ' ' + esc(e.num) + '번' : '') + '</small></span>' +
+    '<span class="rank-grade">' + gt.icon + ' ' + gt.title + '</span>' +
+    '<span class="rank-pts"><b>' + e.points + '</b>점</span>' +
+  '</div>';
+}
+function renderRankCard() {
+  var box = $('#rankCard');
+  if (!box) return;
+  if (!current) { box.hidden = true; return; }
+  box.hidden = false;
+  var list = rankEntries();
+  var myIdx = -1;
+  list.forEach(function (e, i) { if (e.isMe) myIdx = i; });
+  var me = myIdx >= 0 ? list[myIdx] : null;
+  var myPts = computeStudentPoints(current.key);
+  var gt = rankGradeTitle(me ? me.points : myPts.points);
+  var html = '<div class="rank-head"><h3>🏆 우리반 맞춤법 순위</h3>' +
+    '<div class="rank-head-btns">' +
+      '<button class="btn tiny ghost' + (rankHelpOpen ? ' on' : '') + '" type="button" data-rank="help" aria-expanded="' + (rankHelpOpen ? 'true' : 'false') + '">? 점수 기준</button>' +
+      '<button class="btn tiny ghost" type="button" data-rank="toggle">' + (rankExpanded ? '접기 ▴' : '펼치기 ▾') + '</button>' +
+    '</div></div>';
+  if (me) {
+    html += '<div class="rank-me">' +
+      '<div class="rank-me-left"><span class="rank-me-rank">' + (myIdx + 1) + '위</span>' +
+      '<span class="rank-me-name">' + esc(me.name) + ' <small>' + gradeLabel(me.grade) + (me.num ? ' ' + esc(me.num) + '번' : '') + '</small></span></div>' +
+      '<div class="rank-me-right"><b>' + me.points + '</b>점 <span class="rank-grade">' + gt.icon + ' ' + gt.title + '</span></div>' +
+    '</div>' +
+    '<div class="rank-me-break">내 점수 내역: 📚 배우기 ' + myPts.learnedPts + ' · 📝 빈칸 ' + myPts.choicePts + ' · ✍️ 쓰기 ' + myPts.writePts + ' · 🎓 졸업 ' + myPts.gradPts + ' · 🏫 과거시험 ' + myPts.examPts + ' · 🌟 실력테스트 ' + myPts.levelPts + '점</div>';
+  }
+  if (!list.length) {
+    html += '<div class="rank-empty muted">아직 우리 반 순위가 없어요. 첫 번째로 문제를 풀어 순위를 올려 보세요!</div>';
+  } else {
+    var show = rankExpanded ? list : list.slice(0, 3);
+    if (!rankExpanded && me && myIdx >= 3) show = show.concat([me]);
+    html += '<div class="rank-list">' + show.map(function (e) { return rankRowHTML(e, list.indexOf(e) + 1); }).join('') + '</div>';
+    if (list.length > 3) {
+      html += '<button class="btn ghost small rank-more" type="button" data-rank="toggle">' +
+        (rankExpanded ? '접기 ▴' : '전체 순위 보기 (' + list.length + '명) ▾') + '</button>';
+    }
+  }
+  if (rankHelpOpen) {
+    html += '<div class="rank-help">' +
+      '<h4>점수 변환 기준</h4>' +
+      '<ul>' +
+        '<li>📚 배우기 완료(<b>공부했어요</b>): 1쌍당 <b>+5점</b></li>' +
+        '<li>📝 빈칸 퀴즈 정답: 1문항당 <b>+10점</b></li>' +
+        '<li>✍️ 쓰기 문제 정답: 1문항당 <b>+20점</b> (초성 힌트 사용 시 <b>+12점</b>)</li>' +
+        '<li>🎓 오답 단어장 졸업(연속 2회 맞힘): 1낱말당 <b>+15점</b></li>' +
+        '<li>🏫 우리말 과거시험 응시: 참여 <b>+20점</b> + 획득 점수(100점 만점) <b>×1점</b></li>' +
+        '<li>🌟 실력 테스트 참여: <b>+50점</b> (처음 참여·최고 기록 기준 한 번)</li>' +
+      '</ul>' +
+      '<h4>호칭</h4>' +
+      '<div class="rank-grades"><span>🌱 한글 새싹 (0~99점)</span><span>✏️ 집현전 견습생 (100~299점)</span><span>📜 지혜로운 선비 (300~699점)</span><span>👑 어전 장원급제 (700점~)</span></div>' +
+      '<p class="muted">점수는 우리 반 친구들의 기록과 함께 실시간으로 모여요. 같은 반(반 코드 ' + esc(clsCode()) + ') 친구들과 겨루는 순위예요.</p>' +
+    '</div>';
+  }
+  box.innerHTML = html;
 }
 function renderHeader() {
   var pill = $('#btnStudentPill');
@@ -1298,6 +1700,7 @@ function ensureStartStudent(needGrade) {
 }
 function enterApp(st, tab) {
   setCurrent(st);
+  quizGrades = null; writeGrades = null;
   $('#screenStart').hidden = true;
   $('#shell').hidden = false;
   renderHeader();
@@ -1344,8 +1747,10 @@ function renderLearn() {
   var si = $('#learnSearch');
   if (si.value !== learnQuery) si.value = learnQuery;
   $('#learnTip').textContent = SEJONG_TIPS[tipIdx % SEJONG_TIPS.length];
+  renderRankCard();
   renderLearnChips();
   renderLearnList();
+  syncClassStudentsFromCloud().then(function (changed) { if (changed && curTab === 'learn') renderRankCard(); });
 }
 function renderLearnChips() {
   var gradeList = [{ value: 'all', label: '전체', count: ITEMS.length }];
@@ -1405,8 +1810,7 @@ function renderLearnList() {
 
 /* ═══════════════ ② 퀴즈 (빈칸 퀴즈 · 쓰기 문제) ═══════════════ */
 function renderQuizSetup() {
-  if (quizGrade == null) quizGrade = current ? current.grade : 1;
-  if (writeGrade == null) writeGrade = current ? current.grade : 1;
+  initQuizGrades();
   setSeg($('#quizModeSeg'), [
     { value: 'choice', label: '📝 빈칸 퀴즈' },
     { value: 'write', label: '✍️ 쓰기 문제' }
@@ -1422,12 +1826,102 @@ function switchQuizMode(m) {
   quizMode = (m === 'write') ? 'write' : 'choice';
   renderQuizSetup();
 }
+function initQuizGrades() {
+  var g0 = current ? Number(current.grade) || 1 : 1;
+  if (!quizGrades || !quizGrades.length) quizGrades = [g0];
+  if (!writeGrades || !writeGrades.length) writeGrades = [g0];
+}
+function poolForGrades(grades) {
+  var set = {};
+  (grades || []).forEach(function (g) { set[Number(g)] = true; });
+  return ITEMS.filter(function (i) { return set[i.grade]; });
+}
+function gradesSummaryLabel(grades) {
+  var arr = (grades || []).slice().sort(function (a, b) { return a - b; });
+  if (arr.length === 6) return '전체 (1~6학년)';
+  return arr.map(function (g) { return GRADE_NAMES[g] || (g + '학년'); }).join('·');
+}
+function toggleGradeMulti(selected, val) {
+  if (val === 'all') return [1, 2, 3, 4, 5, 6];
+  var g = Number(val);
+  var arr = (selected || []).slice();
+  var i = arr.indexOf(g);
+  if (i === -1) arr.push(g); else arr.splice(i, 1);
+  if (!arr.length) { toast('학년은 하나 이상 골라 주세요.'); arr = [g]; }
+  arr.sort(function (a, b) { return a - b; });
+  return arr;
+}
+function renderGradeChipsMulti(container, selected, onPick) {
+  if (!container) return;
+  var allOn = selected.length === 6;
+  var list = [{ value: 'all', label: '전체', count: ITEMS.length }].concat([1, 2, 3, 4, 5, 6].map(function (g) {
+    return { value: String(g), label: GRADE_NAMES[g], count: ITEMS.filter(function (i) { return i.grade === g; }).length };
+  }));
+  container.innerHTML = list.map(function (o) {
+    var on = o.value === 'all' ? allOn : selected.indexOf(Number(o.value)) !== -1;
+    return '<button type="button" class="chip' + (on ? ' on' : '') + '" data-val="' + esc(o.value) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+      esc(o.label) + ' <span class="cnt">' + esc(o.count) + '</span></button>';
+  }).join('');
+  $$('.chip', container).forEach(function (b) {
+    b.addEventListener('click', function () { onPick(b.getAttribute('data-val')); });
+  });
+}
+function resolveCount(sel, custom, poolLen) {
+  if (!poolLen) return 0;
+  if (sel === 'all') return poolLen;
+  if (sel === 'custom') {
+    var n = parseInt(custom, 10);
+    if (isNaN(n)) n = 10;
+    return Math.max(1, Math.min(poolLen, n));
+  }
+  return Math.max(1, Math.min(poolLen, Number(sel) || 10));
+}
+function renderCountChips(containerSel, wrapSel, inputSel, sel, custom, poolLen, onPick, onCustom) {
+  var box = $(containerSel);
+  if (!box) return;
+  var opts = [
+    { value: '5', label: '5문제' }, { value: '10', label: '10문제' }, { value: '15', label: '15문제' },
+    { value: 'all', label: '전체', cnt: poolLen }, { value: 'custom', label: '직접 입력' }
+  ];
+  box.innerHTML = opts.map(function (o) {
+    return '<button type="button" class="chip' + (o.value === sel ? ' on' : '') + '" data-val="' + o.value + '">' +
+      esc(o.label) + (o.cnt != null ? ' <span class="cnt">' + o.cnt + '</span>' : '') + '</button>';
+  }).join('');
+  $$('.chip', box).forEach(function (b) {
+    b.addEventListener('click', function () { onPick(b.getAttribute('data-val')); });
+  });
+  var wrap = $(wrapSel), inp = $(inputSel);
+  if (wrap) wrap.hidden = (sel !== 'custom');
+  if (inp) {
+    var clampv = Math.max(1, Math.min(Math.max(poolLen, 1), parseInt(custom, 10) || 10));
+    if (document.activeElement !== inp) inp.value = String(clampv);
+    inp.max = String(Math.max(poolLen, 1));
+    inp.oninput = function () { onCustom(inp.value, false); };
+    inp.onchange = function () { onCustom(inp.value, true); };
+  }
+}
+function setPickSummary(sel, grades, resolved, poolLen) {
+  var el = $(sel); if (!el) return;
+  el.innerHTML = '총 <b>' + poolLen + '</b>문제 중 <b>' + resolved + '</b>문제를 <b>랜덤</b>으로 출제해요 · ' + esc(gradesSummaryLabel(grades));
+}
 function renderChoiceSetup() {
-  setChips($('#quizGradeChips'),
-    [1, 2, 3, 4, 5, 6].map(function (g) { return { value: String(g), label: GRADE_NAMES[g], count: ITEMS.filter(function (i) { return i.grade === g; }).length }; }),
-    String(quizGrade), function (v) { quizGrade = Number(v); renderChoiceSetup(); });
-  setChips($('#quizCountChips'), [5, 10, 15].map(function (n) { return { value: String(n), label: n + '문제' }; }),
-    String(quizCount), function (v) { quizCount = Number(v); renderChoiceSetup(); });
+  initQuizGrades();
+  var pool = poolForGrades(quizGrades);
+  renderGradeChipsMulti($('#quizGradeChips'), quizGrades, function (v) { quizGrades = toggleGradeMulti(quizGrades, v); renderChoiceSetup(); });
+  var gs = $('#quizGradeSummary');
+  if (gs) gs.innerHTML = '<b>' + esc(gradesSummaryLabel(quizGrades)) + '</b> 선택됨 · 총 <b>' + pool.length + '</b>문제';
+  renderCountChips('#quizCountChips', '#quizCustomWrap', '#quizCustomCount', quizCountSel, quizCustom, pool.length,
+    function (v) { quizCountSel = v; renderChoiceSetup(); },
+    function (val, commit) {
+      quizCustom = parseInt(val, 10) || quizCustom;
+      if (commit) { quizCustom = Math.max(1, Math.min(pool.length || 1, quizCustom)); renderChoiceSetup(); return; }
+      var n = resolveCount('custom', quizCustom, pool.length);
+      setPickSummary('#quizPickSummary', quizGrades, n, pool.length);
+      var b = $('#btnStartQuiz'); if (b) b.textContent = '📝 빈칸 퀴즈 시작! · ' + n + '문제 (랜덤)';
+    });
+  setPickSummary('#quizPickSummary', quizGrades, resolveCount(quizCountSel, quizCustom, pool.length), pool.length);
+  var btn = $('#btnStartQuiz');
+  if (btn) btn.textContent = '📝 빈칸 퀴즈 시작! · ' + resolveCount(quizCountSel, quizCustom, pool.length) + '문제 (랜덤)';
   var rv = current ? getReviewItems(current.key).length : 0;
   var rb = $('#btnStartReviewChoice');
   rb.textContent = rv ? ('📖 오답만 다시 풀기 (고르기) · ' + rv + '개') : '📖 오답만 다시 풀기 (고르기) · 지금은 0개';
@@ -1447,15 +1941,19 @@ function getReviewItems(sk) {
 }
 function startQuiz() {
   if (!current) return;
-  var pool = ITEMS.filter(function (i) { return i.grade === quizGrade; });
-  var items = shuffled(pool).slice(0, Math.min(quizCount, pool.length));
-  openSession({ kind: 'quiz', mode: 'choice', items: items, title: GRADE_NAMES[quizGrade] + ' 빈칸 고르기 퀴즈', student: current });
+  initQuizGrades();
+  var pool = poolForGrades(quizGrades);
+  var n = resolveCount(quizCountSel, quizCustom, pool.length);
+  var items = shuffled(pool).slice(0, Math.min(n, pool.length)); // Fisher-Yates 랜덤 셔플
+  openSession({ kind: 'quiz', mode: 'choice', items: items, title: gradesSummaryLabel(quizGrades) + ' 빈칸 고르기 퀴즈', student: current });
 }
 function startWrite() {
   if (!current) return;
-  var pool = ITEMS.filter(function (i) { return i.grade === writeGrade; });
-  var items = shuffled(pool).slice(0, Math.min(writeCount, pool.length));
-  openSession({ kind: 'write', mode: 'write', items: items, title: GRADE_NAMES[writeGrade] + ' 쓰기 문제', student: current });
+  initQuizGrades();
+  var pool = poolForGrades(writeGrades);
+  var n = resolveCount(writeCountSel, writeCustom, pool.length);
+  var items = shuffled(pool).slice(0, Math.min(n, pool.length)); // Fisher-Yates 랜덤 셔플
+  openSession({ kind: 'write', mode: 'write', items: items, title: gradesSummaryLabel(writeGrades) + ' 쓰기 문제', student: current });
 }
 function startReview(mode) {
   if (!current) return;
@@ -1544,14 +2042,25 @@ function renderBook() {
   initFlipHeights();
 }
 
-/* ═══════════════ ④ 쓰기 문제 · 우리반 시험 입구 ═══════════════ */
+/* ═══════════════ ④ 쓰기 문제 · 우리말 과거시험 입구 ═══════════════ */
 function renderWriteSetup() {
-  if (writeGrade == null) writeGrade = current ? current.grade : 1;
-  setChips($('#writeGradeChips'),
-    [1, 2, 3, 4, 5, 6].map(function (g) { return { value: String(g), label: GRADE_NAMES[g], count: ITEMS.filter(function (i) { return i.grade === g; }).length }; }),
-    String(writeGrade), function (v) { writeGrade = Number(v); renderWriteSetup(); });
-  setChips($('#writeCountChips'), [5, 10, 15].map(function (n) { return { value: String(n), label: n + '문제' }; }),
-    String(writeCount), function (v) { writeCount = Number(v); renderWriteSetup(); });
+  initQuizGrades();
+  var pool = poolForGrades(writeGrades);
+  renderGradeChipsMulti($('#writeGradeChips'), writeGrades, function (v) { writeGrades = toggleGradeMulti(writeGrades, v); renderWriteSetup(); });
+  var gs = $('#writeGradeSummary');
+  if (gs) gs.innerHTML = '<b>' + esc(gradesSummaryLabel(writeGrades)) + '</b> 선택됨 · 총 <b>' + pool.length + '</b>문제';
+  renderCountChips('#writeCountChips', '#writeCustomWrap', '#writeCustomCount', writeCountSel, writeCustom, pool.length,
+    function (v) { writeCountSel = v; renderWriteSetup(); },
+    function (val, commit) {
+      writeCustom = parseInt(val, 10) || writeCustom;
+      if (commit) { writeCustom = Math.max(1, Math.min(pool.length || 1, writeCustom)); renderWriteSetup(); return; }
+      var n = resolveCount('custom', writeCustom, pool.length);
+      setPickSummary('#writePickSummary', writeGrades, n, pool.length);
+      var b = $('#btnStartWrite'); if (b) b.textContent = '✍️ 쓰기 문제 시작! · ' + n + '문제 (랜덤)';
+    });
+  setPickSummary('#writePickSummary', writeGrades, resolveCount(writeCountSel, writeCustom, pool.length), pool.length);
+  var btn = $('#btnStartWrite');
+  if (btn) btn.textContent = '✍️ 쓰기 문제 시작! · ' + resolveCount(writeCountSel, writeCustom, pool.length) + '문제 (랜덤)';
   var rv = current ? getReviewItems(current.key).length : 0;
   var rb = $('#btnStartReviewWrite');
   if (rb) {
@@ -1565,7 +2074,7 @@ function renderActiveExams() {
   var active = exams.filter(function (ex) { return ex.active !== false; })
     .slice().sort(function (a, b) { return String(b.createdAt || '').localeCompare(String(a.createdAt || '')); }).slice(0, 6);
   if (!active.length) {
-    box.innerHTML = '<p class="muted">지금 진행 중인 우리반 시험이 없어요. 선생님이 시험을 만들면 여기에 코드가 나타나요.</p>';
+    box.innerHTML = '<p class="muted">지금 진행 중인 우리말 과거시험이 없어요. 선생님이 시험을 만들면 여기에 코드가 나타나요.</p>';
     return;
   }
   box.innerHTML = active.map(function (ex) {
@@ -1573,20 +2082,78 @@ function renderActiveExams() {
     return '<div class="active-exam-row"><div class="aer-main">' +
       '<span class="aer-code">시험 코드 ' + esc(ex.code) + '</span>' +
       '<span class="aer-title">' + esc(ex.title) + '</span>' +
-      '<span class="aer-meta">' + gradeLabel(ex.grade) + ' · ' + (ex.mode === 'write' ? '✍️ 직접 쓰기' : '🎯 빈칸 고르기') + ' · ' + n + '문제' + (ex.timeLimit ? ' · ' + ex.timeLimit + '분' : '') + '</span>' +
+      '<span class="aer-meta">' + gradeLabel(ex.grade) + ' · ' + examModeLabel(ex.mode) + ' · ' + n + '문제' + (ex.timeLimit ? ' · ' + ex.timeLimit + '분' : '') + '</span>' +
       '</div><button class="btn small primary" type="button" data-enter-exam="' + esc(ex.code) + '">입장</button></div>';
   }).join('');
 }
 
-/* ═══════════════ 시험 엔진 (퀴즈 · 쓰기 · 오답복습 · 실력테스트 · 우리반 시험) ═══════════════ */
+/* ═══════════════ 시험 엔진 (퀴즈 · 쓰기 · 오답복습 · 실력테스트 · 우리말 과거시험) ═══════════════ */
+function normExamMode(m) { return m === 'write' ? 'write' : m === 'mixed' ? 'mixed' : 'choice'; }
+function examModeLabel(m) {
+  if (m === 'write') return '✍️ 직접 쓰기';
+  if (m === 'mixed') return '🔀 혼합 (빈칸+쓰기)';
+  return '📝 빈칸 고르기';
+}
+/* 혼합 시험: 문항 절반은 빈칸 고르기, 절반은 직접 쓰기 — 시험 만들 때 한 번 배정해 모든 학생이 같은 방식으로 풀어요 */
+function makeQmodes(count) {
+  var modes = [];
+  for (var i = 0; i < count; i++) modes.push(i % 2 === 0 ? 'choice' : 'write');
+  return shuffled(modes);
+}
+
+/* ── 문장 읽어주기 (TTS: window.speechSynthesis, ko-KR) ── */
+function ttsSupported() {
+  return typeof window !== 'undefined' && 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined';
+}
+function pickKoVoice() {
+  if (!ttsSupported()) return null;
+  try {
+    var vs = window.speechSynthesis.getVoices() || [];
+    for (var i = 0; i < vs.length; i++) { if (/^ko/i.test(String(vs[i].lang || ''))) return vs[i]; }
+    for (var j = 0; j < vs.length; j++) { if (/korean|한국/i.test(String(vs[j].name || ''))) return vs[j]; }
+  } catch (e) {}
+  return null;
+}
+function stopSpeak() { try { if (ttsSupported()) window.speechSynthesis.cancel(); } catch (e) {} }
+function speakText(text, rate) {
+  if (!ttsSupported()) { toast('이 기기는 읽어주기를 지원하지 않아요'); return false; }
+  try {
+    window.speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(String(text || ''));
+    u.lang = 'ko-KR';
+    u.rate = rate || 1;
+    u.pitch = 1;
+    var v = pickKoVoice();
+    if (v) u.voice = v;
+    u.onerror = function () { toast('이 기기에서는 읽어주기를 재생하지 못했어요. 한국어 음성 설정을 확인해 주세요.', 2600); };
+    window.speechSynthesis.speak(u);
+    return true;
+  } catch (e) { toast('이 기기는 읽어주기를 지원하지 않아요'); return false; }
+}
+function sentenceForTts(item, blankOut) {
+  var s = String(item.sentence || '').replace(/\u00a0/g, ' ');
+  if (blankOut) return s.replace(/____/g, ' 빈칸 ');
+  return s.replace(/____/g, item.correct);
+}
+function ttsRowHTML(item) {
+  return '<div class="tts-row" role="group" aria-label="문장 읽어주기">' +
+    '<button type="button" class="btn ghost tts-btn" data-ex="tts-full">🔊 문장 듣기</button>' +
+    '<button type="button" class="btn ghost tts-btn" data-ex="tts-slow">🐢 천천히 듣기</button>' +
+    '<button type="button" class="btn ghost-line tts-btn tts-blank" data-ex="tts-blank">빈칸 빼고 듣기</button>' +
+  '</div>';
+}
 function buildOpts(item, deterministic) {
   var base = (item.choices && item.choices.length >= 2) ? item.choices.slice() : [item.correct, item.wrong];
   if (base.indexOf(item.correct) === -1) base.unshift(item.correct);
   return shuffled(base, deterministic ? 'opt|' + item.id : undefined);
 }
 function openSession(cfg) {
-  var qs = cfg.items.map(function (it) {
-    return { item: it, opts: cfg.mode === 'choice' ? buildOpts(it, cfg.kind === 'class') : null };
+  var qs = cfg.items.map(function (it, i) {
+    var qm = cfg.mode === 'write' ? 'write' : 'choice';
+    if (cfg.mode === 'mixed') {
+      qm = (cfg.qmodes && cfg.qmodes[i]) ? (cfg.qmodes[i] === 'write' ? 'write' : 'choice') : (i % 2 === 0 ? 'choice' : 'write');
+    }
+    return { item: it, mode: qm, opts: qm === 'choice' ? buildOpts(it, cfg.kind === 'class') : null };
   });
   S = {
     kind: cfg.kind, mode: cfg.mode, qs: qs, idx: 0, correct: 0, hints: 0,
@@ -1596,7 +2163,7 @@ function openSession(cfg) {
     deadline: cfg.timeLimitSec ? Date.now() + cfg.timeLimitSec * 1000 : 0,
     timeLeft: cfg.timeLimitSec || 0,
     answered: false, given: null, lastCorrect: null, hintShown: false, hintUsedThis: false,
-    writeDraft: '', curOpts: null, lastNote: null, finished: false, result: null, timerId: null
+    writeDraft: '', curOpts: null, curMode: null, lastNote: null, finished: false, result: null, timerId: null
   };
   var layer = $('#examLayer');
   layer.hidden = false;
@@ -1642,7 +2209,7 @@ function feedbackHTML(item) {
   var h = '<div class="feedback"><img src="' + IMG[mood] + '" alt="세종대왕"><div class="fb-body">';
   h += '<div class="fb-title ' + (good ? 'good' : 'bad') + '">' + (good ? '정답이야! 🎉' : '아쉬워요! 괜찮아요 💪') + '</div>';
   if (good) h += '<div class="fb-answer">정답: <b>' + esc(item.correct) + '</b></div>';
-  else h += '<div class="fb-answer">정답은 <b>' + esc(item.correct) + '</b> · 내가 ' + (S.mode === 'write' ? '쓴' : '고른') + ' 답: <s>' + esc(S.given || '(비어 있음)') + '</s></div>';
+  else h += '<div class="fb-answer">정답은 <b>' + esc(item.correct) + '</b> · 내가 ' + (S.curMode === 'write' ? '쓴' : '고른') + ' 답: <s>' + esc(S.given || '(비어 있음)') + '</s></div>';
   h += '<div class="fb-expl">' + esc(item.explanation) + '</div>';
   h += '<div class="fb-tip">💡 기억 팁: ' + esc(item.tip) + '</div>';
   if (S.lastNote && S.lastNote.streak) {
@@ -1656,6 +2223,8 @@ function renderQuestion() {
   var body = $('#examBody');
   if (!body || !S) return;
   var q = S.qs[S.idx], item = q.item;
+  var qMode = q.mode || S.mode;
+  S.curMode = qMode;
   S.curOpts = q.opts;
   var len = S.qs.length;
   var bar = $('#examProgressBar');
@@ -1663,8 +2232,8 @@ function renderQuestion() {
   var mood = 'explain', bubble = '';
   if (!S.answered) {
     if (S.kind === 'leveltest') bubble = '실력 테스트! 차근차근 풀어 보렴. 모르면 넘어가도 괜찮아!';
-    else if (S.mode === 'write') bubble = '빈칸에 들어갈 알맞은 낱말을 직접 써 보렴!';
-    else bubble = '빈칸에 들어갈 알맞은 말을 골라 보렴!';
+    else if (qMode === 'write') bubble = S.mode === 'mixed' ? '이번 문제는 쓰기야! 문장을 듣고 빈칸에 알맞은 낱말을 직접 써 보렴!' : '빈칸에 들어갈 알맞은 낱말을 직접 써 보렴! 문장 듣기 버튼으로 문장을 들어 봐도 좋아!';
+    else bubble = S.mode === 'mixed' ? '이번 문제는 빈칸 고르기야! 빈칸에 들어갈 알맞은 말을 골라 보렴!' : '빈칸에 들어갈 알맞은 말을 골라 보렴!';
   } else {
     mood = S.lastCorrect ? 'praise' : 'cheer';
     bubble = S.lastCorrect ? '정답이야! 참 잘했어! 👏' : '괜찮단다, 틀린 낱말은 오답 단어장에 저장했어. 다시 해 보자!';
@@ -1673,11 +2242,13 @@ function renderQuestion() {
   html += '<div class="q-avatar-wrap"><img class="q-avatar' + (S.answered ? ' pop' : '') + '" src="' + IMG[mood] + '" alt="세종대왕">' +
     '<div class="q-bubble ' + (S.answered ? (S.lastCorrect ? 'good' : 'bad') : '') + '">' + esc(bubble) + '</div></div>';
   html += '<div class="q-card">';
-  html += '<div class="q-count"><span>문제 ' + (S.idx + 1) + ' / ' + len + '</span><span>' + esc(GRADE_NAMES[item.grade] || '') + (S.hintUsedThis ? ' · 힌트 사용' : '') + '</span></div>';
+  html += '<div class="q-count"><span>문제 ' + (S.idx + 1) + ' / ' + len + '</span><span>' + esc(GRADE_NAMES[item.grade] || '') +
+    (S.mode === 'mixed' && S.kind === 'class' ? ' · ' + (qMode === 'write' ? '✍️ 직접 쓰기' : '📝 빈칸 고르기') : '') +
+    (S.hintUsedThis ? ' · 힌트 사용' : '') + '</span></div>';
   var blankCls = 'q-blank', blankTxt = '____';
   if (S.answered) { blankCls = 'q-blank filled'; blankTxt = item.correct; }
   html += '<div class="q-sentence">' + sentenceBlankNode(item.sentence, blankCls, blankTxt) + '</div>';
-  if (S.mode === 'choice') {
+  if (qMode === 'choice') {
     html += '<div class="q-opts">';
     q.opts.forEach(function (opt, i) {
       var cls = 'q-opt';
@@ -1692,6 +2263,7 @@ function renderQuestion() {
     html += '</div>';
   } else {
     html += '<div class="write-row">';
+    if (!S.answered) html += ttsRowHTML(item);
     html += '<input id="writeInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="빈칸에 들어갈 낱말을 써 주세요" value="' + esc(S.answered ? (S.given || '') : S.writeDraft) + '"' + (S.answered ? ' disabled' : '') + ' aria-label="답 입력">';
     if (!S.answered) {
       html += '<div class="wr-btns"><button type="button" class="btn ghost" data-ex="hint">💡 초성 힌트</button>' +
@@ -1703,7 +2275,7 @@ function renderQuestion() {
   html += '</div>';
   if (S.answered) html += feedbackHTML(item);
   body.innerHTML = html;
-  if (S.mode === 'write' && !S.answered) {
+  if (qMode === 'write' && !S.answered) {
     var wi = $('#writeInput');
     if (wi) {
       try { wi.focus({ preventScroll: true }); } catch (e) { wi.focus(); }
@@ -1769,8 +2341,9 @@ function answerChoice(value) {
   var correct = norm(value) === norm(item.correct);
   S.answered = true; S.given = value; S.lastCorrect = correct;
   if (!correct) S.wrongList.push({ itemId: item.id, word: item.correct, given: value });
-  S.answers[S.idx] = { itemId: item.id, given: value, correct: correct };
+  S.answers[S.idx] = { itemId: item.id, given: value, correct: correct, mode: 'choice', hint: false };
   S.lastNote = noteAnswer(item, correct, value, S.student);
+  stopSpeak();
   playSfx(correct ? 'good' : 'bad');
   renderQuestion();
 }
@@ -1784,8 +2357,9 @@ function answerWrite() {
   var correct = v === norm(item.correct);
   S.answered = true; S.given = v; S.lastCorrect = correct;
   if (!correct) S.wrongList.push({ itemId: item.id, word: item.correct, given: v });
-  S.answers[S.idx] = { itemId: item.id, given: v, correct: correct };
+  S.answers[S.idx] = { itemId: item.id, given: v, correct: correct, mode: 'write', hint: !!S.hintUsedThis };
   S.lastNote = noteAnswer(item, correct, v, S.student);
+  stopSpeak();
   playSfx(correct ? 'good' : 'bad');
   renderQuestion();
 }
@@ -1799,6 +2373,7 @@ function useHint() {
 }
 function nextQuestion() {
   if (!S) return;
+  stopSpeak();
   if (S.idx + 1 < S.qs.length) {
     S.idx++;
     S.answered = false; S.given = null; S.lastCorrect = null;
@@ -1817,7 +2392,7 @@ function titleForScore(score) {
 }
 function finishSession(timedOut) {
   if (!S || S.finished) return;
-  stopTimer();
+  stopTimer(); stopSpeak();
   var len = S.qs.length, i, j;
   if (timedOut) {
     for (i = 0; i < len; i++) {
@@ -1841,11 +2416,20 @@ function finishSession(timedOut) {
   var total = len;
   var pct = total ? Math.round(correct / total * 100) : 0;
   var now = nowIso();
+  var choiceCorrectN = 0, writeCorrectN = 0, hintCorrectN = 0;
+  for (j = 0; j < len; j++) {
+    var aj = S.answers[j];
+    if (aj && aj.correct) {
+      if (aj.mode === 'write') { writeCorrectN++; if (aj.hint) hintCorrectN++; }
+      else choiceCorrectN++;
+    }
+  }
   var rec = {
     id: 'r_' + Date.now() + '_' + Math.floor(Math.random() * 99999),
     studentKey: S.student.key, name: S.student.name, num: S.student.num || '', grade: Number(S.student.grade),
     classCode: classOf(S.student),
     correct: correct, total: total, score: pct, hints: S.hints || 0,
+    hintCorrect: hintCorrectN, choiceCorrect: choiceCorrectN, writeCorrect: writeCorrectN,
     wrongWords: wrongList.slice(), memo: '', examCode: S.code || null, examTitle: S.exam ? S.exam.title : null,
     date: now, source: 'quiz'
   };
@@ -1855,7 +2439,7 @@ function finishSession(timedOut) {
   else if (S.kind === 'review-choice') { modeKey = 'choice'; modeLabel = '오답 복습 · 고르기'; rec.source = 'review'; }
   else if (S.kind === 'review-write') { modeKey = 'write'; modeLabel = '오답 복습 · 쓰기'; rec.source = 'review'; }
   else if (S.kind === 'leveltest') { modeKey = 'level-test'; modeLabel = '실력 테스트'; rec.source = 'leveltest'; }
-  else if (S.kind === 'class') { modeKey = 'class'; modeLabel = '우리반 시험 · ' + (S.exam.mode === 'write' ? '쓰기' : '고르기'); rec.source = 'class'; }
+  else if (S.kind === 'class') { modeKey = 'class'; modeLabel = '우리말 과거시험 · ' + (S.exam.mode === 'mixed' ? '혼합' : (S.exam.mode === 'write' ? '쓰기' : '고르기')); rec.source = 'class'; }
   rec.mode = modeKey; rec.modeLabel = modeLabel;
 
   var result = { kind: S.kind, mode: S.mode, correct: correct, total: total, pct: pct, wrongList: wrongList, timedOut: !!timedOut, hints: S.hints || 0, title: S.title };
@@ -1904,6 +2488,8 @@ function finishSession(timedOut) {
   records.unshift(rec);
   if (records.length > 3000) records.length = 3000;
   save(LS.records, records);
+  putCloudRecord(rec);                       // c_records/{classCode}/{recordId} 항목별 PUT
+  refreshStudentPoints(S.student.key);       // 순위 점수 재계산 + c_students/{classCode}/{studentKey} PUT
   S.finished = true; S.result = result;
   var bar = $('#examProgressBar'); if (bar) bar.style.width = '100%';
   playSfx('finish');
@@ -1911,7 +2497,7 @@ function finishSession(timedOut) {
   renderHeader();
 }
 function resultTitleOf(r) {
-  if (r.kind === 'class') return '우리반 시험 제출 완료!';
+  if (r.kind === 'class') return '우리말 과거시험 제출 완료!';
   if (r.kind === 'review-choice' || r.kind === 'review-write') return '오답 복습 완료!';
   if (r.kind === 'write') return '쓰기 문제 완료!';
   if (r.kind === 'leveltest') return '실력 테스트 완료!';
@@ -1935,7 +2521,7 @@ function renderResultCard() {
   } else {
     ws = '<div class="wrong-summary-box"><h4>틀린 낱말이 없어요! 멋져요 👏</h4></div>';
   }
-  var savedLine = r.kind === 'class' ? '선생님 대시보드와 우리반 시험 결과에 자동으로 저장됐어요.' : '교사용 대시보드에 자동으로 기록됐어요.';
+  var savedLine = r.kind === 'class' ? '선생님 대시보드와 우리말 과거시험 결과에 자동으로 저장됐어요.' : '교사용 대시보드에 자동으로 기록됐어요.';
   var actions;
   if (r.kind === 'class') {
     actions = '<button class="btn teal" type="button" data-ex="go-book">📖 오답 단어장 보기</button>' +
@@ -2001,7 +2587,7 @@ function askExitExam() {
     '그만두기', function () { exitExam(); }, '계속 풀기');
 }
 function exitExam() {
-  stopTimer();
+  stopTimer(); stopSpeak();
   S = null;
   var l = $('#examLayer');
   l.hidden = true; l.innerHTML = '';
@@ -2091,13 +2677,15 @@ function newExamCode() {
   return String(1000 + Math.floor(Math.random() * 9000));
 }
 function registerExam(def) {
+  var mode = normExamMode(def.mode);
   var ex = {
     code: newExamCode(), title: def.title,
     grade: def.grade === 'all' ? 'all' : Number(def.grade),
-    mode: def.mode === 'write' ? 'write' : 'choice',
+    mode: mode,
     count: def.items.length, timeLimit: Number(def.timeLimit) || 0,
     items: def.items.slice(), active: true, createdAt: nowIso(), source: def.source || 'manual'
   };
+  if (mode === 'mixed') ex.qmodes = makeQmodes(ex.items.length);
   exams.push(ex);
   save(LS.exams, exams);
   if (fbBase()) fbReq('c_exams/' + ex.code, 'PUT', ex);
@@ -2149,7 +2737,9 @@ async function syncClassExams(force) {
     if (i === -1) { exams.push(Object.assign({}, ex, { code: code, cloud: true })); changed = true; }
     else {
       var cur = exams[i];
-      if (cur.active !== ex.active || cur.mode !== ex.mode || cur.title !== ex.title) {
+      if (cur.active !== ex.active || cur.mode !== ex.mode || cur.title !== ex.title ||
+          Number(cur.timeLimit || 0) !== Number(ex.timeLimit || 0) ||
+          JSON.stringify(cur.qmodes || null) !== JSON.stringify(ex.qmodes || null)) {
         exams[i] = Object.assign({}, cur, ex, { code: code }); changed = true;
       }
     }
@@ -2176,7 +2766,7 @@ function mCodeActiveHtml() {
   var active = exams.filter(function (ex) { return ex.active !== false; })
     .slice().sort(function (a, b) { return String(b.createdAt || '').localeCompare(String(a.createdAt || '')); }).slice(0, 5);
   if (!active.length) return '<div id="mCodeActive"></div>';
-  return '<div class="mcode-active" id="mCodeActive"><div class="mcode-label">진행 중인 우리반 시험</div>' +
+  return '<div class="mcode-active" id="mCodeActive"><div class="mcode-label">진행 중인 우리말 과거시험</div>' +
     active.map(function (ex) {
       return '<button type="button" class="mcode-chip" data-mcode="' + esc(ex.code) + '"><b>' + esc(ex.code) + '</b> ' + esc(ex.title) + '</button>';
     }).join('') + '</div>';
@@ -2190,7 +2780,7 @@ function bindMCodeChips() {
   });
 }
 function openClassExamEntryModal() {
-  openModal(modalHead('🏫 우리반 시험 코드로 입장') +
+  openModal(modalHead('🏫 우리말 과거시험 코드로 입장') +
     '<div class="modal-body"><p class="muted">선생님이 칠판이나 TV에 띄워 준 4자리 시험 코드를 넣어 주세요. 로그인 전에도 바로 입장할 수 있어요. 우리 반 모두 같은 문제로 함께 응시해요.</p>' +
     '<input id="mCode" type="text" inputmode="numeric" maxlength="4" placeholder="0000" aria-label="시험 코드" autocomplete="off" style="text-align:center;font-size:28px;letter-spacing:.25em;font-family:var(--ff-title);font-weight:900;min-height:56px">' +
     '<div class="err-msg" id="mCodeErr"></div>' + mCodeActiveHtml() +
@@ -2222,8 +2812,8 @@ function openClassConfirmModal(exam) {
     : '<div class="field"><span>학년</span><div class="pill grade-pill" style="align-self:flex-start;font-size:14px;padding:7px 12px">' + gradeLabel(exam.grade) + '</div></div>';
   openModal(modalHead('🏫 ' + exam.title) +
     '<div class="modal-body">' +
-      '<div class="exam-created-meta"><b>시험 코드 ' + esc(exam.code) + ' · ' + gradeLabel(exam.grade) + ' · ' + (exam.mode === 'write' ? '✍️ 직접 쓰기' : '🎯 빈칸 고르기') + ' · ' + exam.items.length + '문제' + (exam.timeLimit ? ' · 제한 시간 ' + exam.timeLimit + '분' : '') + '</b></div>' +
-      '<p class="muted">우리 반 모두 같은 문제·순서로 함께 응시해요. 시작하면 선생님 화면에 제출 현황이 바로 보여요!' + (exam.timeLimit ? ' ⏱ 시간이 다 되면 자동으로 제출돼요.' : '') + '</p>' +
+      '<div class="exam-created-meta"><b>시험 코드 ' + esc(exam.code) + ' · ' + gradeLabel(exam.grade) + ' · ' + examModeLabel(exam.mode) + ' · ' + exam.items.length + '문제' + (exam.timeLimit ? ' · 제한 시간 ' + exam.timeLimit + '분' : '') + '</b></div>' +
+      '<p class="muted">우리 반 모두 같은 문제·순서로 함께 응시해요.' + (exam.mode === 'mixed' ? ' 혼합 시험은 문항마다 빈칸 고르기와 직접 쓰기가 번갈아 나와요.' : '') + ' 시작하면 선생님 화면에 제출 현황이 바로 보여요!' + (exam.timeLimit ? ' ⏱ 시간이 다 되면 자동으로 제출돼요.' : '') + '</p>' +
       '<div style="display:grid;grid-template-columns:0.8fr 1.4fr;gap:9px">' +
         '<label class="field"><span>번호 (선택)</span><input id="mNum" type="text" inputmode="numeric" maxlength="3" value="' + esc(st ? (st.num || '') : '') + '" autocomplete="off"></label>' +
         '<label class="field"><span>이름</span><input id="mName" type="text" maxlength="12" value="' + esc(st ? st.name : '') + '" autocomplete="off"></label>' +
@@ -2259,7 +2849,7 @@ function launchClassExam(exam, student) {
     renderHeader(); curTab = 'quiz'; goTab('quiz', true);
   }
   openSession({
-    kind: 'class', mode: exam.mode, items: items, title: exam.title, student: student,
+    kind: 'class', mode: exam.mode, qmodes: exam.qmodes, items: items, title: exam.title, student: student,
     exam: exam, code: exam.code, timeLimitSec: (Number(exam.timeLimit) || 0) * 60, fixedOrder: true
   });
 }
@@ -2277,17 +2867,54 @@ function renderTeacherGate() {
   setSeg($('#teacherSubnav'), [
     { value: 'records', label: '📊 기록' },
     { value: 'wrong', label: '❌ 자주 틀리는 단어' },
-    { value: 'exams', label: '🏫 우리반 시험' },
+    { value: 'students', label: '👥 학생 관리' },
+    { value: 'exams', label: '🏫 우리말 과거시험' },
     { value: 'settings', label: '⚙️ 설정' }
   ], teacherSub, function (v) { teacherSub = v; renderTeacherGate(); });
   renderTeacherSub();
+  updateTeacherSyncBar();
+  syncClassCloud().then(function (changed) {
+    updateTeacherSyncBar();
+    if (changed && teacherUnlocked && curTab === 'teacher') refreshTeacherView();
+  });
 }
 function renderTeacherSub() {
   $$('.ts-pane').forEach(function (p) { p.hidden = (p.id !== 'ts-' + teacherSub); });
   if (teacherSub === 'records') renderRecords();
   else if (teacherSub === 'wrong') renderWrongAnalysis();
+  else if (teacherSub === 'students') renderRoster();
   else if (teacherSub === 'exams') { renderExamBuilderPanel(); renderExamList(); }
   else if (teacherSub === 'settings') renderSettings();
+}
+function padClock(ts) { var d = new Date(ts); return pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ':' + pad2(d.getSeconds()); }
+function updateTeacherSyncBar() {
+  var el = $('#recSyncStatus'); if (!el) return;
+  if (!fbBase()) { el.textContent = '이 기기(localStorage) 모드 — 인터넷 연결 없이도 기록이 저장돼요.'; el.className = 'sync-status local'; return; }
+  if (cloudSyncState.ok === true) {
+    el.innerHTML = '☁ 실시간 동기화 중 · 마지막 ' + esc(padClock(cloudSyncState.at)) + ' · 다른 기기에서 로그인한 학생도 자동으로 모여요';
+    el.className = 'sync-status ok';
+  } else if (cloudSyncState.ok === false) {
+    el.innerHTML = '⚠ 실시간 동기화 대기 — Firebase 규칙에 <b>c_students</b>·<b>c_records</b> 읽기/쓰기를 추가해 주세요. 지금은 이 기기 기록만 보여요.';
+    el.className = 'sync-status warn';
+  } else {
+    el.textContent = '☁ 실시간 동기화 확인 중…';
+    el.className = 'sync-status';
+  }
+}
+function refreshTeacherView() {
+  if (!teacherUnlocked) return;
+  if (teacherSub === 'records') renderRecords();
+  else if (teacherSub === 'wrong') renderWrongAnalysis();
+  else if (teacherSub === 'students') renderRoster();
+  updateTeacherSyncBar();
+}
+function manualCloudRefresh() {
+  syncClassCloud({ force: true }).then(function () {
+    updateTeacherSyncBar();
+    refreshTeacherView();
+    if (cloudSyncState.ok === true) toast('☁ 동기화 완료 — 학생 ' + rankEntries().length + '명 · 기록 ' + records.length + '건', 1900);
+    else toast('동기화가 아직 준비되지 않았어요. Firebase 규칙에 c_students · c_records를 추가해 주세요.', 3000);
+  });
 }
 
 /* ═══════════════ 교사: 기록 대시보드 ═══════════════ */
@@ -2322,6 +2949,7 @@ function renderRecords() {
   renderKpis();
   renderTop5();
   renderRecList();
+  updateTeacherSyncBar();
 }
 function topStats() {
   return Object.keys(stats).map(function (k) { return stats[k]; })
@@ -2333,6 +2961,7 @@ function renderKpis() {
   var avg = scored.length ? Math.round(scored.reduce(function (sum, r) { return sum + (r.correct / r.total) * 100; }, 0) / scored.length) : null;
   var parts = {};
   records.forEach(function (r) { if (r.studentKey) parts[r.studentKey] = true; });
+  students.forEach(function (s) { if (classCodeOfStudent(s) === clsCode()) parts[s.key] = true; });
   var top = topStats()[0];
   var topWord = top ? top.word : '—';
   var topSub = top ? top.wrong + '회' : '';
@@ -2452,6 +3081,7 @@ function openMemoModal(id) {
   $('#mMemoSave').onclick = function () {
     rec.memo = norm($('#mRecMemo').value);
     save(LS.records, records);
+    putCloudRecord(rec);
     closeModal(); renderRecords(); toast('메모를 저장했어요.');
   };
 }
@@ -2503,6 +3133,7 @@ function openManualAddModal() {
       hints: 0, wrongWords: wrongWords, memo: memo, examCode: null, examTitle: null, date: now
     };
     records.unshift(rec); save(LS.records, records);
+    putCloudRecord(rec);
     // 통계 반영(틀린 낱말은 ‘자주 틀리는 단어’ 분석에 누적)
     wrongWords.forEach(function (w) {
       var s = stats[w.word];
@@ -2592,6 +3223,255 @@ function openStudentDetail(sk) {
   };
 }
 
+/* ═══════════════ 교사: 학생 관리 · 명단 일괄 등록(CSV/붙여넣기) ═══════════════ */
+function splitRosterCells(line) {
+  var s = String(line == null ? '' : line).replace(/\u00a0/g, ' ').trim();
+  if (!s) return [];
+  var delim = s.indexOf('\t') !== -1 ? '\t' : (s.indexOf(',') !== -1 ? ',' : null);
+  if (!delim) return s.split(/\s+/).map(function (c) { return norm(c); }).filter(Boolean);
+  var cells = [], cur = '', inQ = false;
+  for (var i = 0; i < s.length; i++) {
+    var ch = s.charAt(i);
+    if (ch === '"') {
+      if (inQ && s.charAt(i + 1) === '"') { cur += '"'; i++; }
+      else inQ = !inQ;
+    } else if (ch === delim && !inQ) { cells.push(norm(cur)); cur = ''; }
+    else cur += ch;
+  }
+  cells.push(norm(cur));
+  return cells.filter(function (c) { return c !== ''; });
+}
+function parseRosterText(text, defaultGrade) {
+  var out = [], seen = {};
+  var defG = Number(defaultGrade) || 2;
+  String(text == null ? '' : text).replace(/^\uFEFF/, '').split(/\r?\n/).forEach(function (raw) {
+    var cells = splitRosterCells(raw);
+    if (!cells.length) return;
+    // 머리글 줄(예: "번호 이름", "학년 번호 이름") 건너뛰기
+    var hasNameHead = cells.some(function (c) { return /^(이름|성명|성함|name)$/i.test(c); });
+    var hasOtherHead = cells.some(function (c) { return /^(번호|연번|학번|학년|no\.?|number|grade)$/i.test(c); });
+    if (hasNameHead && (hasOtherHead || cells.length === 1)) return;
+    var grade = defG, num = '', name = '';
+    var rest = cells.filter(function (c) {
+      var m = c.match(/^([1-6])\s*학년$/);
+      if (m) { grade = Number(m[1]); return false; }
+      return true;
+    });
+    if (rest.length >= 3 && /^[1-6]$/.test(rest[0]) && /^\d{1,3}\.?$/.test(rest[1])) {
+      grade = Number(rest[0]); num = rest[1].replace(/\D/g, ''); name = rest.slice(2).join(' ');
+    } else if (rest.length >= 2) {
+      var numIdx = -1;
+      for (var i = 0; i < rest.length; i++) { if (/^\d{1,3}\.?$/.test(rest[i])) { numIdx = i; break; } }
+      if (numIdx !== -1) {
+        num = rest[numIdx].replace(/\D/g, '');
+        name = rest.filter(function (_, j) { return j !== numIdx; }).join(' ');
+      } else name = rest.join(' ');
+    } else {
+      var only = rest[0] || '';
+      var m2 = only.match(/^(\d{1,3})[.\-)]\s*(.+)$/);
+      if (m2) { num = m2[1]; name = m2[2]; } else name = only;
+    }
+    name = norm(name).replace(/^[\*\-·•]\s*/, '').replace(/\s+/g, ' ');
+    if (!name) return;
+    if (name.length > 20) name = name.slice(0, 20);
+    var key = studentKey(name, num, grade);
+    if (seen[key]) return;
+    seen[key] = true;
+    out.push({ key: key, name: name, num: num, grade: grade });
+  });
+  return out;
+}
+function readRosterFile(file, cb) {
+  var reader = new FileReader();
+  reader.onload = function () {
+    var buf = reader.result, text = '';
+    try { text = new TextDecoder('utf-8', { fatal: true }).decode(buf); }
+    catch (e1) {
+      try { text = new TextDecoder('euc-kr').decode(buf); }
+      catch (e2) {
+        try { text = new TextDecoder('utf-8').decode(buf); } catch (e3) { text = ''; }
+      }
+    }
+    cb(text || '');
+  };
+  reader.onerror = function () { cb(''); };
+  reader.readAsArrayBuffer(file);
+}
+function renderBulkPreview(rows) {
+  var box = $('#bulkPreview');
+  if (!box) return;
+  if (!rows.length) {
+    box.innerHTML = '<span class="muted">아직 명단이 없어요. 붙여넣거나 파일을 올리면 여기에 미리 보여요.</span>';
+    return;
+  }
+  var perG = {};
+  rows.forEach(function (r) { perG[r.grade] = (perG[r.grade] || 0) + 1; });
+  box.innerHTML = '<div class="bulk-sum"><b>' + rows.length + '명</b> 인식됨 · ' +
+    Object.keys(perG).sort().map(function (g) { return GRADE_NAMES[g] + ' ' + perG[g] + '명'; }).join(' · ') + '</div>' +
+    '<div class="bulk-chips">' + rows.slice(0, 60).map(function (r) {
+      return '<span class="picked-chip"><b>' + esc(r.num ? r.num + '번 ' : '') + esc(r.name) + '</b></span>';
+    }).join('') + (rows.length > 60 ? '<span class="muted">… 외 ' + (rows.length - 60) + '명</span>' : '') + '</div>';
+}
+function openBulkRosterModal() {
+  var gopts = [1, 2, 3, 4, 5, 6].map(function (g) { return '<option value="' + g + '">' + GRADE_NAMES[g] + '</option>'; }).join('');
+  openModal(modalHead('📋 학생 명단 일괄 등록') +
+    '<div class="modal-body">' +
+      '<p class="muted">엑셀·구글시트에서 복사한 명단을 붙여넣거나 CSV/TSV 파일을 올려 주세요. <b>번호 + 이름</b>(탭·쉼표·공백 구분) 또는 <b>이름만</b> 한 줄씩도 인식해요. 줄에 <b>2학년</b>처럼 학년이 있으면 그 학년으로 들어가요.</p>' +
+      '<label class="field"><span>기본 학년 (줄에 학년이 없을 때)</span><select id="bulkGrade">' + gopts + '</select></label>' +
+      '<label class="field"><span>명단 붙여넣기</span>' +
+        '<textarea id="bulkText" rows="6" placeholder="예)\n1\t김민수\n2\t이서연\n3,박지호\n4 최하은\n또는 이름만 한 줄씩"></textarea></label>' +
+      '<div class="inline-row">' +
+        '<label class="btn ghost file-btn">📄 CSV·TSV·TXT 파일 올리기<input type="file" id="bulkFile" accept=".csv,.tsv,.txt,text/csv,text/tab-separated-values,text/plain" hidden></label>' +
+        '<button class="btn ghost" type="button" id="bulkClear">비우기</button>' +
+      '</div>' +
+      '<div id="bulkPreview" class="bulk-preview muted"></div>' +
+      '<div class="err-msg" id="bulkErr"></div>' +
+      '<div class="modal-actions"><button class="btn ghost" type="button" data-act="close">취소</button>' +
+      '<button class="btn primary" type="button" id="bulkSave" disabled>명단 등록하기</button></div>' +
+    '</div>');
+  if (current) $('#bulkGrade').value = String(Number(current.grade) || 2);
+  else if (recGrade !== 'all') $('#bulkGrade').value = String(recGrade);
+  var refresh = function () {
+    var rows = parseRosterText($('#bulkText').value, Number($('#bulkGrade').value) || 2);
+    $('#bulkErr').textContent = '';
+    renderBulkPreview(rows);
+    $('#bulkSave').disabled = !rows.length;
+    return rows;
+  };
+  if ($('#bulkText').value) refresh(); else renderBulkPreview([]);
+  $('#bulkText').addEventListener('input', refresh);
+  $('#bulkGrade').addEventListener('change', refresh);
+  $('#bulkClear').onclick = function () { $('#bulkText').value = ''; refresh(); };
+  $('#bulkFile').addEventListener('change', function () {
+    var f = this.files && this.files[0]; if (!f) return;
+    var input = this;
+    readRosterFile(f, function (text) {
+      input.value = '';
+      if (!text || !text.trim()) { $('#bulkErr').textContent = '파일에서 글자를 읽지 못했어요. CSV·TSV·TXT 파일인지 확인해 주세요.'; return; }
+      $('#bulkText').value = text;
+      refresh();
+    });
+  });
+  $('#bulkSave').onclick = function () {
+    var rows = parseRosterText($('#bulkText').value, Number($('#bulkGrade').value) || 2);
+    if (!rows.length) { $('#bulkErr').textContent = '등록할 학생이 없어요.'; return; }
+    var cc = clsCode();
+    var added = 0, updated = 0;
+    var jobs = rows.map(function (r) {
+      var st = students.find(function (s) { return s.key === r.key; });
+      if (!st) { st = { key: r.key, name: r.name, num: r.num, grade: r.grade, classCode: cc, lastSeen: nowIso() }; students.push(st); added++; }
+      else { st.name = r.name; st.num = r.num; st.grade = r.grade; st.classCode = cc; updated++; }
+      var p = studentPointsFields(st);
+      st.points = p.points; st.learnedCount = p.learnedCount; st.quizCorrect = p.quizCorrect;
+      st.writeCorrect = p.writeCorrect; st.graduatedCount = p.graduatedCount; st.examCount = p.examCount; st.levelScore = p.levelScore;
+      return putCloudStudent(st); // 저장 즉시 c_students/{classCode}/{studentKey} PUT
+    });
+    save(LS.students, students);
+    closeModal();
+    renderRoster(); renderRecords();
+    toast('학생 명단 ' + rows.length + '명을 등록했어요. (' + added + '명 새로, ' + updated + '명 업데이트)', 2200);
+    if (!fbBase()) return;
+    Promise.all(jobs).then(function (res) {
+      if (res.every(function (r) { return r && r.skipped; })) return;
+      var ok = res.filter(function (r) { return r && r.ok; }).length;
+      if (ok === res.length) toast('☁ 학생 명단 ' + ok + '명을 DB에도 저장했어요. 다른 패드에도 바로 보여요.', 2600);
+      else toast('이 기기에는 ' + rows.length + '명 저장됐어요. DB에는 ' + ok + '명만 저장 — c_students 규칙을 확인해 주세요.', 3400);
+    });
+  };
+}
+function renderRoster() {
+  var box = $('#rosterList'); if (!box) return;
+  var cc = clsCode();
+  var list = students.filter(function (s) { return classCodeOfStudent(s) === cc; })
+    .sort(function (a, b) {
+      return (Number(a.grade) - Number(b.grade)) || ((Number(a.num) || 999) - (Number(b.num) || 999)) || String(a.name).localeCompare(String(b.name));
+    });
+  var sum = $('#rosterSummary');
+  if (sum) {
+    sum.innerHTML = '반 <b>' + esc(cc) + '</b> · 학생 <b>' + list.length + '</b>명' +
+      (cloudSyncState.ok === false ? ' · <span class="warn-inline">⚠ c_students 규칙을 추가하면 다른 기기에서 로그인한 학생도 자동으로 모여요</span>' : '');
+  }
+  if (!list.length) {
+    box.innerHTML = '<div class="wc-empty">아직 등록된 학생이 없어요.<br>‘📋 학생 명단 일괄 등록’으로 엑셀에서 복사한 명단을 한 번에 넣어 보세요.</div>';
+    return;
+  }
+  box.innerHTML = list.map(function (s) {
+    return '<div class="roster-row" data-rkey="' + esc(s.key) + '">' +
+      '<span class="roster-num">' + (s.num ? esc(s.num) + '번' : '—') + '</span>' +
+      '<span class="roster-name">' + esc(s.name) + '<small>' + gradeLabel(s.grade) + '</small></span>' +
+      '<span class="roster-pts"><b>' + (Number(s.points) || 0) + '</b>점</span>' +
+      '<span class="roster-btns">' +
+        '<button class="btn tiny ghost" type="button" data-r-edit="' + esc(s.key) + '">수정</button>' +
+        '<button class="btn tiny ghost" type="button" data-r-del="' + esc(s.key) + '">삭제</button>' +
+      '</span></div>';
+  }).join('');
+}
+function rekeyStudent(oldKey, newKey, nm, nu, gr, cc) {
+  students.forEach(function (s) { if (s.key === oldKey) { s.key = newKey; s.name = nm; s.num = nu; s.grade = gr; if (cc) s.classCode = cc; } });
+  var touched = [];
+  records.forEach(function (r) {
+    if (r && r.studentKey === oldKey) { r.studentKey = newKey; r.name = nm; r.num = nu; r.grade = gr; touched.push(r); }
+  });
+  if (touched.length) { save(LS.records, records); touched.forEach(function (r) { putCloudRecord(r); }); }
+  if (doneMap[oldKey]) { doneMap[newKey] = doneMap[oldKey]; delete doneMap[oldKey]; save(LS.done, doneMap); }
+  if (wrongbook[oldKey]) { wrongbook[newKey] = wrongbook[oldKey]; delete wrongbook[oldKey]; save(LS.wrongbook, wrongbook); }
+  if (levelTests[oldKey]) { levelTests[newKey] = levelTests[oldKey]; delete levelTests[oldKey]; save(LS.leveltests, levelTests); }
+  Object.keys(examResults).forEach(function (code) {
+    (examResults[code] || []).forEach(function (x) {
+      if (x && x.studentKey === oldKey) { x.studentKey = newKey; x.name = nm; x.num = nu; x.grade = gr; }
+    });
+  });
+  save(LS.examresults, examResults);
+  Object.keys(stats).forEach(function (w) {
+    var st = stats[w];
+    if (st && st.students && st.students[oldKey]) {
+      st.students[newKey] = st.students[oldKey]; st.students[newKey].name = nm; delete st.students[oldKey];
+    }
+  });
+  save(LS.stats, stats);
+}
+function openRosterEditModal(key) {
+  var st = students.find(function (s) { return s.key === key; }); if (!st) return;
+  var gopts = [1, 2, 3, 4, 5, 6].map(function (g) { return '<option value="' + g + '"' + (Number(st.grade) === g ? ' selected' : '') + '>' + GRADE_NAMES[g] + '</option>'; }).join('');
+  openModal(modalHead('✏️ 학생 정보 수정') +
+    '<div class="modal-body">' +
+      '<label class="field"><span>번호 (선택)</span><input id="mEditNum" type="text" inputmode="numeric" maxlength="3" value="' + esc(st.num || '') + '" autocomplete="off"></label>' +
+      '<label class="field"><span>이름</span><input id="mEditName" type="text" maxlength="12" value="' + esc(st.name) + '" autocomplete="off"></label>' +
+      '<label class="field"><span>학년</span><select id="mEditGrade">' + gopts + '</select></label>' +
+      '<div class="err-msg" id="mEditErr"></div>' +
+      '<div class="modal-actions"><button class="btn ghost" type="button" data-act="close">취소</button>' +
+      '<button class="btn primary" type="button" id="mEditSave">저장</button></div>' +
+    '</div>');
+  $('#mEditSave').onclick = function () {
+    var nm = norm($('#mEditName').value);
+    if (!nm) { $('#mEditErr').textContent = '이름을 적어 주세요.'; return; }
+    var nu = normNum($('#mEditNum').value);
+    var gr = Number($('#mEditGrade').value) || st.grade;
+    var oldKey = st.key;
+    var newKey = studentKey(nm, nu, gr);
+    var cc = classCodeOfStudent(st);
+    if (newKey !== oldKey) rekeyStudent(oldKey, newKey, nm, nu, gr, cc);
+    st.name = nm; st.num = nu; st.grade = gr; st.classCode = cc;
+    save(LS.students, students);
+    if (newKey !== oldKey) deleteCloudStudent(cc, oldKey);
+    syncStudentDoc(st);
+    if (current && (current.key === newKey || current.key === oldKey)) setCurrent(st);
+    closeModal(); renderRoster(); renderRecords();
+    toast('학생 정보를 수정했어요.', 1600);
+  };
+}
+function confirmDeleteRoster(key) {
+  var st = students.find(function (s) { return s.key === key; }); if (!st) return;
+  uiConfirm('학생을 명단에서 삭제할까요?', (st.num ? st.num + '번 ' : '') + st.name + ' 님을 학생 명단에서 지워요. 남아 있는 학습 기록은 삭제하지 않아요.', '삭제하기', function () {
+    var cc = classCodeOfStudent(st);
+    students = students.filter(function (s) { return s.key !== key; });
+    save(LS.students, students);
+    deleteCloudStudent(cc, key);
+    renderRoster(); renderRecords();
+    toast('학생을 명단에서 삭제했어요.', 1600);
+  });
+}
+
 /* ═══════════════ 교사: 자주 틀리는 단어 집중 분석 ═══════════════ */
 function computeWrongList() {
   var gradeFilter = wrongGrade === 'all' ? null : Number(wrongGrade);
@@ -2657,7 +3537,7 @@ function renderWrongAnalysis() {
   var sel = $('#wrongExamFilter');
   if (wrongExam !== 'all' && !exams.some(function (e) { return e.code === wrongExam; })) wrongExam = 'all';
   sel.innerHTML = '<option value="all">전체 기록에서 모아보기</option>' + exams.slice().sort(function (a, b) { return String(b.createdAt || '').localeCompare(String(a.createdAt || '')); })
-    .map(function (e) { return '<option value="' + esc(e.code) + '">우리반 시험 · ' + esc(e.code) + ' · ' + esc(e.title) + '</option>'; }).join('');
+    .map(function (e) { return '<option value="' + esc(e.code) + '">우리말 과거시험 · ' + esc(e.code) + ' · ' + esc(e.title) + '</option>'; }).join('');
   sel.value = wrongExam;
   var list = computeWrongList();
   var totalWrong = list.reduce(function (s, x) { return s + x.wrongCount; }, 0);
@@ -2695,7 +3575,7 @@ function retestFromWrong() {
   if (!list.length) { toast('재시험으로 만들 낱말이 없어요.'); return; }
   var itemIds = list.map(function (x) { return x.itemId; });
   var g = wrongGrade === 'all' ? 'all' : Number(wrongGrade);
-  var titles = ['자주 틀리는 단어 재시험', '틀린 낱말 다시 잡기', '우리반 맞춤법 재시험'];
+  var titles = ['자주 틀리는 단어 재시험', '틀린 낱말 다시 잡기', '우리말 과거시험 재시험'];
   var exam = registerExam({
     title: titles[Math.floor(Math.random() * titles.length)] + ' (' + fmtMonthDay(new Date()) + ')',
     grade: g, mode: 'choice', timeLimit: 0, items: itemIds, source: 'retest'
@@ -2705,7 +3585,7 @@ function retestFromWrong() {
   renderWrongAnalysis();
 }
 
-/* ═══════════════ 교사: 우리반 시험 ═══════════════ */
+/* ═══════════════ 교사: 우리말 과거시험 ═══════════════ */
 function desiredExamCount() {
   var sel = $('#exCount').value;
   if (sel === 'custom') {
@@ -2714,6 +3594,15 @@ function desiredExamCount() {
     return Math.max(1, Math.min(20, n));
   }
   return Number(sel) || 10;
+}
+function desiredExamTime() {
+  var sel = $('#exTime').value;
+  if (sel === 'custom') {
+    var n = parseInt($('#exCustomTime').value, 10);
+    if (isNaN(n)) n = 10;
+    return Math.max(1, Math.min(120, n));
+  }
+  return Number(sel) || 0;
 }
 function poolForExGrade() {
   var g = $('#exGrade').value;
@@ -2798,11 +3687,11 @@ function autoFillFromWrong() {
   toast('자주 틀리는 단어 ' + Math.min(picked.length, want) + '개를 채웠어요!', 1600);
 }
 function createExamFromBuilder() {
-  var mode = $('#exMode').value === 'write' ? 'write' : 'choice';
+  var mode = normExamMode($('#exMode').value);
   var gradeSel = $('#exGrade').value;
   var grade = gradeSel === 'all' ? 'all' : Number(gradeSel);
-  var timeLimit = Number($('#exTime').value) || 0;
-  var title = norm($('#exTitle').value) || (gradeLabel(grade) + ' 우리반 맞춤법 시험');
+  var timeLimit = desiredExamTime();
+  var title = norm($('#exTitle').value) || (gradeLabel(grade) + ' 우리말 과거시험');
   var count = desiredExamCount();
   var ids = [];
   if (exSource === 'random') {
@@ -2823,37 +3712,45 @@ function createExamFromBuilder() {
   renderExamBuilderPanel();
 }
 function showExamCreatedModal(exam, isRetest) {
+  var nextMode = exam.mode === 'choice' ? 'write' : (exam.mode === 'write' ? 'mixed' : 'choice');
   var meta = '<div class="exam-created-meta">' +
     '<b>' + esc(exam.title) + '</b>' +
-    '<span>' + gradeLabel(exam.grade) + ' · ' + (exam.mode === 'write' ? '✍️ 직접 쓰기' : '🎯 빈칸 고르기') + ' · ' + exam.items.length + '문제' + (exam.timeLimit ? ' · 제한 시간 ' + exam.timeLimit + '분' : '') + '</span>' +
+    '<span>' + gradeLabel(exam.grade) + ' · ' + examModeLabel(exam.mode) + ' · ' + exam.items.length + '문제' + (exam.timeLimit ? ' · 제한 시간 ' + exam.timeLimit + '분' : '') + '</span>' +
     '</div>';
-  openModal(modalHead(isRetest ? '🔁 우리반 재시험이 만들어졌어요!' : '🏫 우리반 시험이 만들어졌어요!') +
+  openModal(modalHead(isRetest ? '🔁 우리말 과거시험 재시험이 만들어졌어요!' : '🏫 우리말 과거시험이 만들어졌어요!') +
     '<div class="modal-body">' +
       '<p class="muted" style="text-align:center">이 4자리 코드를 학생들에게 알려 주세요. 칠판에 크게 쓰거나 TV 화면으로 띄워도 좋아요!</p>' +
       '<div class="big-code">' + esc(exam.code) + '</div>' + meta +
-      '<p class="muted" style="text-align:center">학생은 <b>🎯 퀴즈</b> 탭의 <b>🏫 우리반 시험</b>에 코드를 넣거나, 첫 화면의 <b>🏫 우리반 시험 코드로 입장</b>에서 코드를 입력하면 우리 반 모두 같은 문제로 함께 응시해요.</p>' +
+      (exam.mode === 'mixed' ? '<p class="muted" style="text-align:center">🔀 혼합 방식은 문항 절반이 빈칸 고르기, 절반이 직접 쓰기로 나와요. 쓰기 문항에는 🔊 문장 듣기가 있어요.</p>' : '') +
+      '<p class="muted" style="text-align:center">학생은 <b>🎯 퀴즈</b> 탭의 <b>🏫 우리말 과거시험</b>에 코드를 넣거나, 첫 화면의 <b>🏫 우리말 과거시험 코드로 입장</b>에서 코드를 입력하면 우리 반 모두 같은 문제로 함께 응시해요.</p>' +
       '<div class="modal-actions">' +
         '<button class="btn gold" type="button" id="mExamTv">📺 TV·전자칠판 화면 열기</button>' +
-        '<button class="btn ghost" type="button" id="mExamModeToggle">' + (exam.mode === 'write' ? '🎯 빈칸 고르기로 바꾸기' : '✍️ 직접 쓰기로 바꾸기') + '</button>' +
+        '<button class="btn ghost" type="button" id="mExamModeToggle">' + examModeLabel(nextMode) + '(으)로 바꾸기</button>' +
         '<button class="btn primary" type="button" id="mExamDone">확인</button>' +
       '</div>' +
     '</div>');
   $('#mExamTv').onclick = function () { var code = exam.code; closeModal(); openTvView(code); };
   $('#mExamDone').onclick = function () { closeModal(); };
   $('#mExamModeToggle').onclick = function () {
-    exam.mode = exam.mode === 'write' ? 'choice' : 'write';
+    exam.mode = nextMode;
+    if (exam.mode === 'mixed') {
+      if (!exam.qmodes || exam.qmodes.length !== exam.items.length) exam.qmodes = makeQmodes(exam.items.length);
+    } else delete exam.qmodes;
     save(LS.exams, exams);
-    if (fbBase()) fbReq('c_exams/' + exam.code + '/mode', 'PUT', exam.mode);
+    if (fbBase()) {
+      fbReq('c_exams/' + exam.code + '/mode', 'PUT', exam.mode);
+      fbReq('c_exams/' + exam.code + '/qmodes', 'PUT', exam.qmodes || null);
+    }
     showExamCreatedModal(exam, isRetest);
     renderExamList();
-    toast('시험 방식을 ' + (exam.mode === 'write' ? '직접 쓰기' : '빈칸 고르기') + '로 바꿨어요.', 1600);
+    toast('시험 방식을 ' + examModeLabel(exam.mode) + '(으)로 바꿨어요.', 1600);
   };
 }
 function renderExamList() {
   var box = $('#examList');
   var list = exams.slice().sort(function (a, b) { return String(b.createdAt || '').localeCompare(String(a.createdAt || '')); });
   if (!list.length) {
-    box.innerHTML = '<div class="wc-empty" style="background:var(--card);border:1px solid var(--line);border-radius:18px">아직 만든 우리반 시험이 없어요.<br>위에서 시험을 만들면 4자리 코드가 발급되고, 학생들의 제출 현황이 여기에 모여요.</div>';
+    box.innerHTML = '<div class="wc-empty" style="background:var(--card);border:1px solid var(--line);border-radius:18px">아직 만든 우리말 과거시험이 없어요.<br>위에서 시험을 만들면 4자리 코드가 발급되고, 학생들의 제출 현황이 여기에 모여요.</div>';
     return;
   }
   box.innerHTML = list.map(function (ex) {
@@ -2863,7 +3760,7 @@ function renderExamList() {
       '<div class="ec-top"><div>' +
         '<div class="ec-code">' + esc(ex.code) + '</div>' +
         '<div class="ec-title">' + esc(ex.title) + '</div>' +
-        '<div class="ec-meta">' + gradeLabel(ex.grade) + ' · ' + (ex.mode === 'write' ? '✍️ 직접 쓰기' : '🎯 빈칸 고르기') + ' · ' + ex.items.length + '문제' + (ex.timeLimit ? ' · ' + ex.timeLimit + '분' : '') + ' · ' + esc(fmtDateTime(ex.createdAt)) + '</div>' +
+        '<div class="ec-meta">' + gradeLabel(ex.grade) + ' · ' + examModeLabel(ex.mode) + ' · ' + ex.items.length + '문제' + (ex.timeLimit ? ' · ' + ex.timeLimit + '분' : '') + ' · ' + esc(fmtDateTime(ex.createdAt)) + '</div>' +
         '<div class="ec-stats">제출 <b>' + results.length + '</b>명' + (results.length ? ' · 평균 <b>' + Math.round(results.reduce(function (s, r) { return s + r.score; }, 0) / results.length) + '점</b>' : '') + (fbBase() ? ' · ☁ 연동' : '') + '</div>' +
       '</div><div><span class="ec-state ' + (active ? '' : 'off') + '">' + (active ? '진행 중' : '마감됨') + '</span></div></div>' +
       '<div class="ec-actions">' +
@@ -2911,12 +3808,12 @@ function renderTv() {
   var results = uniqueResults(examResults[exam.code] || []);
   var recent = results.slice().sort(function (a, b) { return String(b.submittedAt || '').localeCompare(String(a.submittedAt || '')); }).slice(0, 8);
   wrap.innerHTML =
-    '<div class="tv-top"><span>🏫 우리반 맞춤법 시험 · 세종대왕의 우리말 맞춤법</span><span class="tv-status ' + (exam.active === false ? 'off' : '') + '">' + (exam.active === false ? '마감됨' : '시험 진행 중') + '</span></div>' +
+    '<div class="tv-top"><span>🏫 우리말 과거시험 · 세종대왕의 우리말 맞춤법</span><span class="tv-status ' + (exam.active === false ? 'off' : '') + '">' + (exam.active === false ? '마감됨' : '시험 진행 중') + '</span></div>' +
     '<h2 class="tv-title">' + esc(exam.title) + '</h2>' +
     '<div class="tv-code-label">시험 코드</div>' +
     '<div class="tv-code">' + String(exam.code).split('').join(' ') + '</div>' +
-    '<p class="tv-guide">학생은 <b>🎯 퀴즈</b> 탭의 <b>🏫 우리반 시험</b>에 코드를 넣거나, 첫 화면의 <b>🏫 우리반 시험 코드로 입장</b>을 눌러요!<br>' +
-      gradeLabel(exam.grade) + ' · ' + (exam.mode === 'write' ? '직접 쓰기' : '빈칸 고르기') + ' · ' + exam.items.length + '문제' + (exam.timeLimit ? ' · ' + exam.timeLimit + '분' : '') + '</p>' +
+    '<p class="tv-guide">학생은 <b>🎯 퀴즈</b> 탭의 <b>🏫 우리말 과거시험</b>에 코드를 넣거나, 첫 화면의 <b>🏫 우리말 과거시험 코드로 입장</b>을 눌러요!<br>' +
+      gradeLabel(exam.grade) + ' · ' + examModeLabel(exam.mode) + ' · ' + exam.items.length + '문제' + (exam.timeLimit ? ' · ' + exam.timeLimit + '분' : '') + '</p>' +
     '<div class="tv-count"><b>' + results.length + '</b>명 제출</div>' +
     '<div class="tv-recent">' + (recent.length
       ? recent.map(function (r) { return '<span class="tv-stu">' + esc(r.name) + '<b>' + r.score + '점</b></span>'; }).join('')
@@ -2962,7 +3859,7 @@ function renderExamResultsBody() {
     return;
   }
   var avg = Math.round(results.reduce(function (s, r) { return s + r.score; }, 0) / results.length);
-  body.innerHTML = '<p class="muted"><b>' + results.length + '명 제출</b> · 평균 <b>' + avg + '점</b> · 코드 ' + esc(exam.code) + ' · ' + (exam.mode === 'write' ? '직접 쓰기' : '빈칸 고르기') + '</p>' +
+  body.innerHTML = '<p class="muted"><b>' + results.length + '명 제출</b> · 평균 <b>' + avg + '점</b> · 코드 ' + esc(exam.code) + ' · ' + examModeLabel(exam.mode) + '</p>' +
     '<div class="result-table">' + results.map(function (r) {
       var ww = r.wrongWords || [];
       return '<div class="er-row"><div class="er-main">' +
@@ -2980,7 +3877,7 @@ function exportExamCsv(code) {
     rows.push([fmtDateTimeFull(r.submittedAt), r.name, r.num || '', r.grade, r.correct, r.total, r.score, r.hints || 0, r.timeUsedSec || 0,
       (r.wrongWords || []).map(function (w) { return w.given ? w.word + '(' + w.given + ')' : w.word; }).join(' / ')]);
   });
-  downloadFile('sejong-exam-' + code + '.csv', '\uFEFF' + rows.map(function (row) { return row.map(csvCell).join(','); }).join('\r\n'), 'text/csv;charset=utf-8');
+  downloadFile('sejong-gwageo-exam-' + code + '.csv', '\uFEFF' + rows.map(function (row) { return row.map(csvCell).join(','); }).join('\r\n'), 'text/csv;charset=utf-8');
   toast('결과 CSV를 만들었어요.');
 }
 
@@ -2995,6 +3892,14 @@ function renderSettings() {
   $('#fbStatus').textContent = fbBase()
     ? '☁ 연동 주소: ' + fbBase() + (fbBase() === DEFAULT_FB_URL ? ' — 기본 자동 연동 주소가 내장되어 있어요(아이들 패드는 주소 입력 없이 자동 연동).' : ' — 교사가 지정한 주소를 사용해요.') + ' 시험 코드와 제출 결과가 이 주소로도 오가요. (인터넷이 막히면 자동으로 이 기기 모드)'
     : '이 기기(localStorage) 모드로 동작해요. 주소를 비워 두어도 시험·제출·집계가 모두 이 기기 안에서 완벽하게 동작해요.';
+  var rh = $('#fbRulesHint');
+  if (rh) {
+    rh.innerHTML = '<b>실시간 현황(학생 로그인·기록·순위)에 필요한 RTDB 규칙:</b> ' +
+      (cloudSyncState.ok === true ? '✅ 지금 작동 중이에요.' :
+       cloudSyncState.ok === false ? '⚠ 아직 규칙이 없어요. Firebase 콘솔 → Realtime Database → 규칙에 아래 경로를 추가해 주세요.' : '확인 중…') +
+      '<pre class="rules-pre">"c_students": { ".read": true, ".write": true },\n"c_records": { ".read": true, ".write": true }</pre>' +
+      (cloudSyncState.ok === false && cloudSyncState.err ? '<span class="muted"> (지금 응답: ' + esc(cloudSyncState.err) + ')</span>' : '');
+  }
 }
 function csvCell(v) { return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; }
 function downloadFile(filename, text, mime) {
@@ -3098,7 +4003,9 @@ function bindEvents() {
     if (doneMap[current.key][id]) delete doneMap[current.key][id];
     else doneMap[current.key][id] = nowIso();
     save(LS.done, doneMap);
+    refreshStudentPoints(current.key);
     renderLearnList();
+    renderRankCard();
   });
 
   /* 퀴즈 */
@@ -3178,7 +4085,7 @@ function bindEvents() {
     var memoDel = e.target.closest('[data-memo-del]');
     if (memoDel) {
       var r1 = records.find(function (r) { return r.id === memoDel.getAttribute('data-memo-del'); });
-      if (r1) { r1.memo = ''; save(LS.records, records); renderRecords(); toast('메모를 지웠어요.', 1400); }
+      if (r1) { r1.memo = ''; save(LS.records, records); putCloudRecord(r1); renderRecords(); toast('메모를 지웠어요.', 1400); }
       return;
     }
     var delBtn = e.target.closest('[data-del-rec]');
@@ -3189,10 +4096,29 @@ function bindEvents() {
       uiConfirm('이 기록을 삭제할까요?', r2.name + ' · ' + (r2.modeLabel || r2.mode) + ' · ' + fmtDateTime(r2.date) + ' 기록을 지워요.', '삭제하기', function () {
         records = records.filter(function (r) { return r.id !== rid; });
         save(LS.records, records);
+        deleteCloudRecord(r2);
         renderRecords();
         toast('기록을 삭제했어요.');
       });
     }
+  });
+
+  /* 교사 학생 관리 · 실시간 동기화 */
+  var btnRR = $('#btnRecRefresh'); if (btnRR) btnRR.addEventListener('click', manualCloudRefresh);
+  var btnBR = $('#btnBulkRoster'); if (btnBR) btnBR.addEventListener('click', openBulkRosterModal);
+  var btnBR2 = $('#btnBulkRoster2'); if (btnBR2) btnBR2.addEventListener('click', openBulkRosterModal);
+  var btnRF = $('#btnRefreshRoster'); if (btnRF) btnRF.addEventListener('click', manualCloudRefresh);
+  var rosterBox = $('#rosterList');
+  if (rosterBox) rosterBox.addEventListener('click', function (e) {
+    var ed = e.target.closest('[data-r-edit]'); if (ed) { openRosterEditModal(ed.getAttribute('data-r-edit')); return; }
+    var dl = e.target.closest('[data-r-del]'); if (dl) { confirmDeleteRoster(dl.getAttribute('data-r-del')); return; }
+  });
+  var rankBox = $('#rankCard');
+  if (rankBox) rankBox.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-rank]'); if (!b) return;
+    var a = b.getAttribute('data-rank');
+    if (a === 'toggle') { rankExpanded = !rankExpanded; renderRankCard(); }
+    else if (a === 'help') { rankHelpOpen = !rankHelpOpen; renderRankCard(); }
   });
 
   /* 교사 자주 틀리는 단어 */
@@ -3208,10 +4134,13 @@ function bindEvents() {
     toast('틀린 학생의 기록만 보고 있어요.', 1500);
   });
 
-  /* 교사 우리반 시험 */
+  /* 교사 우리말 과거시험 */
   $('#exCount').addEventListener('change', function () {
     $('#exCustomWrap').hidden = (this.value !== 'custom');
     renderExamBuilderPanel();
+  });
+  $('#exTime').addEventListener('change', function () {
+    $('#exCustomTimeWrap').hidden = (this.value !== 'custom');
   });
   $('#exCustomCount').addEventListener('input', function () { if (exSource === 'random' || exSource === 'auto') renderExamBuilderPanel(); });
   $('#exGrade').addEventListener('change', function () { if (exSource === 'random' || exSource === 'auto') renderExamBuilderPanel(); });
@@ -3296,10 +4225,21 @@ function bindEvents() {
     reader.readAsText(f);
   });
   $('#btnResetRecords').addEventListener('click', function () {
-    uiConfirm('학습 기록을 모두 지울까요?', '학습 기록·오답 단어장·통계·실력 테스트 기록·우리반 시험 결과가 지워져요. 학생 명단, 설정, 만든 시험지는 남아요.', '기록 지우기', function () {
+    uiConfirm('학습 기록을 모두 지울까요?', '학습 기록·오답 단어장·통계·실력 테스트 기록·우리말 과거시험 결과가 지워져요. 학생 명단, 설정, 만든 시험지는 남아요.', '기록 지우기', function () {
       records = []; stats = {}; wrongbook = {}; examResults = {}; levelTests = {}; doneMap = {};
+      students.forEach(function (s) { s.points = 0; s.learnedCount = 0; s.quizCorrect = 0; s.writeCorrect = 0; s.graduatedCount = 0; s.examCount = 0; s.levelScore = 0; });
+      save(LS.students, students);
       save(LS.records, records); save(LS.stats, stats); save(LS.wrongbook, wrongbook);
       save(LS.examresults, examResults); save(LS.leveltests, levelTests); save(LS.done, doneMap);
+      if (fbBase()) {
+        var ccR = clsCode();
+        students.forEach(function (s) { putCloudStudent(s); });
+        fbReq('c_records/' + ccR, 'GET').then(function (rr) {
+          if (rr && rr.ok && rr.data && typeof rr.data === 'object') {
+            Object.keys(rr.data).forEach(function (id) { fbReq('c_records/' + ccR + '/' + encodeURIComponent(id), 'DELETE'); });
+          }
+        });
+      }
       renderTeacherGate();
       toast('학습 기록을 모두 지웠어요.');
     });
@@ -3326,6 +4266,11 @@ function bindEvents() {
     var a = el.getAttribute('data-ex');
     if (a === 'exit') { askExitExam(); return; }
     if (a === 'sound') { toggleSound(); return; }
+    if (a === 'tts-full' || a === 'tts-slow' || a === 'tts-blank') {
+      var qit = S.qs[S.idx] ? S.qs[S.idx].item : null;
+      if (qit) speakText(sentenceForTts(qit, a === 'tts-blank'), a === 'tts-slow' ? 0.78 : 1);
+      return;
+    }
     if (a === 'opt') { var oi = Number(el.getAttribute('data-oi')); if (S.curOpts && S.curOpts[oi] != null) answerChoice(S.curOpts[oi]); return; }
     if (a === 'hint') { useHint(); return; }
     if (a === 'submit-write') { answerWrite(); return; }
@@ -3358,7 +4303,8 @@ function bindEvents() {
   });
   $('#examLayer').addEventListener('keydown', function (e) {
     if (!S || S.answered) return;
-    if (S.mode === 'write' && e.target && e.target.id === 'writeInput' && e.key === 'Enter') {
+    var qNow = S.qs[S.idx];
+    if (qNow && qNow.mode === 'write' && e.target && e.target.id === 'writeInput' && e.key === 'Enter') {
       e.preventDefault();
       answerWrite();
     }
@@ -3395,7 +4341,7 @@ function initStaticSelects() {
   $('#recGradeFilter').innerHTML = g;
   $('#recModeFilter').innerHTML = '<option value="all">전체 방식</option>' +
     '<option value="choice">빈칸 퀴즈</option><option value="write">쓰기 문제</option>' +
-    '<option value="level-test">실력 테스트</option><option value="class">우리반 시험</option><option value="manual">직접 기록</option>';
+    '<option value="level-test">실력 테스트</option><option value="class">우리말 과거시험</option><option value="manual">직접 기록</option>';
   $('#exManualGrade') && ($('#exManualGrade').value = '1');
 }
 
@@ -3417,6 +4363,23 @@ function init() {
     }
   } catch (e) {}
   try { if (sessionStorage.getItem(SESSION_TEACHER) === '1') teacherUnlocked = true; } catch (e) {}
+  try { if (ttsSupported()) window.speechSynthesis.getVoices(); } catch (e) {}
+
+  /* 순위 실시간 갱신: 배우기 탭이 열려 있는 동안 8초마다 c_students 다시 읽기 */
+  setInterval(function () {
+    if (curTab === 'learn' && current && !document.hidden && $('#shell') && !$('#shell').hidden) {
+      syncClassStudentsFromCloud().then(function (changed) { if (changed && curTab === 'learn') renderRankCard(); });
+    }
+  }, 8000);
+  /* 교사 대시보드 실시간 갱신: 열려 있는 동안 5초마다 c_students · c_records 병합 */
+  setInterval(function () {
+    if (teacherUnlocked && curTab === 'teacher' && !document.hidden) {
+      syncClassCloud().then(function (changed) {
+        updateTeacherSyncBar();
+        if (changed && teacherUnlocked && curTab === 'teacher') refreshTeacherView();
+      });
+    }
+  }, 5000);
 
   if (current) showShell('learn');
   else showStart();
