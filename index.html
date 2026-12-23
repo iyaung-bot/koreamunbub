@@ -1242,6 +1242,7 @@ function showStart() {
   $('#screenStart').hidden = false;
   renderStartGradeChips();
   updateLtBadge();
+  syncSettingsFromDb();
   window.scrollTo(0, 0);
 }
 function renderStartGradeChips() {
@@ -2035,6 +2036,51 @@ async function fbReq(path, method, body) {
     return { ok: true, data: data };
   } catch (e) { return { ok: false, error: String(e) }; }
 }
+/* ── 교사 설정(PIN·반 코드) RTDB 동기화 (c_settings) ── */
+const LS_PENDING = 'sj_spell_settings_pending_v1';
+let settingsPending = load(LS_PENDING, {});
+if (!settingsPending || typeof settingsPending !== 'object') settingsPending = {};
+let settingsSyncBusy = false;
+let settingsSyncAt = 0;
+function normPin(v) { return String(v == null ? '' : v).replace(/\D/g, '').slice(0, 4); }
+function markSettingPending(field) { settingsPending[field] = true; save(LS_PENDING, settingsPending); }
+function clearSettingPending(field) { if (settingsPending[field]) { delete settingsPending[field]; save(LS_PENDING, settingsPending); } }
+async function putSettingToDb(field) {
+  if (!fbBase()) return { ok: false, skipped: true };
+  var val = field === 'pin' ? normPin(settings.pin) : normClassCode(settings.classCode);
+  var r = await fbReq('c_settings/' + field, 'PUT', val);
+  if (r && r.ok) clearSettingPending(field);
+  return r || { ok: false };
+}
+async function syncSettingsFromDb(opts) {
+  if (!fbBase()) return false;
+  var force = !!(opts && opts.force);
+  var now = Date.now();
+  if (settingsSyncBusy) return false;
+  if (!force && now - settingsSyncAt < 4000) return false;
+  settingsSyncBusy = true; settingsSyncAt = now;
+  try {
+    var r = await fbReq('c_settings', 'GET');
+    if (!r || !r.ok || !r.data || typeof r.data !== 'object') return false;
+    var d = r.data, changed = false;
+    if (settingsPending.pin) await putSettingToDb('pin');
+    else {
+      var dbPin = normPin(d.pin);
+      if (dbPin.length === 4 && dbPin !== String(settings.pin || '')) { settings.pin = dbPin; changed = true; }
+    }
+    if (settingsPending.classCode) await putSettingToDb('classCode');
+    else {
+      var dbCode = normClassCode(d.classCode);
+      if (dbCode.length === 4 && dbCode !== String(settings.classCode || '')) { settings.classCode = dbCode; changed = true; }
+    }
+    if (changed) {
+      save(LS.settings, settings);
+      if (teacherUnlocked && curTab === 'teacher' && teacherSub === 'settings') renderSettings();
+    }
+    return changed;
+  } catch (e) { return false; }
+  finally { settingsSyncBusy = false; }
+}
 function newExamCode() {
   var used = {};
   exams.forEach(function (e) { used[e.code] = true; });
@@ -2223,6 +2269,7 @@ function renderTeacherGate() {
   $('#teacherLock').hidden = teacherUnlocked;
   $('#teacherPanel').hidden = !teacherUnlocked;
   if (!teacherUnlocked) {
+    syncSettingsFromDb({ force: true });
     $('#pinInput').value = '';
     $('#pinErr').textContent = '';
     return;
@@ -3198,6 +3245,11 @@ function bindEvents() {
     settings.classCode = v; save(LS.settings, settings);
     renderSettings();
     toast('반 코드를 ' + v + '(으)로 저장했어요.', 1600);
+    markSettingPending('classCode');
+    putSettingToDb('classCode').then(function (r) {
+      if (r && r.ok) toast('☁ 반 코드 ' + v + '을(를) DB에도 저장했어요. 다른 패드에도 적용돼요.', 2400);
+      else if (!(r && r.skipped)) toast('이 기기엔 저장됐지만 DB 규칙(c_settings) 확인이 필요해요', 3200);
+    });
   });
   $('#btnChangePin').addEventListener('click', function () {
     var a = String($('#pinNew').value || '').replace(/\D/g, '');
@@ -3207,6 +3259,11 @@ function bindEvents() {
     settings.pin = a; save(LS.settings, settings);
     $('#pinNew').value = ''; $('#pinNew2').value = '';
     toast('교사 PIN을 바꿨어요.');
+    markSettingPending('pin');
+    putSettingToDb('pin').then(function (r) {
+      if (r && r.ok) toast('☁ 교사 PIN을 DB에도 저장했어요. 다른 패드에서도 새 PIN을 써요.', 2400);
+      else if (!(r && r.skipped)) toast('이 기기엔 저장됐지만 DB 규칙(c_settings) 확인이 필요해요', 3200);
+    });
   });
   $('#btnSaveFb').addEventListener('click', function () {
     var v = norm($('#fbUrl').value);
@@ -3363,6 +3420,7 @@ function init() {
 
   if (current) showShell('learn');
   else showStart();
+  syncSettingsFromDb();
 }
 init();
 
