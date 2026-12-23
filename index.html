@@ -1111,6 +1111,104 @@ input.err{border-color:var(--lose);box-shadow:0 0 0 3px rgba(178,58,46,.14)}
   .quiz-mode-seg>button{font-size:12px}
 }
 
+/* ═══════════ v8: 교사 문항 관리 · 실력테스트 구성 · 한국인 단골 오답 추천 ═══════════ */
+.lt-teacher-card,.lt-set-card,.lt-rec-card,.bank-toolbar{display:flex;flex-direction:column;gap:11px;min-width:0}
+.lt-teacher-card{background:linear-gradient(155deg,#FFFDF8,#FBF3E2);border-color:#E9D8B7}
+.bank-summary{min-width:0}
+.lt-summary{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
+.lt-sum{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:800;color:var(--quiet);background:var(--fill);border-radius:999px;padding:4px 9px;line-height:1.4;white-space:nowrap}
+.lt-sum b{color:var(--ink);font-weight:900}
+.lt-sum.now{background:var(--gold-soft);color:var(--gold-ink);border:1px solid #E6CE9A}
+.lt-sum.now b{color:var(--gold-ink)}
+.ltc-head .ltc-title{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:14px;font-weight:800;color:var(--ink);line-height:1.45}
+.ltc-title b{font-family:var(--ff-title);font-weight:400;font-size:19px;color:var(--burgundy)}
+.ltc-pill{display:inline-flex;align-items:center;font-size:11px;font-weight:900;border-radius:999px;padding:2px 8px;background:var(--fill-2);color:var(--quiet)}
+.ltc-pill.on{background:var(--burgundy);color:#FFF3D6}
+.ltc-updated{font-size:11.5px;font-weight:700;color:var(--quiet);margin-left:2px}
+.ltc-dist{display:flex;flex-direction:column;gap:4px;background:var(--fill);border-radius:14px;padding:9px 11px}
+.ltc-dist-title{font-size:11.5px;font-weight:900;color:var(--quiet);margin-bottom:2px}
+.ltc-bar-row{display:grid;grid-template-columns:46px 1fr 52px;align-items:center;gap:7px;font-size:12px;font-weight:800;color:var(--ink)}
+.ltc-bar-row.zero{color:var(--faint)}
+.ltc-bar-label{white-space:nowrap}
+.ltc-bar-track{height:9px;border-radius:999px;background:#E7DBC7;overflow:hidden;min-width:0}
+.ltc-bar-track i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--gold),var(--burgundy));min-width:0}
+.ltc-bar-row.zero .ltc-bar-track i{background:transparent}
+.ltc-bar-n{text-align:right;white-space:nowrap;font-size:11.5px;color:var(--quiet)}
+.ltc-actions,.bank-actions{display:flex;flex-wrap:wrap;gap:7px;align-items:center;min-width:0}
+.ltc-actions .btn,.bank-actions .btn{flex:1 1 auto;min-width:0}
+.lt-set-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.lt-set-head .muted{font-weight:800;font-size:12px}
+.lt-set-list{display:flex;flex-direction:column;gap:8px;min-width:0}
+.lt-row{display:flex;align-items:flex-start;gap:8px;background:var(--fill);border-radius:14px;padding:9px 10px;min-width:0;flex-wrap:wrap}
+.lt-no{flex:0 0 auto;width:24px;height:24px;border-radius:50%;background:var(--burgundy);color:#fff;font-size:11.5px;font-weight:900;display:inline-flex;align-items:center;justify-content:center}
+.lt-main{flex:1 1 190px;min-width:0;display:flex;flex-direction:column;gap:3px}
+.lt-wordline{display:flex;align-items:center;gap:5px;flex-wrap:wrap;min-width:0;line-height:1.35}
+.lt-wordline b{font-size:14.5px;font-weight:900;color:var(--ink)}
+.lt-wordline s{font-size:13px;font-weight:800;color:var(--lose);text-decoration-thickness:1.5px}
+.lt-sentence{font-size:12.5px;font-weight:700;color:var(--quiet);line-height:1.5}
+.lt-blank{display:inline-block;min-width:44px;border-bottom:2px solid var(--burgundy);text-align:center;color:var(--burgundy);font-weight:900}
+.lt-row-btns{display:flex;gap:4px;flex:0 0 auto;align-items:center}
+.lt-mini{min-width:40px;min-height:40px;padding:0 8px;border-radius:10px;background:var(--card);border:1.5px solid var(--line);font-size:12px;font-weight:800;color:var(--ink)}
+.lt-mini.danger{color:var(--lose);border-color:#E7C3BD}
+.lt-mini:disabled{opacity:.35}
+.lt-rec-card{background:linear-gradient(155deg,#FFFDF6,#FBF2DE);border-color:#E6CF9F}
+.ltr-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.ltr-head h3{font-family:var(--ff-title);font-weight:400;font-size:18px;color:var(--burgundy)}
+.ltr-list{display:flex;flex-direction:column;gap:8px;min-width:0}
+.ltr-row{display:flex;align-items:flex-start;gap:8px;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:9px 10px;min-width:0;flex-wrap:wrap}
+.ltr-row.sel{border-color:var(--teal);background:#F3FAFA}
+.ltr-check{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:34px;height:44px}
+.ltr-check input{width:22px;height:22px;accent-color:var(--teal)}
+.ltr-body{flex:1 1 180px;min-width:0;display:flex;flex-direction:column;gap:3px}
+
+/* 문항 관리 */
+.bank-search-wrap{position:relative;min-width:0}
+.bank-filters{display:flex;flex-direction:column;gap:9px;min-width:0}
+.bf-group{display:flex;flex-direction:column;gap:5px;min-width:0}
+.bf-label{font-size:12px;font-weight:900;color:var(--quiet);letter-spacing:-.01em}
+.bf-chips{gap:5px}
+.bf-chip{min-height:38px;padding:0 10px;font-size:12.5px;border-radius:999px;background:var(--fill);font-weight:800}
+.bf-chip .cnt{font-size:11px;opacity:.8}
+.bf-chip.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.bank-list{display:flex;flex-direction:column;gap:10px;min-width:0}
+.bank-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:13px 14px;box-shadow:0 4px 14px rgba(92,62,24,.07);display:flex;flex-direction:column;gap:7px;min-width:0}
+.bank-card.sel{border-color:var(--teal);box-shadow:0 0 0 2px rgba(29,92,99,.16)}
+.bc-top{display:flex;align-items:center;gap:5px;flex-wrap:wrap;min-width:0}
+.bc-check{display:inline-flex;align-items:center;gap:4px;min-height:36px;padding:0 6px;border-radius:10px;background:var(--fill);font-size:11.5px;font-weight:800;color:var(--quiet);cursor:pointer}
+.bc-check input{width:18px;height:18px;accent-color:var(--teal)}
+.bc-id{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;font-weight:800;color:var(--faint);background:var(--fill);border-radius:8px;padding:2px 6px}
+.bank-card .pill{font-size:11.5px;padding:3px 8px;line-height:1.4}
+.bc-grade{background:var(--gold-soft);color:var(--gold-ink)}
+.bc-diff.easy{background:var(--win-soft);color:#145C33}
+.bc-diff.normal{background:var(--amber-soft);color:var(--amber)}
+.bc-diff.hard{background:var(--lose-soft);color:#8E2A20}
+.bc-area{background:var(--teal-soft);color:var(--teal-deep)}
+.bc-rec{background:var(--fill-2);color:var(--ink)}
+.bc-diffnote{background:var(--fill);color:var(--quiet)}
+.bc-wrong{background:var(--lose-soft);color:#8E2A20}
+.bc-inlt{background:var(--gold-soft);color:var(--gold-ink);border:1px solid #E6CE9A}
+.bc-common-badge{display:inline-flex;align-items:center;gap:3px;font-size:11.5px;font-weight:900;color:#7A3B0D;background:linear-gradient(180deg,#FFF1D6,#F8DFAE);border:1px solid #E5C283;border-radius:999px;padding:3px 9px;line-height:1.4;max-width:100%}
+.bc-pair{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;line-height:1.25}
+.bc-pair .ok{font-family:var(--ff-title);font-weight:400;font-size:23px;color:var(--ink)}
+.bc-pair .vs{color:var(--win);font-weight:900;font-size:14px}
+.bc-pair .bad{font-size:15px;font-weight:800;color:var(--lose);text-decoration-thickness:1.5px}
+.bc-sentence{font-size:13.5px;font-weight:700;color:var(--ink);line-height:1.55}
+.bc-sentence mark{background:var(--gold-soft);color:var(--burgundy);font-weight:900;border-radius:5px;padding:0 3px}
+.bc-expl{font-size:12.5px;color:var(--quiet);font-weight:600;line-height:1.55}
+.bc-tip{font-size:12.5px;color:var(--gold-ink);font-weight:800;line-height:1.5}
+.bc-meta{display:flex;flex-wrap:wrap;gap:5px;min-width:0}
+.bc-actions{display:flex;gap:7px;flex-wrap:wrap}
+.bc-actions .btn{flex:1 1 auto;min-height:42px}
+@media (max-width:430px){
+  .lt-mini{min-width:38px;min-height:38px;padding:0 7px;font-size:11.5px}
+  .ltc-bar-row{grid-template-columns:42px 1fr 50px}
+  .bc-pair .ok{font-size:21px}
+  .bank-card{padding:12px 12px}
+  .ltc-actions .btn,.bank-actions .btn{flex-basis:100%}
+  .bf-chip{min-height:36px;padding:0 9px;font-size:12px}
+}
+#bankCount{display:block;line-height:1.55}
+
 </style>
 </head>
 <body>
@@ -1360,6 +1458,8 @@ input.err{border-color:var(--lose);box-shadow:0 0 0 3px rgba(178,58,46,.14)}
             <button type="button" data-ts="wrong">❌ 자주 틀리는 단어</button>
             <button type="button" data-ts="students">👥 학생 관리</button>
             <button type="button" data-ts="exams">🏫 우리말 과거시험</button>
+            <button type="button" data-ts="leveltest">🌟 실력테스트</button>
+            <button type="button" data-ts="bank">📚 문항 관리</button>
             <button type="button" data-ts="print">🖨️ 출력물</button>
             <button type="button" data-ts="settings">⚙️ 설정</button>
           </div>
@@ -1459,6 +1559,51 @@ input.err{border-color:var(--lose);box-shadow:0 0 0 3px rgba(178,58,46,.14)}
               <button class="btn primary big" id="btnCreateExam" type="button">우리말 과거시험 만들기 → 코드 발급</button>
             </div>
             <div id="examList" class="exam-list"></div>
+          </div>
+
+          <!-- 교사: 실력테스트 구성 (v8 — 교사 맞춤 실력 테스트 · 한국인 단골 오답 추천) -->
+          <div id="ts-leveltest" class="ts-pane" hidden>
+            <div class="card lt-teacher-card">
+              <h3 class="ts-title">🌟 실력테스트 구성</h3>
+              <p class="muted">학생이 첫 로그인 팝업이나 <b>퀴즈 → 🌟 실력 테스트</b>에서 응시하는 문항 세트를 교사가 직접 구성해요. 문항을 담지 않으면 기본 24문항(1~6학년 각 4문항 랜덤)으로 운영돼요.</p>
+              <div id="ltSummary" class="bank-summary"></div>
+              <div id="ltCurrentHead" class="ltc-head"></div>
+              <div id="ltGradeDist" class="ltc-dist"></div>
+              <div class="ltc-actions">
+                <button class="btn small teal" id="btnLtRec" type="button" data-lt-act="rec">🇰🇷 한국인이 많이 틀리는 문제 추천</button>
+                <button class="btn small ghost" id="btnLtRestore" type="button" data-lt-act="restore">↺ 기본 24문항으로 복원</button>
+                <button class="btn small primary" id="btnLtGoBank" type="button" data-lt-act="go-bank">📚 문항 관리에서 고르기 →</button>
+              </div>
+            </div>
+            <div id="ltRecPanel" class="card lt-rec-card" hidden></div>
+            <div class="card lt-set-card">
+              <div class="lt-set-head"><h3 class="ts-title">현재 실력테스트 문항</h3><span class="muted" id="ltSetCount"></span></div>
+              <div id="ltSetList" class="lt-set-list"></div>
+              <button class="btn ghost more-btn" id="btnLtSetMore" type="button" data-lt-act="set-more" hidden>더 보기</button>
+            </div>
+          </div>
+
+          <!-- 교사: 문항 관리 (v8 — 검색 · 다중 필터 · 실력테스트로 보내기) -->
+          <div id="ts-bank" class="ts-pane" hidden>
+            <div class="card bank-toolbar">
+              <h3 class="ts-title">📚 퀴즈 문항 관리</h3>
+              <p class="muted">196쌍 문항을 검색하고 여러 조건으로 걸러 <b>실력테스트로 보내기</b>로 교사만의 실력 테스트를 만들어요. 🇰🇷 <b>한국인이 많이 틀리는 문제 추천</b>도 여기서 모아 볼 수 있어요.</p>
+              <div id="bankSummary" class="bank-summary"></div>
+              <div class="search-wrap bank-search-wrap">
+                <span class="si" aria-hidden="true">🔍</span>
+                <input id="bankSearch" type="search" placeholder="정답·오답·예문·해설·ID 검색 (예: 되, 며칠, g2-01)" autocomplete="off" aria-label="문항 검색">
+                <button class="sclear" id="bankSearchClear" type="button" aria-label="검색 지우기" hidden>✕</button>
+              </div>
+              <div id="bankFilters" class="bank-filters"></div>
+              <div class="bank-actions">
+                <button class="btn small ghost" id="btnBankReset" type="button">↺ 필터 초기화</button>
+                <button class="btn small teal" id="btnBankCommon" type="button">🇰🇷 한국인이 많이 틀리는 문제 추천</button>
+                <button class="btn small primary" id="btnBankSendSelected" type="button" hidden>선택 문항 실력테스트로 보내기</button>
+              </div>
+              <div id="bankCount" class="learn-count"></div>
+            </div>
+            <div id="bankList" class="bank-list"></div>
+            <button class="btn ghost more-btn" id="btnBankMore" type="button" hidden>더 보기</button>
           </div>
 
           <!-- 교사: 출력물 (v6 — 성장 리포트 · 맞춤 테스트지) -->
@@ -1585,7 +1730,8 @@ const LS = {
   outbox: 'sj_spell_outbox_v1',
   printopts: 'sj_spell_printopts_v1',
   remember: 'sj_spell_remember_v1',
-  ltprompt: 'sj_spell_lt_prompt_v1'
+  ltprompt: 'sj_spell_lt_prompt_v1',
+  ltcustom: 'sj_spell_level_test_custom_v1'
 };
 const SESSION_CUR = 'sj_spell_current_v1';
 const SESSION_TEACHER = 'sj_spell_teacher_unlocked';
@@ -1774,6 +1920,9 @@ let examResults = load(LS.examresults, {}); if (!examResults || typeof examResul
 let levelTests = load(LS.leveltests, {}); if (!levelTests || typeof levelTests !== 'object') levelTests = {};
 /* v7: 첫 로그인 실력 테스트 팝업 — '나중에 하기' 한 학생은 다시 자동으로 띄우지 않아요 */
 let ltPromptDismissed = load(LS.ltprompt, {}); if (!ltPromptDismissed || typeof ltPromptDismissed !== 'object') ltPromptDismissed = {};
+/* v8: 교사가 구성한 실력 테스트 문항 세트 (null → 기본 24문항 랜덤) */
+let levelTestCustom = load(LS.ltcustom, null);
+if (!levelTestCustom || typeof levelTestCustom !== 'object' || !Array.isArray(levelTestCustom.ids)) levelTestCustom = null;
 save(LS.settings, settings);
 
 /* ── 상태 ── */
@@ -1798,6 +1947,10 @@ let quizMode = 'choice';
 let bookStatus = 'all', bookGrade = 'all';
 let recClass = 'all', recStudent = 'all', recGrade = 'all', recMode = 'all';
 let wrongGrade = 'all', wrongExam = 'all';
+/* v8: 교사 문항 관리 · 실력테스트 구성 · 한국인 단골 오답 추천 상태 */
+let bankQuery = '', bankType = 'all', bankGrade = 'all', bankDiff = 'all', bankArea = 'all', bankWrong = 'all', bankLt = 'all', bankCommon = 'all';
+let bankLimit = 20, bankSelected = {};
+let ltRecOpen = false, ltRecSelected = {}, ltRecLimit = 20, ltListLimit = 20;
 let exSource = 'random', exManualGrade = '1', exManualQuery = '', exManualSelected = [], exAutoPicked = [];
 /* ── v5 상태 ── */
 var pointsBaseline = {};            // P5: 로컬 계산 변화량(delta) 기준점
@@ -1956,6 +2109,8 @@ function levelDeltaText(delta, prevScore) {
 }
 function levelBandRowsHTML(bandStats) {
   var arr = Array.isArray(bandStats) ? bandStats : [];
+  /* v8: 교사 구성 세트에서는 문항이 없는 학년(total 0) 막대는 숨겨요 */
+  arr = arr.filter(function (b) { return b && (b.total === undefined || Number(b.total) > 0); });
   if (!arr.length) return '';
   return arr.map(function (b) {
     var pct = Math.max(0, Math.min(100, Number(b.pct) || 0));
@@ -1966,6 +2121,11 @@ function levelBandRowsHTML(bandStats) {
 }
 /* v7: 실력 테스트 24문항 — 1~6학년에서 각 4문항씩 고르게, 중복 0 (Fisher-Yates 랜덤) */
 function buildLevelTestItems(seed) {
+  /* v8: 교사가 구성한 실력 테스트 세트가 있으면 그것을 우선 사용(교사가 정한 순서 그대로) */
+  if (isCustomLevelTest()) {
+    var custom = levelTestItemsFromIds(levelTestCustom.ids);
+    if (custom.length) return custom;
+  }
   var out = [];
   for (var g = 1; g <= 6; g++) {
     var pool = ITEMS.filter(function (it) { return it.grade === g; });
@@ -1978,12 +2138,13 @@ function buildLevelTestItems(seed) {
 function levelCheckCardHTML(sk) {
   var hist = levelTestHistory(sk);
   var nm = (current && current.key === sk && current.name) ? current.name : (String(sk).split('|')[2] || '');
+  var ltCountNow = levelTestCountNow();
   var head = '<div class="lc-head"><h3>📊 나의 현재 수준</h3>';
   if (!hist.length) {
     return '<div class="card level-check-card" id="levelCheckCard">' + head + '<span class="lc-sub">아직 기록 없음</span></div>' +
       '<div class="lc-empty"><span class="lc-empty-ico" aria-hidden="true">🌱</span>' +
-      '<b>아직 기록 없음</b><p>24문항 테스트로 내 수준을 알아보세요!</p></div>' +
-      '<button class="btn teal" type="button" data-lt-go>🌟 24문항 실력 테스트 시작하기</button></div>';
+      '<b>아직 기록 없음</b><p>' + ltCountNow + '문항 테스트로 내 수준을 알아보세요!</p></div>' +
+      '<button class="btn teal" type="button" data-lt-go>🌟 ' + ltCountNow + '문항 실력 테스트 시작하기</button></div>';
   }
   var info = levelDeltaInfo(hist);
   var lt = info.latest, score = info.score;
@@ -2005,13 +2166,30 @@ function levelCheckCardHTML(sk) {
     '<div class="bands-title">📈 1~6학년 학년별 정답률</div>' +
     '<div class="bands">' + levelBandRowsHTML(lt.bandStats) + '</div>' +
     (info.count > 1 ? '<div class="lc-attempts">지금까지 실력 테스트 <b>' + info.count + '번</b> 응시했어요 · 최고 <b>' + Math.max.apply(null, hist.map(function (h) { return Number(h.score) || 0; })) + '점</b></div>' : '') +
-    '<button class="btn primary" type="button" data-lt-go>🌟 다시 테스트하기 (24문항)</button>' +
+    '<button class="btn primary" type="button" data-lt-go>🌟 다시 테스트하기 (' + ltCountNow + '문항)</button>' +
   '</div>';
 }
 function renderLevelPane() {
   if (!current) return;
   var wrap = $('#levelCheckWrap');
   if (wrap) wrap.innerHTML = levelCheckCardHTML(current.key);
+  /* v8: 교사가 실력 테스트 세트를 구성했을 때만 퀴즈>실력 테스트 안내 문구를 맞춰요 (기본은 기존 문구 그대로) */
+  var pane = $('#quizLevelPane');
+  if (pane && pane.querySelector) {
+    var sub = pane.querySelector('.level-test-setup .h3-sub');
+    var desc = pane.querySelector('.level-test-setup p.muted');
+    var btn = pane.querySelector('#btnStartLevelTest');
+    if (isCustomLevelTest()) {
+      var n = levelTestCountNow();
+      if (sub) sub.textContent = n + '문항 · 선생님 구성';
+      if (desc) desc.innerHTML = '선생님이 고른 <b>' + n + '문항</b>으로 내 맞춤법 실력을 점검해요. 100점 환산 점수, 학년별 정답률, 세종대왕 호칭과 추천 공부 학년을 알려 줘요!';
+      if (btn) btn.textContent = '🌟 ' + n + '문항 실력 테스트 시작하기';
+    } else {
+      if (sub) sub.textContent = '24문항 · 약 5분';
+      if (desc) desc.innerHTML = '1~6학년에서 <b>4문항씩 고르게</b> 뽑은 <b>24문항</b>으로 내 맞춤법 실력을 정확히 점검해요. 100점 환산 점수, 1~6학년 학년별 정답률, 세종대왕 호칭과 추천 공부 학년을 알려 줘요!';
+      if (btn) btn.textContent = '🌟 24문항 실력 테스트 시작하기';
+    }
+  }
 }
 /* v7: 첫 로그인 실력 테스트 팝업 — 아직 테스트 기록이 없는 학생에게 한 번만 자동으로 보여 줘요 */
 function shouldShowLevelPrompt(st) {
@@ -2022,11 +2200,15 @@ function shouldShowLevelPrompt(st) {
   return true;
 }
 function openLevelTestPrompt() {
+  var ltCountNow = levelTestCountNow();
+  var ltDesc = isCustomLevelTest()
+    ? '선생님이 고른 <b>' + ltCountNow + '문항</b>이야.<br>내 맞춤법 점수와 학년별 정답률, 추천 공부 학년을 알려 준단다!'
+    : '1~6학년에서 4문항씩 고르게 뽑은 <b>24문항</b>이야.<br>내 맞춤법 점수와 학년별 정답률, 추천 공부 학년을 알려 준단다!';
   openModal(
     '<div class="ltp-art"><img src="' + IMG.explain + '" alt="세종대왕"></div>' +
     '<div class="ltp-badge">🌟 나의 맞춤법 실력 테스트</div>' +
-    '<h3 class="ltp-title">24문항 실력 테스트를<br>해 볼까요?</h3>' +
-    '<p class="ltp-desc">1~6학년에서 4문항씩 고르게 뽑은 <b>24문항</b>이야.<br>내 맞춤법 점수와 학년별 정답률, 추천 공부 학년을 알려 준단다!</p>' +
+    '<h3 class="ltp-title">' + ltCountNow + '문항 실력 테스트를<br>해 볼까요?</h3>' +
+    '<p class="ltp-desc">' + ltDesc + '</p>' +
     '<div class="ltp-chips"><span>⏱ 약 5분</span><span>📊 100점 환산 점수</span><span>📈 학년별 정답률</span><span>👑 세종대왕 호칭</span></div>' +
     '<div class="modal-actions">' +
       '<button class="btn ghost" type="button" data-act="lt-later">나중에 하기</button>' +
@@ -3749,8 +3931,10 @@ function finishSession(timedOut) {
       if (S.answers[k] && S.answers[k].correct) band.correct++;
     }
     bands.forEach(function (b) { b.pct = b.total ? Math.round(b.correct / b.total * 100) : 0; });
-    var lowest = bands[0];
-    bands.forEach(function (b) { if (b.total && b.pct < lowest.pct) lowest = b; });
+    /* v8: 문항이 있는 학년 중에서 가장 낮은 학년을 추천해요 */
+    var activeBands = bands.filter(function (b) { return b.total > 0; });
+    var lowest = activeBands.length ? activeBands[0] : bands[0];
+    activeBands.forEach(function (b) { if (b.total && b.pct < lowest.pct) lowest = b; });
     var allPerfect = correct === total;
     var recommendedGrade = allPerfect ? 6 : lowest.start;
     var recommendedText = allPerfect ? '모두 맞혔어요! 5~6학년 심화 문제에 도전해 보세요.' : (lowest.label + '부터 차근차근 다시 공부해 보세요.');
@@ -3936,8 +4120,10 @@ function exitExam() {
 function startLevelTest(seed) {
   if (!current) { showStart(); return; }
   var items = buildLevelTestItems(seed);
-  if (items.length !== LEVEL_TOTAL) { toast('실력 테스트 문제를 준비하지 못했어요.'); return; }
-  openSession({ kind: 'leveltest', mode: 'choice', items: items, title: '🌟 나의 맞춤법 실력 테스트 (24문항)', student: current });
+  if (!items.length) { toast('실력 테스트 문제를 준비하지 못했어요.'); return; }
+  var custom = isCustomLevelTest();
+  var title = custom ? ('🌟 나의 맞춤법 실력 테스트 (' + items.length + '문항 · 선생님 맞춤)') : '🌟 나의 맞춤법 실력 테스트 (24문항)';
+  openSession({ kind: 'leveltest', mode: 'choice', items: items, title: title, student: current });
 }
 
 /* ═══════════════ Firebase (선택) ═══════════════ */
@@ -4338,6 +4524,8 @@ function renderTeacherGate() {
     { value: 'wrong', label: '❌ 자주 틀리는 단어' },
     { value: 'students', label: '👥 학생 관리' },
     { value: 'exams', label: '🏫 우리말 과거시험' },
+    { value: 'leveltest', label: '🌟 실력테스트' },
+    { value: 'bank', label: '📚 문항 관리' },
     { value: 'print', label: '🖨️ 출력물' },
     { value: 'settings', label: '⚙️ 설정' }
   ], teacherSub, function (v) { teacherSub = v; renderTeacherGate(); });
@@ -4354,6 +4542,8 @@ function renderTeacherSub() {
   else if (teacherSub === 'wrong') renderWrongAnalysis();
   else if (teacherSub === 'students') renderRoster();
   else if (teacherSub === 'exams') { renderExamBuilderPanel(); renderExamList(); }
+  else if (teacherSub === 'leveltest') renderLevelTestTeacher();
+  else if (teacherSub === 'bank') renderBank();
   else if (teacherSub === 'print') renderPrintTab();
   else if (teacherSub === 'settings') renderSettings();
 }
@@ -4377,6 +4567,8 @@ function refreshTeacherView() {
   if (teacherSub === 'records') renderRecords();
   else if (teacherSub === 'wrong') renderWrongAnalysis();
   else if (teacherSub === 'students') renderRoster();
+  else if (teacherSub === 'leveltest') renderLevelTestTeacher();
+  else if (teacherSub === 'bank') renderBank();
   else if (teacherSub === 'print') renderPrintTab();
   updateTeacherSyncBar();
 }
@@ -5462,7 +5654,8 @@ function backupData() {
   return {
     app: 'sejong-spelling', version: 1, exportedAt: nowIso(),
     settings: settings, students: students, records: records, stats: stats, done: doneMap,
-    wrongbook: wrongbook, exams: exams, examresults: examResults, leveltests: levelTests
+    wrongbook: wrongbook, exams: exams, examresults: examResults, leveltests: levelTests,
+    leveltestcustom: levelTestCustom
   };
 }
 function exportJsonBackup() {
@@ -5489,6 +5682,8 @@ function applyBackup(obj) {
   if (Array.isArray(obj.exams)) exams = obj.exams;
   if (obj.examresults && typeof obj.examresults === 'object') examResults = obj.examresults;
   if (obj.leveltests && typeof obj.leveltests === 'object') levelTests = obj.leveltests;
+  if (obj.leveltestcustom && Array.isArray(obj.leveltestcustom.ids)) saveLevelTestCustom(obj.leveltestcustom.ids, obj.leveltestcustom.source || 'restore');
+  else if (obj.leveltestcustom === null) clearLevelTestCustom();
   save(LS.settings, settings); save(LS.students, students); save(LS.records, records); save(LS.stats, stats);
   save(LS.done, doneMap); save(LS.wrongbook, wrongbook); save(LS.exams, exams); save(LS.examresults, examResults); save(LS.leveltests, levelTests);
   renderHeader();
@@ -6510,6 +6705,7 @@ function bindEvents() {
     uiConfirm('전체 데이터를 처음 상태로 되돌릴까요?', '학생 명단·기록·오답·시험지·설정(PIN 초기화)까지 모두 지워지고, 처음 화면으로 돌아가요.', '전부 지우기', function () {
       settings = { pinHash: '', sound: true, firebaseUrl: DEFAULT_FB_URL, classCode: DEFAULT_CLASS, allowRetake: true };
       students = []; records = []; stats = {}; wrongbook = {}; exams = []; examResults = {}; levelTests = {}; doneMap = {};
+      clearLevelTestCustom(); ltRecSelected = {}; bankSelected = {}; ltRecOpen = false;
       save(LS.settings, settings); save(LS.students, students); save(LS.records, records); save(LS.stats, stats);
       save(LS.wrongbook, wrongbook); save(LS.exams, exams); save(LS.examresults, examResults); save(LS.leveltests, levelTests); save(LS.done, doneMap);
       teacherUnlocked = false;
@@ -6598,6 +6794,61 @@ function bindEvents() {
       var b = $('#mCodeGo'); if (b) b.click();
     }
   });
+
+  /* ── v8: 교사 문항 관리 · 실력테스트 구성 · 한국인 단골 오답 추천 ── */
+  var bSearch = $('#bankSearch');
+  if (bSearch) {
+    bSearch.addEventListener('input', function () { bankQuery = this.value; bankLimit = 20; renderBankList(); });
+  }
+  var bClear = $('#bankSearchClear');
+  if (bClear) bClear.addEventListener('click', function () {
+    bankQuery = ''; bankLimit = 20;
+    var inp = $('#bankSearch'); if (inp) inp.value = '';
+    renderBank();
+  });
+  var bFilters = $('#bankFilters');
+  if (bFilters) bFilters.addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-bf]');
+    if (!b) return;
+    applyBankFilter(b.getAttribute('data-bf'), b.getAttribute('data-val'));
+  });
+  var bListEl = $('#bankList');
+  if (bListEl) {
+    bListEl.addEventListener('click', function (e) {
+      var ltBtn = e.target.closest('[data-bank-lt]');
+      if (ltBtn) { toggleLevelTestItem(ltBtn.getAttribute('data-bank-lt')); return; }
+    });
+    bListEl.addEventListener('change', function (e) {
+      var ck = e.target.closest('input[data-bank-check]');
+      if (ck) toggleBankSelected(ck.getAttribute('data-bank-check'), !!ck.checked);
+    });
+  }
+  var bReset = $('#btnBankReset');
+  if (bReset) bReset.addEventListener('click', resetBankFilters);
+  var bCommon = $('#btnBankCommon');
+  if (bCommon) bCommon.addEventListener('click', function () {
+    bankType = 'all'; bankCommon = (bankCommon === 'common') ? 'all' : 'common'; bankLimit = 20;
+    renderBank();
+    var box = $('#ts-bank'); if (box && box.scrollIntoView) { try { box.scrollIntoView({ block: 'start' }); } catch (e) {} }
+    if (bankCommon === 'common') toast('🇰🇷 한국인이 많이 틀리는 문제만 모아 보여요.', 1800);
+  });
+  var bSend = $('#btnBankSendSelected');
+  if (bSend) bSend.addEventListener('click', sendBankSelectedToLevelTest);
+  var bMore = $('#btnBankMore');
+  if (bMore) bMore.addEventListener('click', function () { bankLimit += 20; renderBankList(); });
+
+  var ltPane = $('#ts-leveltest');
+  if (ltPane) {
+    ltPane.addEventListener('click', function (e) {
+      var actEl = e.target.closest('[data-lt-act]');
+      if (!actEl) return;
+      handleLevelTestTeacherAct(actEl.getAttribute('data-lt-act'), actEl.getAttribute('data-lt-id'));
+    });
+    ltPane.addEventListener('change', function (e) {
+      var rk = e.target.closest('input[data-lt-rec-check]');
+      if (rk) toggleLtRecSelected(rk.getAttribute('data-lt-rec-check'), !!rk.checked);
+    });
+  }
 }
 
 function initStaticSelects() {
@@ -6607,6 +6858,585 @@ function initStaticSelects() {
     '<option value="choice">빈칸 퀴즈</option><option value="write">쓰기 문제</option>' +
     '<option value="level-test">실력 테스트</option><option value="class">우리말 과거시험</option><option value="manual">직접 기록</option>';
   $('#exManualGrade') && ($('#exManualGrade').value = '1');
+}
+
+/* ═══════════════ v8: 교사 문항 관리 · 실력테스트 구성 · 한국인 단골 오답 추천 ═══════════════ */
+const SPELL_AREA_LIST = [
+  { value: 'all', label: '전체 유형' },
+  { value: 'dwe', label: '되·돼' },
+  { value: 'an', label: '안·않' },
+  { value: 'deun', label: '든·던' },
+  { value: 'sound', label: '발음·받침 혼동' },
+  { value: 'space', label: '띄어쓰기' },
+  { value: 'confuse', label: '비슷한 낱말 혼동' },
+  { value: 'rule', label: '합성어·표기 규칙' }
+];
+const SPELL_AREA_LABEL = { dwe: '되·돼', an: '안·않', deun: '든·던', sound: '발음·받침 혼동', space: '띄어쓰기', confuse: '비슷한 낱말 혼동', rule: '합성어·표기 규칙' };
+const DIFF_LABEL = { easy: '쉬움', normal: '보통', hard: '어려움' };
+const DIFF_GRADE_NOTE = { easy: '1~2학년 기준', normal: '3~4학년 기준', hard: '5~6학년 기준' };
+const QUIZ_TYPE_LABEL = { choice: '빈칸 퀴즈', write: '쓰기 문제' };
+/* 발음·받침 혼동(소리 나는 대로 적거나 받침을 놓치는 문항) — 직접 쓰기 문제에 특히 알맞아요 */
+const SPELL_SOUND_IDS = (function () {
+  var ids = ['g1-11', 'g1-12', 'g1-13', 'g1-14', 'g1-15', 'g1-17', 'g1-27',
+    'g2-07', 'g2-12', 'g2-13', 'g2-18', 'g2-19', 'g2-21', 'g2-23', 'g2-24', 'g2-25', 'g2-26', 'g2-27', 'g2-35', 'g2-37', 'g2-39', 'g2-40', 'g2-42', 'g2-44', 'g2-46',
+    'g3-09', 'g4-08', 'g4-09', 'g6-04', 'g6-18'];
+  var m = {}; ids.forEach(function (id) { m[id] = 1; }); return m;
+})();
+/* 비슷한 낱말 혼동(둘 다 실제 낱말이거나 형태가 비슷해 뜻으로 구별하는 문항) */
+const SPELL_CONFUSE_IDS = (function () {
+  var ids = ['g1-07', 'g1-08', 'g1-09', 'g1-10', 'g1-16', 'g1-18', 'g1-22', 'g1-23', 'g1-24', 'g1-25', 'g1-26',
+    'g2-02', 'g2-03', 'g2-04', 'g2-05', 'g2-06', 'g2-14', 'g2-15', 'g2-16', 'g2-17', 'g2-20', 'g2-28', 'g2-29', 'g2-30', 'g2-43',
+    'g3-04', 'g3-07', 'g3-08', 'g3-10', 'g3-11', 'g3-12', 'g3-13', 'g3-26',
+    'g4-25', 'g4-26', 'g4-27',
+    'g5-01', 'g5-05', 'g5-06', 'g5-07', 'g5-15', 'g5-16', 'g5-17', 'g5-18',
+    'g6-05', 'g6-08', 'g6-09', 'g6-14', 'g6-28'];
+  var m = {}; ids.forEach(function (id) { m[id] = 1; }); return m;
+})();
+/* 🇰🇷 한국인이 많이 틀리는 문제(단골 오답) — 국립국어원 기준으로 성인·초등학생 모두에게 자주 틀리는 54쌍 */
+const KOREAN_COMMON_ERRORS = {
+  'g1-01': '날짜 며칠 최다 오답',
+  'g1-02': '안/않 혼동',
+  'g1-03': '어미 되/돼 혼동',
+  'g1-06': '오랜만/오랫만 혼동',
+  'g1-05': '어떡해/어떻해 혼동',
+  'g1-07': '낫다/낳다 혼동',
+  'g1-20': '놀랐어요(ㄹㄹ) 오답',
+  'g1-21': '따뜻 받침 오답',
+  'g2-01': '어떻게/어떡해 혼동',
+  'g2-04': '잃다/잊다 혼동',
+  'g2-13': '할게요(ㄹ게) 표기',
+  'g2-30': '부딪치다/부딪히다 혼동',
+  'g2-12': '궁금/궁굼 혼동',
+  'g2-18': '괜찮아요(ㅎ) 오답',
+  'g2-22': '됐/됬 혼동',
+  'g2-37': '채우다/체우다 혼동',
+  'g2-39': '쌓인/싸인 혼동',
+  'g2-40': '밟을/발을 받침 오답',
+  'g2-46': '핥아서 받침 오답',
+  'g2-47': '다퉜어도 표기 오답',
+  'g3-02': '금세(금시에) 최다 오답',
+  'g3-04': '바라/바래 혼동',
+  'g3-06': '든/던 혼동',
+  'g3-26': '들르다/들리다 혼동',
+  'g3-01': '웬일/왠일 혼동',
+  'g3-14': '수수께끼 표기 오답',
+  'g3-21': '희한하다 표기 오답',
+  'g3-10': '걷히다/거치다 혼동',
+  'g4-13': '설거지 표준어 오답',
+  'g4-17': '뒤처지다 표기 오답',
+  'g4-22': '얽매이다 표기 오답',
+  'g4-30': '억지 표준어 오답',
+  'g4-14': '대가/댓가 혼동',
+  'g4-16': '몇몇 붙여쓰기 오답',
+  'g4-02': '-이/-히 혼동',
+  'g4-11': '오뚝이 표준어 오답',
+  'g5-01': '로서/로써 혼동',
+  'g5-12': '왠지/웬지 혼동',
+  'g5-02': '던/든 혼동',
+  'g5-04': '봬요/뵈요 혼동',
+  'g5-06': '결재/결제 혼동',
+  'g5-13': '되려고/될려고 혼동',
+  'g5-14': '웬만/왠만 혼동',
+  'g5-25': '않도록/안도록 혼동',
+  'g5-29': '귀띔 표준어 오답',
+  'g5-07': '지양/지향 혼동',
+  'g6-15': '되어/돼어 혼동',
+  'g6-18': '헤매다 표기 오답',
+  'g6-28': '부딪히다/부딪치다 혼동',
+  'g6-05': '싫증/실증 혼동',
+  'g6-04': '움큼 표준어 오답',
+  'g6-22': '곳곳 표기 오답',
+  'g6-17': '깨뜨리다 표기 오답',
+  'g6-03': '열렬히 표기 오답'
+};
+
+/* 맞춤법 유형(영역) 자동 태깅 — 규칙(되·돼/안·않/든·던/띄어쓰기) + 의미 혼동 예외 표 */
+function spellAreaOf(it) {
+  var c = String(it.correct || ''), w = String(it.wrong || '');
+  if (/[되돼됀됐됬]/.test(c + w)) return 'dwe';
+  if (c === '안' || w === '안' || c === '않' || w === '않' || c === '않도록' || w === '안도록') return 'an';
+  if ((c.indexOf('든') !== -1 && w.indexOf('던') !== -1 && c.replace(/든/g, '던') === w) ||
+      (c.indexOf('던') !== -1 && w.indexOf('든') !== -1 && c.replace(/던/g, '든') === w)) return 'deun';
+  if (c !== w && c.replace(/\s+/g, '') === w.replace(/\s+/g, '')) return 'space';
+  if (SPELL_SOUND_IDS[it.id]) return 'sound';
+  if (SPELL_CONFUSE_IDS[it.id]) return 'confuse';
+  return 'rule';
+}
+/* 문항에 v8 태그 부여: 맞춤법 유형 · 난이도(학년 기준 결정적) · 추천 출제 유형 · 한국인 단골 오답 */
+ITEMS.forEach(function (it) {
+  it.spellArea = spellAreaOf(it);
+  it.difficulty = it.grade <= 2 ? 'easy' : (it.grade <= 4 ? 'normal' : 'hard');
+  it.quizType = (it.spellArea === 'sound') ? 'write' : 'choice';
+  var reason = KOREAN_COMMON_ERRORS[it.id] || '';
+  it.koreanCommonError = !!reason;
+  it.commonReason = reason;
+});
+
+/* ── 실력테스트 교사 구성 세트 (localStorage: sj_spell_level_test_custom_v1) ── */
+if (levelTestCustom) {
+  levelTestCustom.ids = cleanLevelTestIds(levelTestCustom.ids);
+  if (!levelTestCustom.ids.length) { levelTestCustom = null; try { localStorage.removeItem(LS.ltcustom); } catch (e) {} }
+}
+function cleanLevelTestIds(ids) {
+  var out = [], seen = {};
+  (Array.isArray(ids) ? ids : []).forEach(function (id) {
+    var s = String(id || '');
+    if (!s || seen[s] || !byId.has(s)) return;
+    seen[s] = true;
+    out.push(s);
+  });
+  return out.slice(0, 300);
+}
+function isCustomLevelTest() {
+  return !!(levelTestCustom && Array.isArray(levelTestCustom.ids) && levelTestCustom.ids.length > 0);
+}
+function customLevelTestIds() { return isCustomLevelTest() ? levelTestCustom.ids.slice() : []; }
+function levelTestCountNow() { return isCustomLevelTest() ? levelTestCustom.ids.length : LEVEL_TOTAL; }
+function levelTestItemsFromIds(ids) {
+  return (Array.isArray(ids) ? ids : []).map(function (id) { return byId.get(id); }).filter(Boolean);
+}
+function levelTestHas(id) { return isCustomLevelTest() && levelTestCustom.ids.indexOf(String(id)) !== -1; }
+function saveLevelTestCustom(ids, source) {
+  var clean = cleanLevelTestIds(ids);
+  if (!clean.length) { clearLevelTestCustom(); return; }
+  levelTestCustom = { ids: clean, updatedAt: nowIso(), source: source || 'teacher' };
+  save(LS.ltcustom, levelTestCustom);
+}
+function clearLevelTestCustom() {
+  levelTestCustom = null;
+  try { localStorage.removeItem(LS.ltcustom); } catch (e) {}
+}
+function setLevelTestCustom(ids, source) { saveLevelTestCustom(ids, source); return customLevelTestIds(); }
+function addToLevelTestCustom(ids) {
+  var cur = customLevelTestIds();
+  saveLevelTestCustom(cur.concat(Array.isArray(ids) ? ids : [ids]), 'edit');
+  return customLevelTestIds();
+}
+function removeFromLevelTestCustom(id) {
+  var ids = customLevelTestIds().filter(function (x) { return x !== String(id); });
+  saveLevelTestCustom(ids, 'edit');
+}
+function moveLevelTestItem(id, dir) {
+  var ids = customLevelTestIds();
+  var i = ids.indexOf(String(id));
+  if (i === -1) return;
+  var j = i + (dir === 'up' ? -1 : 1);
+  if (j < 0 || j >= ids.length) return;
+  var t = ids[i]; ids[i] = ids[j]; ids[j] = t;
+  saveLevelTestCustom(ids, 'order');
+}
+function toggleLevelTestItem(id) {
+  var it = byId.get(String(id));
+  if (!it) return;
+  if (levelTestHas(it.id)) {
+    removeFromLevelTestCustom(it.id);
+    if (isCustomLevelTest()) toast('실력테스트에서 뺐어요. (현재 ' + levelTestCountNow() + '문항)', 1600);
+    else toast('실력테스트에서 뺐어요. 남은 문항이 없어 기본 24문항으로 돌아갔어요.', 2200);
+  } else {
+    addToLevelTestCustom([it.id]);
+    toast('실력테스트에 담았어요. (현재 ' + levelTestCountNow() + '문항)', 1600);
+  }
+  renderBank();
+  renderLevelTestTeacher();
+}
+function restoreDefaultLevelTest() {
+  clearLevelTestCustom();
+  ltRecSelected = {};
+  renderLevelTestTeacher();
+  renderBank();
+  toast('기본 24문항(1~6학년 각 4문항 랜덤)으로 복원했어요.', 2200);
+}
+/* 추천 목록·추천 24문항 구성은 선별 순서(위 표의 순서 = 학년별 우선순위)를 따라요 */
+const KOREAN_COMMON_ORDER = Object.keys(KOREAN_COMMON_ERRORS);
+function commonErrorItems() {
+  return KOREAN_COMMON_ORDER.map(function (id) { return byId.get(id); }).filter(function (it) { return it && it.koreanCommonError; });
+}
+/* 추천 24문항 구성: 한국인 단골 오답을 1~6학년에 고르게(학년별 4문항) 배분 */
+function pickCommonErrorSet(count) {
+  count = Math.max(1, Number(count) || LEVEL_TOTAL);
+  var pool = commonErrorItems();
+  var byG = {}, idx = {}, out = [], used = {}, guard = 0, g;
+  for (g = 1; g <= 6; g++) { byG[g] = pool.filter(function (it) { return it.grade === g; }); idx[g] = 0; }
+  while (out.length < count && guard < 2000) {
+    guard++;
+    var added = false;
+    for (g = 1; g <= 6 && out.length < count; g++) {
+      while (idx[g] < byG[g].length && used[byG[g][idx[g]].id]) idx[g]++;
+      if (idx[g] < byG[g].length) {
+        var it = byG[g][idx[g]++];
+        used[it.id] = true; out.push(it); added = true;
+      }
+    }
+    if (!added) break;
+  }
+  if (out.length < count) {
+    pool.forEach(function (it) { if (out.length < count && !used[it.id]) { used[it.id] = true; out.push(it); } });
+  }
+  return out;
+}
+function useRecommended24() {
+  var pick = pickCommonErrorSet(LEVEL_TOTAL);
+  if (!pick.length) { toast('추천 문항을 준비하지 못했어요.'); return; }
+  setLevelTestCustom(pick.map(function (it) { return it.id; }), 'recommend24');
+  ltRecSelected = {};
+  renderLevelTestTeacher();
+  renderBank();
+  toast('🇰🇷 한국인이 많이 틀리는 추천 ' + pick.length + '문항(학년별 균형)으로 실력테스트를 구성했어요.', 2600);
+}
+function toggleLtRecSelected(id, on) {
+  id = String(id || '');
+  if (!byId.has(id)) return;
+  if (on === undefined) on = !ltRecSelected[id];
+  if (on) ltRecSelected[id] = true; else delete ltRecSelected[id];
+  renderLevelTestTeacher();
+}
+function sendLtRecSelected() {
+  var ids = commonErrorItems().filter(function (it) { return ltRecSelected[it.id]; }).map(function (it) { return it.id; });
+  if (!ids.length) { toast('먼저 추천 문항에서 보낼 문항을 선택해 주세요.', 2000); return; }
+  addToLevelTestCustom(ids);
+  ltRecSelected = {};
+  renderLevelTestTeacher();
+  renderBank();
+  toast('선택한 ' + ids.length + '문항을 실력테스트에 담았어요. (현재 ' + levelTestCountNow() + '문항)', 2200);
+}
+function handleLevelTestTeacherAct(act, id) {
+  if (act === 'rec') { ltRecOpen = !ltRecOpen; renderLevelTestTeacher(); return; }
+  if (act === 'restore') {
+    if (!isCustomLevelTest()) { toast('이미 기본 24문항이에요.', 1600); return; }
+    uiConfirm('기본 24문항으로 복원할까요?', '교사가 구성한 실력 테스트를 지우고 기본 24문항(1~6학년 각 4문항 랜덤)으로 돌아가요.', '복원하기', function () { restoreDefaultLevelTest(); });
+    return;
+  }
+  if (act === 'go-bank') { teacherSub = 'bank'; renderTeacherGate(); return; }
+  if (act === 'rec24') { useRecommended24(); return; }
+  if (act === 'rec-send') { sendLtRecSelected(); return; }
+  if (act === 'rec-clear') { ltRecSelected = {}; renderLevelTestTeacher(); return; }
+  if (act === 'rec-more') { ltRecLimit += 20; renderLevelTestTeacher(); return; }
+  if (act === 'set-more') { ltListLimit += 20; renderLevelTestTeacher(); return; }
+  if (act === 'up' || act === 'down') { if (id) { moveLevelTestItem(id, act); renderLevelTestTeacher(); renderBank(); } return; }
+  if (act === 'remove') { if (id) toggleLevelTestItem(id); return; }
+  if (act === 'rec-toggle') { if (id) toggleLevelTestItem(id); return; }
+}
+
+/* ── 우리반 오답 현황 (c_records 의 wrongWords 실집계 기반) ── */
+function bankWrongCounts() {
+  var map = {};
+  (records || []).forEach(function (rec) {
+    if (!rec || typeof rec !== 'object') return;
+    var ww = Array.isArray(rec.wrongWords) ? rec.wrongWords : [];
+    ww.forEach(function (w) {
+      if (!w) return;
+      var it = byId.get(w.itemId) || byWord.get(w.word);
+      if (!it) return;
+      map[it.id] = (map[it.id] || 0) + 1;
+    });
+  });
+  return map;
+}
+
+/* ── 문항 관리 검색 · 다중 필터 ── */
+function filteredBankItems() {
+  var q = norm(bankQuery).toLowerCase();
+  var wc = bankWrongCounts();
+  return ITEMS.filter(function (it) {
+    if (q) {
+      var hay = [it.id, it.correct, it.wrong, it.sentence, it.explanation, it.tip, it.commonReason || ''].join(' ').toLowerCase();
+      if (hay.indexOf(q) === -1) return false;
+    }
+    if (bankGrade !== 'all' && Number(it.grade) !== Number(bankGrade)) return false;
+    if (bankDiff !== 'all' && it.difficulty !== bankDiff) return false;
+    if (bankArea !== 'all' && it.spellArea !== bankArea) return false;
+    if (bankType === 'choice' && it.quizType !== 'choice') return false;
+    if (bankType === 'write' && it.quizType !== 'write') return false;
+    if (bankType === 'leveltest' && !levelTestHas(it.id)) return false;
+    if (bankCommon === 'common' && !it.koreanCommonError) return false;
+    if (bankLt === 'in' && !levelTestHas(it.id)) return false;
+    if (bankLt === 'out' && levelTestHas(it.id)) return false;
+    var n = wc[it.id] || 0;
+    if (bankWrong === 'freq' && n < 2) return false;
+    if (bankWrong === 'none' && n > 0) return false;
+    return true;
+  });
+}
+function applyBankFilter(group, val) {
+  if (group === 'type') bankType = val;
+  else if (group === 'grade') bankGrade = val;
+  else if (group === 'diff') bankDiff = val;
+  else if (group === 'area') bankArea = val;
+  else if (group === 'wrong') bankWrong = val;
+  else if (group === 'lt') bankLt = val;
+  else if (group === 'common') bankCommon = val;
+  bankLimit = 20;
+  renderBank();
+}
+function resetBankFilters() {
+  bankQuery = ''; bankType = 'all'; bankGrade = 'all'; bankDiff = 'all'; bankArea = 'all'; bankWrong = 'all'; bankLt = 'all'; bankCommon = 'all';
+  bankLimit = 20; bankSelected = {};
+  var inp = $('#bankSearch'); if (inp) inp.value = '';
+  renderBank();
+}
+function selectedBankCount() {
+  var n = 0;
+  Object.keys(bankSelected || {}).forEach(function (id) { if (bankSelected[id] && byId.has(id)) n++; });
+  return n;
+}
+function toggleBankSelected(id, on) {
+  id = String(id || '');
+  if (!byId.has(id)) return;
+  if (on === undefined) on = !bankSelected[id];
+  if (on) bankSelected[id] = true; else delete bankSelected[id];
+  renderBankList();
+}
+function sendBankSelectedToLevelTest() {
+  var ids = [];
+  ITEMS.forEach(function (it) { if (bankSelected[it.id]) ids.push(it.id); });
+  if (!ids.length) { toast('먼저 문항을 선택해 주세요.', 1800); return; }
+  addToLevelTestCustom(ids);
+  bankSelected = {};
+  renderBank();
+  renderLevelTestTeacher();
+  toast('선택한 ' + ids.length + '문항을 실력테스트에 담았어요. (현재 ' + levelTestCountNow() + '문항)', 2200);
+}
+
+function bankChipGroup(label, group, options, selected) {
+  return '<div class="bf-group"><span class="bf-label">' + esc(label) + '</span><div class="chip-row bf-chips">' +
+    options.map(function (o) {
+      var on = String(o.value) === String(selected);
+      return '<button type="button" class="chip bf-chip' + (on ? ' on' : '') + '" data-bf="' + esc(group) + '" data-val="' + esc(o.value) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+        esc(o.label) + (o.count != null ? ' <span class="cnt">' + esc(o.count) + '</span>' : '') + '</button>';
+    }).join('') + '</div></div>';
+}
+function renderBankFilters() {
+  var box = $('#bankFilters'); if (!box) return;
+  var wc = bankWrongCounts();
+  var cnt = {
+    type: { all: ITEMS.length, choice: 0, write: 0, leveltest: 0 },
+    grade: { all: ITEMS.length, 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0 },
+    diff: { all: ITEMS.length, easy: 0, normal: 0, hard: 0 },
+    area: { all: ITEMS.length },
+    wrong: { all: ITEMS.length, freq: 0, none: 0 },
+    lt: { all: ITEMS.length, 'in': 0, out: 0 },
+    common: { all: ITEMS.length, common: 0 }
+  };
+  ITEMS.forEach(function (it) {
+    cnt.grade[it.grade]++;
+    cnt.diff[it.difficulty]++;
+    cnt.area[it.spellArea] = (cnt.area[it.spellArea] || 0) + 1;
+    cnt.type[it.quizType]++;
+    if (it.koreanCommonError) cnt.common.common++;
+    if (levelTestHas(it.id)) { cnt.type.leveltest++; cnt.lt['in']++; } else cnt.lt.out++;
+    var n = wc[it.id] || 0;
+    if (n >= 2) cnt.wrong.freq++;
+    else if (n === 0) cnt.wrong.none++;
+  });
+  var html = '';
+  html += bankChipGroup('문제 유형', 'type', [
+    { value: 'all', label: '전체', count: cnt.type.all },
+    { value: 'choice', label: '빈칸 퀴즈', count: cnt.type.choice },
+    { value: 'write', label: '쓰기 문제', count: cnt.type.write },
+    { value: 'leveltest', label: '실력테스트', count: cnt.type.leveltest }
+  ], bankType);
+  html += bankChipGroup('학년', 'grade', [
+    { value: 'all', label: '전체', count: cnt.grade.all },
+    { value: '1', label: '1학년', count: cnt.grade[1] }, { value: '2', label: '2학년', count: cnt.grade[2] },
+    { value: '3', label: '3학년', count: cnt.grade[3] }, { value: '4', label: '4학년', count: cnt.grade[4] },
+    { value: '5', label: '5학년', count: cnt.grade[5] }, { value: '6', label: '6학년', count: cnt.grade[6] }
+  ], bankGrade);
+  html += bankChipGroup('난이도 (학년 기준)', 'diff', [
+    { value: 'all', label: '전체', count: cnt.diff.all },
+    { value: 'easy', label: '쉬움', count: cnt.diff.easy },
+    { value: 'normal', label: '보통', count: cnt.diff.normal },
+    { value: 'hard', label: '어려움', count: cnt.diff.hard }
+  ], bankDiff);
+  html += bankChipGroup('맞춤법 유형', 'area', SPELL_AREA_LIST.map(function (a) {
+    return { value: a.value, label: a.label, count: cnt.area[a.value] || 0 };
+  }), bankArea);
+  html += bankChipGroup('우리반 오답 현황', 'wrong', [
+    { value: 'all', label: '전체', count: cnt.wrong.all },
+    { value: 'freq', label: '우리반 자주 틀림 (2회↑)', count: cnt.wrong.freq },
+    { value: 'none', label: '오답 없음', count: cnt.wrong.none }
+  ], bankWrong);
+  html += bankChipGroup('실력테스트 등록', 'lt', [
+    { value: 'all', label: '전체', count: cnt.lt.all },
+    { value: 'in', label: '등록됨', count: cnt.lt['in'] },
+    { value: 'out', label: '미등록', count: cnt.lt.out }
+  ], bankLt);
+  html += bankChipGroup('한국인 단골 오답', 'common', [
+    { value: 'all', label: '전체', count: cnt.common.all },
+    { value: 'common', label: '🇰🇷 단골 오답 추천만', count: cnt.common.common }
+  ], bankCommon);
+  box.innerHTML = html;
+}
+function bankCardHTML(it, wrongCount) {
+  var inLt = levelTestHas(it.id);
+  var sel = !!bankSelected[it.id];
+  return '<article class="bank-card' + (sel ? ' sel' : '') + '" data-bank-id="' + esc(it.id) + '">' +
+    '<div class="bc-top">' +
+      '<label class="bc-check"><input type="checkbox" data-bank-check="' + esc(it.id) + '"' + (sel ? ' checked' : '') + ' aria-label="' + esc(it.correct) + ' 문항 선택"><span>선택</span></label>' +
+      '<span class="bc-id">' + esc(it.id) + '</span>' +
+      '<span class="pill bc-grade">' + esc(GRADE_NAMES[it.grade]) + '</span>' +
+      '<span class="pill bc-diff ' + it.difficulty + '">난이도 ' + esc(DIFF_LABEL[it.difficulty]) + '</span>' +
+      '<span class="pill bc-area">' + esc(SPELL_AREA_LABEL[it.spellArea]) + '</span>' +
+      (it.koreanCommonError ? '<span class="bc-common-badge">🇰🇷 한국인 단골 오답 · ' + esc(it.commonReason) + '</span>' : '') +
+    '</div>' +
+    '<div class="bc-pair"><b class="ok">' + esc(it.correct) + '</b><span class="vs">✓</span><s class="bad">' + esc(it.wrong) + '</s></div>' +
+    '<div class="bc-sentence">' + sentenceMarkedHTML(it.sentence, it.correct) + '</div>' +
+    '<div class="bc-expl">' + esc(it.explanation) + '</div>' +
+    '<div class="bc-tip">💡 기억 팁: ' + esc(it.tip) + '</div>' +
+    '<div class="bc-meta">' +
+      '<span class="pill">📝 빈칸 퀴즈 ✓</span><span class="pill">✍️ 쓰기 ✓</span>' +
+      '<span class="pill bc-rec">추천 출제: ' + esc(QUIZ_TYPE_LABEL[it.quizType]) + '</span>' +
+      '<span class="pill bc-diffnote">' + esc(DIFF_GRADE_NOTE[it.difficulty]) + '</span>' +
+      (wrongCount > 0 ? '<span class="pill bc-wrong">우리반 오답 ' + wrongCount + '회</span>' : '') +
+      (inLt ? '<span class="pill bc-inlt">🌟 실력테스트 등록됨</span>' : '') +
+    '</div>' +
+    '<div class="bc-actions">' +
+      '<button type="button" class="btn small ' + (inLt ? 'ghost' : 'teal') + '" data-bank-lt="' + esc(it.id) + '">' + (inLt ? '− 실력테스트에서 빼기' : '＋ 실력테스트로 보내기') + '</button>' +
+    '</div>' +
+  '</article>';
+}
+function renderBankList() {
+  var list = filteredBankItems();
+  var wc = bankWrongCounts();
+  var selN = selectedBankCount();
+  var countEl = $('#bankCount');
+  if (countEl) {
+    countEl.innerHTML = '검색 결과 <b>' + list.length + '</b>쌍 / 전체 ' + ITEMS.length + '쌍' +
+      (selN ? ' · 선택 <b>' + selN + '</b>개' : '') +
+      ' · 현재 실력테스트 <b>' + levelTestCountNow() + '문항</b>' + (isCustomLevelTest() ? ' (교사 구성)' : ' (기본 24문항)');
+  }
+  var sendBtn = $('#btnBankSendSelected');
+  if (sendBtn) { sendBtn.hidden = !selN; sendBtn.textContent = '선택 문항 실력테스트로 보내기' + (selN ? ' (' + selN + ')' : ''); }
+  var box = $('#bankList'); if (!box) return;
+  if (!list.length) {
+    box.innerHTML = '<div class="wc-empty">조건에 맞는 문항이 없어요.<br>검색어나 필터를 바꾸거나 <b>↺ 필터 초기화</b>를 눌러 보세요.</div>';
+  } else {
+    var shown = list.slice(0, bankLimit);
+    box.innerHTML = shown.map(function (it) { return bankCardHTML(it, wc[it.id] || 0); }).join('');
+  }
+  var more = $('#btnBankMore');
+  if (more) {
+    if (list.length > bankLimit) { more.hidden = false; more.textContent = '더 보기 (' + (list.length - bankLimit) + '쌍 더 있어요 · ' + bankLimit + '/' + list.length + ')'; }
+    else more.hidden = true;
+  }
+  var clr = $('#bankSearchClear'); if (clr) clr.hidden = !bankQuery;
+}
+function renderBank() {
+  var sum = $('#bankSummary'); if (sum) sum.innerHTML = levelTestSummaryHTML();
+  var inp = $('#bankSearch'); if (inp && document.activeElement !== inp) inp.value = bankQuery;
+  renderBankFilters();
+  renderBankList();
+}
+function levelTestSummaryHTML() {
+  var per = {};
+  [1, 2, 3, 4, 5, 6].forEach(function (g) { per[g] = 0; });
+  ITEMS.forEach(function (it) { per[it.grade] = (per[it.grade] || 0) + 1; });
+  return '<div class="lt-summary">' +
+    '<span class="lt-sum"><b>전체</b> ' + ITEMS.length + '쌍</span>' +
+    [1, 2, 3, 4, 5, 6].map(function (g) { return '<span class="lt-sum"><b>' + GRADE_NAMES[g] + '</b> ' + per[g] + '</span>'; }).join('') +
+    '<span class="lt-sum now"><b>현재 실력테스트</b> ' + levelTestCountNow() + '문항' + (isCustomLevelTest() ? ' · 교사 구성' : ' · 기본 24문항') + '</span>' +
+  '</div>';
+}
+function gradeDistText(ids) {
+  var counts = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0 };
+  ids.forEach(function (id) { var it = byId.get(id); if (it) counts[it.grade]++; });
+  return [1, 2, 3, 4, 5, 6].map(function (g) { return GRADE_NAMES[g] + ' ' + counts[g]; }).join(' · ');
+}
+function gradeDistHTML(ids) {
+  var counts = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0 };
+  ids.forEach(function (id) { var it = byId.get(id); if (it) counts[it.grade]++; });
+  var max = 1;
+  [1, 2, 3, 4, 5, 6].forEach(function (g) { if (counts[g] > max) max = counts[g]; });
+  return '<div class="ltc-dist-title">학년별 문항 분포</div>' + [1, 2, 3, 4, 5, 6].map(function (g) {
+    var n = counts[g];
+    return '<div class="ltc-bar-row' + (n ? '' : ' zero') + '"><span class="ltc-bar-label">' + GRADE_NAMES[g] + '</span>' +
+      '<div class="ltc-bar-track"><i style="width:' + Math.round(n / max * 100) + '%"></i></div><span class="ltc-bar-n">' + n + '문항</span></div>';
+  }).join('');
+}
+function ltSetRowHTML(it, i, total) {
+  return '<div class="lt-row" data-lt-row="' + esc(it.id) + '">' +
+    '<span class="lt-no">' + (i + 1) + '</span>' +
+    '<div class="lt-main">' +
+      '<div class="lt-wordline"><span class="pill bc-grade">' + esc(GRADE_NAMES[it.grade]) + '</span><b>' + esc(it.correct) + '</b><s>' + esc(it.wrong) + '</s>' +
+        (it.koreanCommonError ? '<span class="bc-common-badge">🇰🇷 ' + esc(it.commonReason) + '</span>' : '') + '</div>' +
+      '<div class="lt-sentence">' + sentenceBlankNode(it.sentence, 'lt-blank', '____') + '</div>' +
+    '</div>' +
+    '<div class="lt-row-btns">' +
+      '<button type="button" class="lt-mini" data-lt-act="up" data-lt-id="' + esc(it.id) + '"' + (i === 0 ? ' disabled' : '') + ' aria-label="위로 이동">▲</button>' +
+      '<button type="button" class="lt-mini" data-lt-act="down" data-lt-id="' + esc(it.id) + '"' + (i === total - 1 ? ' disabled' : '') + ' aria-label="아래로 이동">▼</button>' +
+      '<button type="button" class="lt-mini danger" data-lt-act="remove" data-lt-id="' + esc(it.id) + '">빼기</button>' +
+    '</div>' +
+  '</div>';
+}
+function ltRecRowHTML(it, wc) {
+  var sel = !!ltRecSelected[it.id];
+  var inLt = levelTestHas(it.id);
+  var wcount = wc[it.id] || 0;
+  return '<div class="ltr-row' + (sel ? ' sel' : '') + '">' +
+    '<label class="ltr-check"><input type="checkbox" data-lt-rec-check="' + esc(it.id) + '"' + (sel ? ' checked' : '') + ' aria-label="' + esc(it.correct) + ' 추천 문항 선택"></label>' +
+    '<div class="ltr-body">' +
+      '<div class="lt-wordline"><span class="pill bc-grade">' + esc(GRADE_NAMES[it.grade]) + '</span><b>' + esc(it.correct) + '</b><s>' + esc(it.wrong) + '</s>' +
+        '<span class="bc-common-badge">🇰🇷 ' + esc(it.commonReason) + '</span>' +
+        '<span class="pill bc-area">' + esc(SPELL_AREA_LABEL[it.spellArea]) + '</span>' +
+        (wcount > 0 ? '<span class="pill bc-wrong">우리반 오답 ' + wcount + '회</span>' : '') +
+      '</div>' +
+      '<div class="lt-sentence">' + sentenceBlankNode(it.sentence, 'lt-blank', '____') + '</div>' +
+    '</div>' +
+    '<button type="button" class="btn tiny ' + (inLt ? 'ghost' : 'teal') + '" data-lt-act="rec-toggle" data-lt-id="' + esc(it.id) + '">' + (inLt ? '빼기' : '＋ 담기') + '</button>' +
+  '</div>';
+}
+function ltRecPanelHTML() {
+  var recs = commonErrorItems();
+  var wc = bankWrongCounts();
+  var shown = recs.slice(0, ltRecLimit);
+  var selN = 0;
+  recs.forEach(function (it) { if (ltRecSelected[it.id]) selN++; });
+  return '<div class="ltr-head"><h3>🇰🇷 한국인이 많이 틀리는 문제 추천</h3><span class="pill">' + recs.length + '문항</span></div>' +
+    '<p class="muted">국립국어원 기준으로 성인·초등학생 모두에게 자주 틀리는 맞춤법을 학년별로 선별했어요. 한 번에 <b>추천 24문항(학년별 4문항 균형)</b>으로 구성하거나, 아래에서 문항을 골라 <b>선택 문항 실력테스트로 보내기</b>를 누르세요.</p>' +
+    '<div class="ltc-actions">' +
+      '<button class="btn small primary" type="button" data-lt-act="rec24">🇰🇷 추천 24문항으로 구성</button>' +
+      '<button class="btn small teal" type="button" data-lt-act="rec-send">선택 문항 실력테스트로 보내기 (' + selN + ')</button>' +
+      '<button class="btn small ghost" type="button" data-lt-act="rec-clear">선택 해제</button>' +
+    '</div>' +
+    '<div class="ltr-list">' + shown.map(function (it) { return ltRecRowHTML(it, wc); }).join('') + '</div>' +
+    (recs.length > ltRecLimit ? '<button class="btn ghost more-btn" type="button" data-lt-act="rec-more">더 보기 (' + (recs.length - ltRecLimit) + '문항 더 있어요)</button>' : '');
+}
+function renderLevelTestTeacher() {
+  var sum = $('#ltSummary'); if (sum) sum.innerHTML = levelTestSummaryHTML();
+  var custom = isCustomLevelTest();
+  var ids = customLevelTestIds();
+  var head = $('#ltCurrentHead');
+  if (head) {
+    head.innerHTML = custom
+      ? '<div class="ltc-title"><span class="ltc-pill on">교사 구성</span> 현재 실력테스트 <b>' + ids.length + '문항</b><span class="ltc-updated">' + esc(fmtDateTime(levelTestCustom.updatedAt) || '방금') + ' 저장</span></div>'
+      : '<div class="ltc-title"><span class="ltc-pill">기본</span> 현재 실력테스트 <b>기본 24문항</b><span class="ltc-updated">1~6학년 각 4문항 랜덤 출제</span></div>';
+  }
+  var dist = $('#ltGradeDist');
+  if (dist) { dist.hidden = !custom; dist.innerHTML = custom ? gradeDistHTML(ids) : ''; }
+  var setCount = $('#ltSetCount');
+  var listBox = $('#ltSetList');
+  var setMore = $('#btnLtSetMore');
+  if (!custom) {
+    if (setCount) setCount.textContent = '기본 24문항 (랜덤)';
+    if (listBox) listBox.innerHTML = '<div class="wc-empty">아직 교사가 따로 구성한 실력 테스트가 없어요.<br>학생은 <b>기본 24문항</b>(1~6학년 각 4문항 랜덤)으로 응시해요.<br>📚 문항 관리에서 마음에 드는 문항을 <b>실력테스트로 보내기</b> 하거나, 🇰🇷 <b>한국인이 많이 틀리는 문제 추천</b>으로 구성을 눌러 보세요.</div>';
+    if (setMore) setMore.hidden = true;
+  } else {
+    var items = levelTestItemsFromIds(ids);
+    if (setCount) setCount.textContent = '총 ' + items.length + '문항 · ' + gradeDistText(ids);
+    if (listBox) listBox.innerHTML = items.slice(0, ltListLimit).map(function (it, i) { return ltSetRowHTML(it, i, items.length); }).join('');
+    if (setMore) {
+      if (items.length > ltListLimit) { setMore.hidden = false; setMore.textContent = '더 보기 (' + (items.length - ltListLimit) + '문항 더 있어요)'; }
+      else setMore.hidden = true;
+    }
+  }
+  var panel = $('#ltRecPanel');
+  if (panel) {
+    panel.hidden = !ltRecOpen;
+    panel.innerHTML = ltRecOpen ? ltRecPanelHTML() : '';
+  }
+  var recBtn = $('#btnLtRec');
+  if (recBtn) recBtn.textContent = ltRecOpen ? '🇰🇷 추천 문항 접기 ▲' : '🇰🇷 한국인이 많이 틀리는 문제 추천';
+  var restoreBtn = $('#btnLtRestore');
+  if (restoreBtn) restoreBtn.disabled = !custom;
 }
 
 /* ═══════════════ 시작 ═══════════════ */
