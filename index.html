@@ -783,6 +783,39 @@ input.err{border-color:var(--lose);box-shadow:0 0 0 3px rgba(178,58,46,.14)}
   .pod-meta{font-size:9.5px}
 }
 
+/* ═══════════ v5: PIN 안전 · 재시도 배지 · 390px 순위 여유 · TTS 안내 ═══════════ */
+.outbox-badge{font-size:11px;font-weight:900;color:#8E2A20;background:#FDECE9;border:1px solid #F0C4BC;border-radius:999px;padding:4px 8px;white-space:nowrap;line-height:1.2}
+.sync-loading{font-size:12px;font-weight:800;color:var(--teal-deep);background:rgba(29,92,99,.08);border-radius:10px;padding:6px 10px;text-align:center;line-height:1.45}
+.tts-hint{font-size:11.5px;font-weight:700;color:var(--quiet);line-height:1.5;background:var(--fill);border-radius:10px;padding:7px 9px;margin-bottom:2px}
+.tts-hint b{color:var(--burgundy)}
+.inline-check{display:inline-flex;align-items:center;gap:8px;font-weight:900;font-size:14px;color:var(--ink);min-height:44px;cursor:pointer}
+.inline-check input{width:22px;height:22px;accent-color:var(--burgundy)}
+.exam-who{display:flex;align-items:center;gap:10px;background:var(--fill);border-radius:14px;padding:10px 12px;margin-bottom:4px}
+.exam-who-avatar{width:38px;height:38px;border-radius:50%;background:var(--burgundy);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:900;font-size:17px;flex-shrink:0}
+.exam-who-name{font-weight:900;font-size:15px;color:var(--ink);line-height:1.3}
+.exam-who-meta{font-size:11.5px;font-weight:700;color:var(--quiet);line-height:1.35}
+#resultSavedLine.pending{color:#8E2A20;font-weight:800}
+/* P14: 좁은 화면(390px)에서 순위 행의 이름 + '나' 배지 + 학년/번호가 한 줄에 욱여드려 잘리지 않게 */
+@media (max-width:430px){
+  .rank-row{gap:6px;padding:8px 8px}
+  .rank-badge{width:26px;height:26px;font-size:12px}
+  .rank-row.top1 .rank-badge,.rank-row.top2 .rank-badge,.rank-row.top3 .rank-badge{font-size:18px}
+  .rank-name{font-size:13.5px;line-height:1.25;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-overflow:clip}
+  .rank-name small{display:block;margin-left:0;font-size:10.5px;line-height:1.25}
+  .rank-name em{font-size:10px;padding:1px 5px;margin-left:2px}
+  .rank-tie{font-size:9px;padding:1px 5px}
+  .rank-grade{font-size:10px;padding:2px 6px}
+  .rank-pts{font-size:11.5px}
+  .rank-pts b{font-size:17px}
+  .rank-me-rank{font-size:19px;padding:4px 8px}
+  .rank-me-name{font-size:14px}
+}
+@media (max-width:360px){
+  .rank-row{gap:5px;padding:7px 6px}
+  .rank-grade{display:none}
+  .outbox-badge{font-size:10px;padding:3px 6px}
+}
+
 </style>
 </head>
 <body>
@@ -845,6 +878,7 @@ input.err{border-color:var(--lose);box-shadow:0 0 0 3px rgba(178,58,46,.14)}
     <header class="topbar">
       <div class="tb-left"><span class="logo">👑</span><span class="tb-title">세종대왕 우리말 맞춤법</span></div>
       <div class="tb-right">
+        <span class="outbox-badge" id="outboxBadge" hidden></span>
         <button class="student-pill" id="btnStudentPill" type="button" title="학생 바꾸기">학생</button>
         <button class="sound-btn" id="btnSound" type="button" title="효과음 켜기/끄기" aria-label="효과음 켜기/끄기">🔊</button>
         <button class="class-quick" id="btnClassQuick" type="button">🏫 우리말 과거시험</button>
@@ -858,7 +892,7 @@ input.err{border-color:var(--lose);box-shadow:0 0 0 3px rgba(178,58,46,.14)}
           <div class="tab-title-row">
             <h2>🏆 우리반 현황</h2>
           </div>
-          <p class="tab-sub">올림픽 시상대처럼 1·2·3등을 뽑고, 우리 반 친구들의 맞춤법 순위를 한눈에 봐요. 점수는 8초마다 실시간으로 모여요!</p>
+          <p class="tab-sub">올림픽 시상대처럼 1·2·3등을 뽑고, 우리 반 친구들의 맞춤법 순위를 한눈에 봐요. 친구들이 문제를 풀면 점수가 실시간으로 모여요!</p>
         </div>
         <div class="card podium-card" id="podiumCard"></div>
         <div class="card rank-card" id="rankCard"></div>
@@ -996,7 +1030,7 @@ input.err{border-color:var(--lose);box-shadow:0 0 0 3px rgba(178,58,46,.14)}
               <button class="btn primary" type="submit">열기</button>
             </form>
             <div id="pinErr" class="err-msg" role="alert"></div>
-            <p class="muted">안내: 기본 PIN은 <b>1234</b>예요. 대시보드의 ⚙️ 설정에서 바꿀 수 있어요.</p>
+            <p class="muted">PIN은 학생 기기로 내려가지 않아요. 선생님만 아는 PIN을 넣어 주세요.</p>
           </div>
         </div>
 
@@ -1125,12 +1159,18 @@ input.err{border-color:var(--lose);box-shadow:0 0 0 3px rgba(178,58,46,.14)}
             </div>
             <div class="card settings-card">
               <h3>🔐 교사 PIN 바꾸기</h3>
-              <p class="muted">기본 PIN은 1234예요. 대시보드 안에서만 바꿀 수 있어요.</p>
+              <p class="muted">PIN은 해시(암호화)로만 저장되고 학생 기기에는 내려가지 않아요. 처음 로그인한 뒤 꼭 바꿔 주세요.</p>
               <div class="inline-row">
                 <input id="pinNew" type="password" inputmode="numeric" maxlength="4" placeholder="새 PIN 4자리" aria-label="새 PIN">
                 <input id="pinNew2" type="password" inputmode="numeric" maxlength="4" placeholder="새 PIN 한 번 더" aria-label="새 PIN 확인">
                 <button class="btn teal" id="btnChangePin" type="button">PIN 바꾸기</button>
               </div>
+            </div>
+            <div class="card settings-card">
+              <h3>🔁 우리말 과거시험 재응시</h3>
+              <p class="muted">이미 제출한 학생이 같은 시험에 다시 응시할 수 있게 할지 정해요. 허용하면 확인 모달을 거쳐 다시 응시하고, 이전 결과도 함께 남아요.</p>
+              <label class="inline-check"><input type="checkbox" id="setAllowRetake"> <span>재응시 허용</span></label>
+              <div id="allowRetakeStatus" class="muted"></div>
             </div>
             <div class="card settings-card">
               <h3>☁ Firebase RTDB 주소 (기본 자동 연동 내장)</h3>
@@ -1199,12 +1239,21 @@ const LS = {
   wrongbook: 'sj_spell_wrongbook_v1',
   exams: 'sj_spell_exams_v1',
   examresults: 'sj_spell_examresults_v1',
-  leveltests: 'sj_spell_leveltests_v1'
+  leveltests: 'sj_spell_leveltests_v1',
+  outbox: 'sj_spell_outbox_v1'
 };
 const SESSION_CUR = 'sj_spell_current_v1';
 const SESSION_TEACHER = 'sj_spell_teacher_unlocked';
 const DEFAULT_CLASS = '2121';
 const DEFAULT_FB_URL = 'https://koreamunbub-default-rtdb.asia-southeast1.firebasedatabase.app';
+/* ── v5 상수: 점수 상한 · 해시 PIN · 재시도 ── */
+const POINTS_CAP = 20000;          // P1: 비정상 점수(예: 99999) 차단 상한
+const FB_TIMEOUT_MS = 7000;        // P8: 저장 타임아웃 여유 (기존 2.6초)
+const OUTBOX_MAX_ATTEMPTS = 3;     // P8: 백오프 재시도 최대 3회
+const PIN_SALT = 'sejong-pin-v5';
+const PIN_ROUNDS = 200;            // SHA-256 반복 해시 (평문 PIN 미저장 · P2)
+const MAX_LEARNED_IDS_LEN = 1600;
+const MAX_WRONGBOOK_LEN = 6000;
 
 const byId = new Map(ITEMS.map(function (it) { return [it.id, it]; }));
 const byWord = new Map(ITEMS.map(function (it) { return [it.correct, it]; }));
@@ -1249,6 +1298,69 @@ function hashStr(s) {
   for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
   return h >>> 0;
 }
+/* SHA-256 (동기 · 외부 라이브러리 없이 오프라인 동작) — 교사 PIN 해시 저장용(P2) */
+function sha256Hex(str) {
+  var K = [
+    0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+    0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+    0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+    0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+    0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+    0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+    0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+    0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
+  ];
+  var H = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19];
+  var s = String(str == null ? '' : str), bytes = [];
+  for (var i = 0; i < s.length; i++) {
+    var c = s.charCodeAt(i);
+    if (c < 0x80) bytes.push(c);
+    else if (c < 0x800) bytes.push(0xc0 | (c >> 6), 0x80 | (c & 63));
+    else if (c >= 0xd800 && c <= 0xdbff && i + 1 < s.length) {
+      var c2 = s.charCodeAt(++i);
+      var cp = 0x10000 + ((c - 0xd800) << 10) + (c2 - 0xdc00);
+      bytes.push(0xf0 | (cp >> 18), 0x80 | ((cp >> 12) & 63), 0x80 | ((cp >> 6) & 63), 0x80 | (cp & 63));
+    } else bytes.push(0xe0 | (c >> 12), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63));
+  }
+  var bitLen = bytes.length * 8;
+  bytes.push(0x80);
+  while (bytes.length % 64 !== 56) bytes.push(0);
+  var hi = Math.floor(bitLen / 0x100000000);
+  bytes.push((hi >>> 24) & 255, (hi >>> 16) & 255, (hi >>> 8) & 255, hi & 255);
+  bytes.push((bitLen >>> 24) & 255, (bitLen >>> 16) & 255, (bitLen >>> 8) & 255, bitLen & 255);
+  var W = new Array(64);
+  function rotr(x, n) { return (x >>> n) | (x << (32 - n)); }
+  for (var off = 0; off < bytes.length; off += 64) {
+    for (var t = 0; t < 16; t++) W[t] = ((bytes[off + t * 4] << 24) | (bytes[off + t * 4 + 1] << 16) | (bytes[off + t * 4 + 2] << 8) | bytes[off + t * 4 + 3]) >>> 0;
+    for (t = 16; t < 64; t++) {
+      var s0 = rotr(W[t - 15], 7) ^ rotr(W[t - 15], 18) ^ (W[t - 15] >>> 3);
+      var s1 = rotr(W[t - 2], 17) ^ rotr(W[t - 2], 19) ^ (W[t - 2] >>> 10);
+      W[t] = (W[t - 16] + s0 + W[t - 7] + s1) >>> 0;
+    }
+    var a = H[0], b = H[1], cc = H[2], d = H[3], e = H[4], f = H[5], g = H[6], h = H[7];
+    for (t = 0; t < 64; t++) {
+      var S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
+      var ch = (e & f) ^ (~e & g);
+      var temp1 = (h + S1 + ch + K[t] + W[t]) >>> 0;
+      var S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
+      var maj = (a & b) ^ (a & cc) ^ (b & cc);
+      var temp2 = (S0 + maj) >>> 0;
+      h = g; g = f; f = e; e = (d + temp1) >>> 0; d = cc; cc = b; b = a; a = (temp1 + temp2) >>> 0;
+    }
+    H[0] = (H[0] + a) >>> 0; H[1] = (H[1] + b) >>> 0; H[2] = (H[2] + cc) >>> 0; H[3] = (H[3] + d) >>> 0;
+    H[4] = (H[4] + e) >>> 0; H[5] = (H[5] + f) >>> 0; H[6] = (H[6] + g) >>> 0; H[7] = (H[7] + h) >>> 0;
+  }
+  var out = '';
+  for (var k = 0; k < 8; k++) out += ('00000000' + H[k].toString(16)).slice(-8);
+  return out;
+}
+function hashPin(pin) {
+  var h = sha256Hex(PIN_SALT + ':' + normPin(pin));
+  for (var i = 1; i < PIN_ROUNDS; i++) h = sha256Hex(h + ':' + PIN_SALT);
+  return h;
+}
+var _defaultPinHash = '';
+function defaultPinHash() { if (!_defaultPinHash) _defaultPinHash = hashPin('1234'); return _defaultPinHash; }
 function randFn(seed) {
   var t = seed >>> 0;
   return function () {
@@ -1293,7 +1405,12 @@ function save(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); 
 
 let settings = load(LS.settings, {});
 if (!settings || typeof settings !== 'object') settings = {};
-settings = Object.assign({ pin: '1234', sound: true, firebaseUrl: DEFAULT_FB_URL, classCode: DEFAULT_CLASS }, settings);
+settings = Object.assign({ sound: true, firebaseUrl: DEFAULT_FB_URL, classCode: DEFAULT_CLASS, allowRetake: true }, settings);
+/* P2: 평문 pin 은 저장하지 않아요. 예전에 저장된 pin 이 있으면 해시(pinHash)로 바꿔 두고 지워요. */
+if (settings.pin) { if (!settings.pinHash) settings.pinHash = hashPin(normPin(settings.pin)); }
+delete settings.pin;
+if (typeof settings.pinHash !== 'string' || !/^[0-9a-f]{64}$/.test(settings.pinHash)) settings.pinHash = '';
+settings.allowRetake = settings.allowRetake !== false;
 if (!String(settings.firebaseUrl || '').trim()) settings.firebaseUrl = DEFAULT_FB_URL;
 if (normClassCode(settings.classCode).length !== 4) settings.classCode = DEFAULT_CLASS;
 else settings.classCode = normClassCode(settings.classCode);
@@ -1330,6 +1447,18 @@ let bookStatus = 'all', bookGrade = 'all';
 let recClass = 'all', recStudent = 'all', recGrade = 'all', recMode = 'all';
 let wrongGrade = 'all', wrongExam = 'all';
 let exSource = 'random', exManualGrade = '1', exManualQuery = '', exManualSelected = [], exAutoPicked = [];
+/* ── v5 상태 ── */
+var pointsBaseline = {};            // P5: 로컬 계산 변화량(delta) 기준점
+var doneToggleLock = {};            // P15: '공부했어요' 연타 방지
+var statusLoaded = false;           // P6: 친구들 점수 첫 로드 여부
+var cloudStudentsQueued = false;
+var metaSeen = { students: '', teacher: '' }; // P7: c_meta/{반} 버전 마커
+var pinFailCount = 0, pinLockUntil = 0;
+var outbox = load(LS.outbox, []); if (!Array.isArray(outbox)) outbox = [];
+var outboxFlushing = false, outboxTimer = null;
+var metaBumpTimer = null, metaBumpPending = false, metaBumpKind = '';
+var cloudSyncQueued = false, cloudSyncWaiters = [];
+var adoptBusy = {};
 
 /* ── 소리 ── */
 let actx = null;
@@ -1413,7 +1542,9 @@ function touchStudent(name, num, grade, classCode) {
   if (!st) { st = { key: key, name: nm, num: nu, grade: gr, classCode: cc || clsCode(), lastSeen: nowIso() }; students.push(st); }
   else { st.name = nm; st.num = nu; st.grade = gr; if (cc) st.classCode = cc; st.lastSeen = nowIso(); }
   save(LS.students, students);
-  syncStudentDoc(st);
+  /* P4: 로그인할 때 전체 문서를 0점으로 PUT 하지 않아요. 먼저 원격 문서를 GET 해서 기존 점수·기록을 보존하고,
+     lastSeenAt 같은 필요한 필드만 PATCH 해요. */
+  if (fbBase()) { try { adoptCloudStudent(st); } catch (e) {} }
   return st;
 }
 function setCurrent(st) {
@@ -1422,7 +1553,16 @@ function setCurrent(st) {
 }
 function latestLevelTest(sk) {
   var arr = levelTests[sk] || [];
-  return arr.length ? arr[arr.length - 1] : null;
+  if (arr.length) return arr[arr.length - 1];
+  /* 다른 기기에서 실력 테스트를 봤다면 기록(c_records)에서 찾아요 (P4) */
+  var found = null;
+  (records || []).forEach(function (r) {
+    if (r && r.studentKey === sk && r.mode === 'level-test') {
+      if (!found || String(r.date || '') > String(found.date || '')) found = r;
+    }
+  });
+  if (found) return { date: found.date, score: Number(found.score) || 0, correct: found.correct, total: found.total, gradeTitle: (found.level && found.level.gradeTitle) || '', recommendedGrade: (found.level && found.level.recommendedGrade) || 1 };
+  return null;
 }
 
 /* ═══════════════ 우리반 맞춤법 순위: 점수 변환 & 실시간 동기화 ═══════════════ */
@@ -1465,6 +1605,8 @@ function computeStudentPoints(sk) {
   var gradPts = gradCount * 15;
   var levelPts = levelCount ? 50 : 0;
   var total = learnedPts + choicePts + writePts + gradPts + examPts + levelPts;
+  if (!isFinite(total) || total < 0) total = 0;
+  if (total > POINTS_CAP) total = POINTS_CAP; // P1: 비정상 폭주값 상한
   return {
     points: total, learnedCount: doneCount, quizCorrect: choiceCorrect, writeCorrect: writeCorrect,
     graduatedCount: gradCount, examCount: examCount, levelScore: levelScore,
@@ -1478,18 +1620,33 @@ function rankGradeTitle(pts) {
   if (pts >= 100) return { icon: '✏️', title: '집현전 견습생' };
   return { icon: '🌱', title: '한글 새싹' };
 }
+/* P5: 본인 기기에서 '공부했어요' 를 해제하면 즉시 차감되도록,
+   로컬 계산값의 변화량(delta)을 클라우드에서 받아온 누적 점수에 반영해요.
+   다른 기기에서 더 많이 진행해 받아온 값(클라우드/로컬 최대값)은 기준점으로 보존해 충돌을 줄여요. */
+var POINT_FIELDS = ['points', 'learnedCount', 'quizCorrect', 'writeCorrect', 'graduatedCount', 'examCount'];
+function pointsSnapshot(p) {
+  return { points: p.points, learnedCount: p.learnedCount, quizCorrect: p.quizCorrect, writeCorrect: p.writeCorrect, graduatedCount: p.graduatedCount, examCount: p.examCount };
+}
+function seedPointsBaseline(sk) {
+  if (!sk) return;
+  pointsBaseline[sk] = pointsSnapshot(computeStudentPoints(sk));
+}
 function studentPointsFields(st) {
   var p = computeStudentPoints(st.key);
-  var prev = Number(st.points) || 0;
-  if (prev > p.points) { // 다른 기기에서 받아온 더 높은 점수는 유지
-    p.points = prev;
-    p.learnedCount = Math.max(p.learnedCount, Number(st.learnedCount) || 0);
-    p.quizCorrect = Math.max(p.quizCorrect, Number(st.quizCorrect) || 0);
-    p.writeCorrect = Math.max(p.writeCorrect, Number(st.writeCorrect) || 0);
-    p.graduatedCount = Math.max(p.graduatedCount, Number(st.graduatedCount) || 0);
-    p.examCount = Math.max(p.examCount, Number(st.examCount) || 0);
-    p.levelScore = Math.max(p.levelScore, Number(st.levelScore) || 0);
+  var raw = pointsSnapshot(p);
+  var b = pointsBaseline[st.key];
+  if (!b) {
+    pointsBaseline[st.key] = raw;
+    POINT_FIELDS.forEach(function (f) { if ((Number(st[f]) || 0) > p[f]) p[f] = Number(st[f]) || 0; });
+  } else {
+    POINT_FIELDS.forEach(function (f) {
+      var dv = raw[f] - (Number(b[f]) || 0);
+      p[f] = Math.max(0, (Number(st[f]) || 0) + dv);
+    });
+    pointsBaseline[st.key] = raw;
   }
+  if (p.points > POINTS_CAP) p.points = POINTS_CAP;
+  p.levelScore = Math.max(Number(st.levelScore) || 0, Number(p.levelScore) || 0);
   return p;
 }
 function syncStudentDoc(st) {
@@ -1502,7 +1659,7 @@ function syncStudentDoc(st) {
     current.points = st.points; current.learnedCount = st.learnedCount; current.quizCorrect = st.quizCorrect;
     current.writeCorrect = st.writeCorrect; current.graduatedCount = st.graduatedCount; current.examCount = st.examCount; current.levelScore = st.levelScore;
   }
-  putCloudStudent(st);
+  patchStudentProgress(st);
   return p;
 }
 function refreshStudentPoints(sk) {
@@ -1511,63 +1668,302 @@ function refreshStudentPoints(sk) {
   return syncStudentDoc(st);
 }
 
-/* ── 실시간 동기화: c_students / c_records (항목별 키로 PUT — 배열 통째 PUT 금지) ── */
+/* ── 실시간 동기화: c_students / c_records + c_meta 버전 마커(P7) + 항목별 PATCH ── */
 var cloudSyncState = { ok: null, at: 0, err: '' };
 var cloudSyncBusy = false, cloudSyncAt = 0;
 var cloudStudentsSyncing = false, cloudStudentsAt = 0;
 function classCodeOfStudent(s) { return normClassCode(s && s.classCode) || clsCode(); }
+
+/* ── P1: 서버에서 읽어온 문서 검증/정리 (이상 점수·형식 위반 차단) ── */
+function clampInt(v, min, max, def) {
+  if (v === undefined || v === null || v === '') return def == null ? 0 : def;
+  var n = Number(v);
+  if (!isFinite(n)) return def == null ? 0 : def;
+  n = Math.floor(n);
+  if (n < min) return min;
+  if (n > max) return max;
+  return n;
+}
+function validStudentKey(k) {
+  return typeof k === 'string' && k.length <= 32 && /^g[1-6]\|\d{0,4}\|[^|]{1,20}$/.test(k);
+}
+function parseLearnedIds(v) {
+  if (typeof v === 'string') return v.split(',').map(function (s) { return norm(s); }).filter(Boolean);
+  if (Array.isArray(v)) return v.map(function (s) { return norm(s); }).filter(Boolean);
+  return [];
+}
+function sanitizeStudentDoc(d, pathKey) {
+  if (!d || typeof d !== 'object') return null;
+  if (d.deleted === true) return null; // 교사가 명단에서 지운 학생(소프트 삭제 표시)
+  var key = (typeof d.key === 'string' && d.key) ? d.key : pathKey;
+  if (!validStudentKey(key)) return null;
+  if (pathKey && key !== pathKey) return null;
+  var name = norm(d.name);
+  if (!name || name.length > 20) return null;
+  var grade = Number(d.grade);
+  if (!(grade >= 1 && grade <= 6)) return null;
+  var num = normNum(d.num); if (num.length > 4) return null;
+  var rawPts = (d.points === undefined || d.points === null || d.points === '') ? 0 : Number(d.points);
+  if (!isFinite(rawPts) || rawPts < 0 || rawPts > POINTS_CAP) return null; // P1: 99999 같은 조작값 거부
+  var out = {
+    key: key, num: num, name: name, grade: Math.floor(grade),
+    classCode: normClassCode(d.classCode),
+    lastSeenAt: typeof d.lastSeenAt === 'string' ? d.lastSeenAt.slice(0, 40) : '',
+    points: Math.floor(rawPts),
+    learnedCount: clampInt(d.learnedCount, 0, ITEMS.length, 0),
+    quizCorrect: clampInt(d.quizCorrect, 0, 50000, 0),
+    writeCorrect: clampInt(d.writeCorrect, 0, 50000, 0),
+    graduatedCount: clampInt(d.graduatedCount, 0, ITEMS.length, 0),
+    examCount: clampInt(d.examCount, 0, 10000, 0),
+    levelScore: clampInt(d.levelScore, 0, 100, 0)
+  };
+  if (d.learnedIds != null) {
+    var lids = parseLearnedIds(d.learnedIds).filter(function (id) { return !!byId.get(id); });
+    out.learnedIds = lids.slice(0, ITEMS.length).join(',');
+  }
+  if (typeof d.wrongbook === 'string' && d.wrongbook.length <= MAX_WRONGBOOK_LEN) {
+    try { if (Array.isArray(JSON.parse(d.wrongbook || '[]'))) out.wrongbook = d.wrongbook; } catch (e) {}
+  }
+  return out;
+}
+var REC_MODES = { choice: 1, write: 1, 'level-test': 1, class: 1, manual: 1 };
+function sanitizeRecord(r, pathId) {
+  if (!r || typeof r !== 'object') return null;
+  if (r.deleted === true) return null; // 교사가 지운 기록(소프트 삭제 표시)은 되살리지 않아요
+  var id = String(r.id || pathId || '');
+  if (!id || id.length > 48) return null;
+  if (pathId && id !== pathId) return null;
+  var sk = String(r.studentKey || '');
+  if (!validStudentKey(sk)) return null;
+  var total = clampInt(r.total, 0, 300, 0);
+  var correct = clampInt(r.correct, 0, total, 0);
+  var mode = REC_MODES[r.mode] ? r.mode : 'manual';
+  var rec = {
+    id: id, studentKey: sk, name: norm(r.name).slice(0, 20), num: normNum(r.num).slice(0, 4),
+    grade: clampInt(r.grade, 1, 6, 1), classCode: normClassCode(r.classCode),
+    mode: mode, modeLabel: String(r.modeLabel || mode).slice(0, 40), source: String(r.source || '').slice(0, 20),
+    correct: correct, total: total,
+    score: (r.score === undefined || r.score === null || r.score === '') ? null : clampInt(r.score, 0, 100, 0),
+    hints: clampInt(r.hints, 0, 300, 0),
+    hintCorrect: clampInt(r.hintCorrect, 0, correct, 0),
+    choiceCorrect: clampInt(r.choiceCorrect, 0, correct, 0),
+    writeCorrect: clampInt(r.writeCorrect, 0, correct, 0),
+    memo: String(r.memo || '').slice(0, 300),
+    examCode: r.examCode ? String(r.examCode).slice(0, 12) : null,
+    examTitle: r.examTitle ? String(r.examTitle).slice(0, 60) : null,
+    date: typeof r.date === 'string' ? r.date.slice(0, 40) : '',
+    wrongWords: [], itemIds: []
+  };
+  if (Array.isArray(r.wrongWords)) {
+    rec.wrongWords = r.wrongWords.slice(0, 60).map(function (w) {
+      if (!w || typeof w !== 'object') return null;
+      return { itemId: w.itemId ? String(w.itemId).slice(0, 12) : null, word: String(w.word || '').slice(0, 20), given: String(w.given || '').slice(0, 20) };
+    }).filter(Boolean);
+  }
+  if (Array.isArray(r.itemIds)) {
+    rec.itemIds = r.itemIds.filter(function (x) { return typeof x === 'string' && !!byId.get(x); }).slice(0, 200);
+  }
+  if (r.level && typeof r.level === 'object') {
+    rec.level = { score: clampInt(r.level.score, 0, 100, 0), gradeTitle: String(r.level.gradeTitle || '').slice(0, 30), recommendedGrade: clampInt(r.level.recommendedGrade, 1, 6, 1) };
+  }
+  return rec;
+}
+
+/* ── P4/P5: 단어장 완료(learnedIds)·오답 단어장(wrongbook)을 학생 문서에 압축해 보관 ── */
+function compressLearnedIds(sk) {
+  var ids = Object.keys(doneMap[sk] || {}).filter(function (id) { return !!byId.get(id); });
+  ids.sort();
+  var s = ids.join(',');
+  if (s.length > MAX_LEARNED_IDS_LEN) s = s.slice(0, MAX_LEARNED_IDS_LEN).replace(/,?[^,]*$/, '');
+  return s;
+}
+function compressWrongbook(sk) {
+  var wb = wrongbook[sk] || {}, out = [];
+  Object.keys(wb).forEach(function (id) {
+    var e = wb[id]; if (!e || !byId.get(id)) return;
+    out.push({
+      i: id, c: clampInt(e.wrongCount, 0, 999, 0), s: clampInt(e.streak, 0, 99, 0),
+      t: e.status === 'graduated' ? 2 : (e.status === 'mastered' ? 1 : 0),
+      g: String(e.lastWrongGiven || '').slice(0, 20), a: String(e.lastWrongAt || '').slice(0, 30), u: String(e.updatedAt || '').slice(0, 30)
+    });
+  });
+  out.sort(function (a, b) { return (b.c - a.c) || String(b.u).localeCompare(String(a.u)); });
+  out = out.slice(0, 80);
+  var s = JSON.stringify(out);
+  while (s.length > MAX_WRONGBOOK_LEN && out.length > 1) { out.pop(); s = JSON.stringify(out); }
+  return s;
+}
+function restoreLearnedIds(sk, v) {
+  var ids = parseLearnedIds(v), changed = false;
+  if (!doneMap[sk]) doneMap[sk] = {};
+  ids.forEach(function (id) { if (byId.get(id) && !doneMap[sk][id]) { doneMap[sk][id] = nowIso(); changed = true; } });
+  if (changed) save(LS.done, doneMap);
+  return changed;
+}
+function restoreWrongbook(sk, v) {
+  var arr = [];
+  if (typeof v === 'string' && v) { try { arr = JSON.parse(v); } catch (e) { arr = []; } }
+  else if (Array.isArray(v)) arr = v;
+  if (!Array.isArray(arr)) return false;
+  var changed = false;
+  if (!wrongbook[sk]) wrongbook[sk] = {};
+  arr.forEach(function (o) {
+    if (!o || !o.i) return;
+    var it = byId.get(o.i); if (!it) return;
+    var status = o.t === 2 ? 'graduated' : (o.t === 1 ? 'mastered' : 'confused');
+    var cur = wrongbook[sk][o.i];
+    if (!cur) {
+      wrongbook[sk][o.i] = {
+        itemId: it.id, word: it.correct, wrong: it.wrong, grade: it.grade, sentence: it.sentence,
+        explanation: it.explanation, tip: it.tip, wrongCount: clampInt(o.c, 1, 999, 1), streak: clampInt(o.s, 0, 99, 0), status: status,
+        lastWrongGiven: String(o.g || '').slice(0, 20), lastWrongAt: String(o.a || '').slice(0, 30), updatedAt: String(o.u || '').slice(0, 30)
+      };
+      changed = true;
+    } else {
+      var c2 = clampInt(o.c, 0, 999, 0);
+      if (c2 > (Number(cur.wrongCount) || 0)) { cur.wrongCount = c2; changed = true; }
+      if (String(o.u || '') > String(cur.updatedAt || '')) {
+        cur.status = status; cur.streak = clampInt(o.s, 0, 99, 0);
+        cur.lastWrongGiven = String(o.g || '').slice(0, 20); cur.lastWrongAt = String(o.a || '').slice(0, 30); cur.updatedAt = String(o.u || '').slice(0, 30);
+        changed = true;
+      }
+    }
+  });
+  if (changed) save(LS.wrongbook, wrongbook);
+  return changed;
+}
+
 function studentDocOf(st) {
+  var p = studentPointsFields(st);
   return {
     key: st.key, num: st.num || '', name: st.name, grade: Number(st.grade),
     classCode: classCodeOfStudent(st), lastSeenAt: st.lastSeen || nowIso(),
-    points: Number(st.points) || 0, learnedCount: Number(st.learnedCount) || 0,
-    quizCorrect: Number(st.quizCorrect) || 0, writeCorrect: Number(st.writeCorrect) || 0,
-    graduatedCount: Number(st.graduatedCount) || 0, examCount: Number(st.examCount) || 0,
-    levelScore: Number(st.levelScore) || 0
+    points: Math.min(POINTS_CAP, Math.max(0, Number(p.points) || 0)), learnedCount: p.learnedCount,
+    quizCorrect: p.quizCorrect, writeCorrect: p.writeCorrect,
+    graduatedCount: p.graduatedCount, examCount: p.examCount, levelScore: p.levelScore,
+    learnedIds: compressLearnedIds(st.key), wrongbook: compressWrongbook(st.key)
   };
 }
-function putCloudStudent(st) {
+function studentIdentityPatch(st) {
+  return { key: st.key, num: st.num || '', name: st.name, grade: Number(st.grade), classCode: classCodeOfStudent(st), deleted: null };
+}
+function studentProgressPatch(st, p) {
+  return {
+    points: Math.min(POINTS_CAP, Math.max(0, Number(p.points) || 0)),
+    learnedCount: p.learnedCount, quizCorrect: p.quizCorrect, writeCorrect: p.writeCorrect,
+    graduatedCount: p.graduatedCount, examCount: p.examCount, levelScore: p.levelScore,
+    learnedIds: compressLearnedIds(st.key), wrongbook: compressWrongbook(st.key), lastSeenAt: st.lastSeen || nowIso()
+  };
+}
+/* P4: 학생 진행 상황은 PATCH 로 — 전체 문서를 PUT 해서 다른 기기 기록을 덮어쓰지 않아요 */
+function patchCloudStudent(st, patch, opts) {
   if (!fbBase() || !st || !st.key) return Promise.resolve({ ok: false, skipped: true });
   var cc = classCodeOfStudent(st);
-  return fbReq('c_students/' + cc + '/' + encodeURIComponent(st.key), 'PUT', studentDocOf(st));
+  return fbWrite('c_students/' + cc + '/' + encodeURIComponent(st.key), 'PATCH', patch, { kind: 'student' });
 }
+function patchStudentProgress(st) {
+  if (!fbBase() || !st || !st.key) return Promise.resolve({ ok: false, skipped: true });
+  var p = { points: Number(st.points) || 0, learnedCount: Number(st.learnedCount) || 0, quizCorrect: Number(st.quizCorrect) || 0, writeCorrect: Number(st.writeCorrect) || 0, graduatedCount: Number(st.graduatedCount) || 0, examCount: Number(st.examCount) || 0, levelScore: Number(st.levelScore) || 0 };
+  return patchCloudStudent(st, studentProgressPatch(st, p));
+}
+/* 명단 일괄 등록·이름 수정 등에는 opts.identityOnly=true 로 신원 필드만 PATCH (기존 점수 보존) */
+function putCloudStudent(st, opts) {
+  if (!fbBase() || !st || !st.key) return Promise.resolve({ ok: false, skipped: true });
+  var patch = studentIdentityPatch(st);
+  patch.lastSeenAt = st.lastSeen || nowIso();
+  if (!(opts && opts.identityOnly)) {
+    var p = studentPointsFields(st);
+    patch.points = Math.min(POINTS_CAP, Math.max(0, Number(p.points) || 0));
+    patch.learnedCount = p.learnedCount; patch.quizCorrect = p.quizCorrect; patch.writeCorrect = p.writeCorrect;
+    patch.graduatedCount = p.graduatedCount; patch.examCount = p.examCount; patch.levelScore = p.levelScore;
+  }
+  return patchCloudStudent(st, patch);
+}
+/* P1: 규칙이 DELETE 를 막아도 교사 삭제가 되도록 소프트 삭제(deleted:true)로 표시해요 */
 function deleteCloudStudent(cc, key) {
   if (!fbBase()) return Promise.resolve({ ok: false, skipped: true });
-  return fbReq('c_students/' + (normClassCode(cc) || clsCode()) + '/' + encodeURIComponent(key), 'DELETE');
+  return fbWrite('c_students/' + (normClassCode(cc) || clsCode()) + '/' + encodeURIComponent(key), 'PATCH', { deleted: true, deletedAt: nowIso() }, { kind: 'student', noQueue: true });
 }
 function putCloudRecord(rec) {
   if (!fbBase() || !rec || !rec.id) return Promise.resolve({ ok: false, skipped: true });
-  return fbReq('c_records/' + classOf(rec) + '/' + encodeURIComponent(rec.id), 'PUT', rec);
+  return fbWrite('c_records/' + classOf(rec) + '/' + encodeURIComponent(rec.id), 'PUT', rec, { kind: 'record' });
 }
 function deleteCloudRecord(rec) {
   if (!fbBase() || !rec || !rec.id) return Promise.resolve({ ok: false, skipped: true });
-  return fbReq('c_records/' + classOf(rec) + '/' + encodeURIComponent(rec.id), 'DELETE');
+  return fbWrite('c_records/' + classOf(rec) + '/' + encodeURIComponent(rec.id), 'PATCH', { deleted: true, deletedAt: nowIso() }, { kind: 'record', noQueue: true });
+}
+/* P4: 로그인 시 원격 학생 문서를 먼저 GET — 기존 점수·학습 기록을 보존하고 lastSeenAt 만 PATCH */
+async function adoptCloudStudent(st) {
+  if (!fbBase() || !st || !st.key) return false;
+  if (adoptBusy[st.key]) return false;
+  adoptBusy[st.key] = true;
+  var cc = classCodeOfStudent(st);
+  try {
+    var r = await fbReq('c_students/' + cc + '/' + encodeURIComponent(st.key), 'GET');
+    var d = (r && r.ok && r.data) ? sanitizeStudentDoc(r.data, st.key) : null;
+    if (r && r.ok && r.data && d) {
+      POINT_FIELDS.forEach(function (f) { if ((Number(d[f]) || 0) > (Number(st[f]) || 0)) st[f] = Number(d[f]) || 0; });
+      if (d.levelScore > (Number(st.levelScore) || 0)) st.levelScore = d.levelScore;
+      if (d.lastSeenAt && String(d.lastSeenAt) > String(st.lastSeen || '')) st.lastSeen = d.lastSeenAt;
+      if (d.learnedIds != null) restoreLearnedIds(st.key, d.learnedIds);
+      if (d.wrongbook != null) restoreWrongbook(st.key, d.wrongbook);
+      save(LS.students, students);
+      seedPointsBaseline(st.key);
+      if (current && current.key === st.key) {
+        POINT_FIELDS.forEach(function (f) { current[f] = st[f]; });
+        current.levelScore = st.levelScore;
+        if (curTab === 'status') { renderPodium(); renderRankCard(); }
+        else if (curTab === 'learn') renderLearnList();
+      }
+      await fbWrite('c_students/' + cc + '/' + encodeURIComponent(st.key), 'PATCH', { lastSeenAt: nowIso() }, { kind: 'student' });
+      return true;
+    } else if (r && r.ok && (r.data == null || r.data.deleted === true)) {
+      /* 처음 보는 학생 — 로컬에 진행 기록이 있으면 함께 보내고, 없으면 최소 필드만 PATCH 로 생성 */
+      var patch = studentIdentityPatch(st);
+      patch.lastSeenAt = nowIso();
+      var p = computeStudentPoints(st.key);
+      if (p.points > 0) {
+        patch.points = p.points; patch.learnedCount = p.learnedCount; patch.quizCorrect = p.quizCorrect;
+        patch.writeCorrect = p.writeCorrect; patch.graduatedCount = p.graduatedCount; patch.examCount = p.examCount;
+        patch.levelScore = p.levelScore; patch.learnedIds = compressLearnedIds(st.key); patch.wrongbook = compressWrongbook(st.key);
+      }
+      await fbWrite('c_students/' + cc + '/' + encodeURIComponent(st.key), 'PATCH', patch, { kind: 'student' });
+    }
+  } catch (e) {}
+  finally { delete adoptBusy[st.key]; }
+  return false;
 }
 function mergeCloudStudents(map) {
   if (!map || typeof map !== 'object') return false;
-  var changed = false;
+  var changed = false, reseed = {};
   Object.keys(map).forEach(function (k) {
-    var d = map[k];
-    if (!d || typeof d !== 'object' || !norm(d.name)) return;
-    var key = d.key || k;
+    var d = sanitizeStudentDoc(map[k], k);
+    if (!d) return; // P1: 형식 위반·비정상 점수 문서는 무시
+    var key = d.key;
     var st = students.find(function (s) { return s.key === key; });
     if (!st) {
       st = {
-        key: key, name: norm(d.name), num: normNum(d.num), grade: Number(d.grade) || 0,
-        classCode: normClassCode(d.classCode) || clsCode(), lastSeen: d.lastSeenAt || nowIso(), cloud: true
+        key: key, name: d.name, num: d.num, grade: Number(d.grade) || 0,
+        classCode: d.classCode || clsCode(), lastSeen: d.lastSeenAt || nowIso(), cloud: true
       };
       students.push(st); changed = true;
     }
     if (d.lastSeenAt && String(d.lastSeenAt) > String(st.lastSeen || '')) { st.lastSeen = d.lastSeenAt; changed = true; }
-    ['points', 'levelScore', 'learnedCount', 'quizCorrect', 'writeCorrect', 'graduatedCount', 'examCount'].forEach(function (f) {
+    POINT_FIELDS.forEach(function (f) {
       var v = Number(d[f]) || 0;
       if (v > (Number(st[f]) || 0)) { st[f] = v; changed = true; }
     });
     if (!st.classCode && d.classCode) { st.classCode = d.classCode; changed = true; }
     if (!st.num && d.num) { st.num = normNum(d.num); changed = true; }
     if (!st.grade && d.grade) { st.grade = Number(d.grade); changed = true; }
+    /* P4: 다른 기기에서 공부한 learnedIds·wrongbook 복원 (내 기기(current)는 로그인 시 adoptCloudStudent 에서만 복원) */
+    if (!(current && current.key === key)) {
+      if (d.learnedIds != null && restoreLearnedIds(key, d.learnedIds)) { changed = true; reseed[key] = 1; }
+      if (d.wrongbook != null && restoreWrongbook(key, d.wrongbook)) { changed = true; reseed[key] = 1; }
+    }
   });
   if (changed) save(LS.students, students);
+  Object.keys(reseed).forEach(function (k) { seedPointsBaseline(k); });
   return changed;
 }
 function mergeCloudRecords(map) {
@@ -1576,57 +1972,123 @@ function mergeCloudRecords(map) {
   records.forEach(function (r) { if (r && r.id) ids[r.id] = true; });
   var changed = false;
   Object.keys(map).forEach(function (id) {
-    var r = map[id];
-    if (!r || typeof r !== 'object' || !r.id) return;
+    var r = sanitizeRecord(map[id], id);
+    if (!r) return; // P1: 비정상 레코드 무시
     if (!ids[r.id]) { records.push(r); ids[r.id] = true; changed = true; }
   });
   if (changed) {
     records.sort(function (a, b) { return String(b.date || '').localeCompare(String(a.date || '')); });
     if (records.length > 3000) records.length = 3000;
     save(LS.records, records);
+    /* 클라우드에서 합쳐진 기록은 '다른 기기 기록'이므로 델타 기준점을 다시 잡아 이중 가산을 막아요 (P5) */
+    students.forEach(function (s) { seedPointsBaseline(s.key); });
   }
   return changed;
 }
-async function syncClassCloud(opts) {
-  if (!fbBase()) return false;
+
+/* ── P7: c_meta/{반} 버전 마커 — 바뀐 게 없으면 무거운 c_students·c_records 를 다시 읽지 않아요 ── */
+function bumpCloudMeta(kind) {
+  if (!fbBase()) return;
+  metaBumpPending = true; metaBumpKind = String(kind || '');
+  if (metaBumpTimer) clearTimeout(metaBumpTimer);
+  metaBumpTimer = setTimeout(function () { flushMetaBump(); }, 300);
+}
+function flushMetaBump() {
+  if (!metaBumpPending || !fbBase()) return Promise.resolve({ ok: false, skipped: true });
+  metaBumpPending = false;
+  var payload = { ver: String(Date.now()) + '_' + Math.floor(Math.random() * 1e6), at: nowIso() };
+  if (metaBumpKind) payload.kind = metaBumpKind.slice(0, 12);
+  metaBumpKind = '';
+  return fbReq('c_meta/' + clsCode(), 'PATCH', payload);
+}
+async function checkCloudMeta(kind) {
+  if (!fbBase()) return { known: false };
+  var r = await fbReq('c_meta/' + clsCode(), 'GET');
+  if (r && r.ok && r.data && typeof r.data === 'object' && r.data.ver) {
+    var v = String(r.data.ver);
+    if (kind === 'teacher' && metaSeen.teacher === v) return { known: true, changed: false, ver: v };
+    if (kind === 'students' && metaSeen.students === v) return { known: true, changed: false, ver: v };
+    return { known: true, changed: true, ver: v };
+  }
+  return { known: false };
+}
+function syncClassCloud(opts) {
+  if (!fbBase()) return Promise.resolve(false);
   var force = !!(opts && opts.force);
   var now = Date.now();
-  if (cloudSyncBusy) return false;
-  if (!force && now - cloudSyncAt < 3000) return false;
+  if (cloudSyncBusy) {
+    if (!force) return Promise.resolve(false);
+    cloudSyncQueued = true;
+    return new Promise(function (resolve) { cloudSyncWaiters.push(resolve); });
+  }
+  if (!force && now - cloudSyncAt < 3000) return Promise.resolve(false);
   cloudSyncBusy = true; cloudSyncAt = now;
   var cc = clsCode();
-  try {
-    var rs = await Promise.all([
-      fbReq('c_students/' + cc, 'GET'),
-      fbReq('c_records/' + cc, 'GET')
-    ]);
-    var rS = rs[0] || {}, rR = rs[1] || {};
-    if (!rS.ok && !rR.ok) {
-      cloudSyncState = { ok: false, at: Date.now(), err: String(rS.status || rR.status || 'error') };
-      return false;
-    }
-    cloudSyncState = { ok: !!(rS.ok && rR.ok), at: Date.now(), err: !rS.ok ? 'c_students' : (!rR.ok ? 'c_records' : '') };
+  return (async function () {
     var changed = false;
-    if (rS.ok) changed = mergeCloudStudents(rS.data) || changed;
-    if (rR.ok) changed = mergeCloudRecords(rR.data) || changed;
-    return changed;
-  } catch (e) {
-    cloudSyncState = { ok: false, at: Date.now(), err: String(e) };
-    return false;
-  } finally { cloudSyncBusy = false; }
+    try {
+      var m = await checkCloudMeta('teacher');
+      if (!force && m.known && !m.changed) {
+        cloudSyncState = { ok: true, at: Date.now(), err: '' };
+        return false;
+      }
+      if (m.known) metaSeen.teacher = m.ver;
+      var rs = await Promise.all([
+        fbReq('c_students/' + cc, 'GET'),
+        fbReq('c_records/' + cc, 'GET')
+      ]);
+      var rS = rs[0] || {}, rR = rs[1] || {};
+      if (!rS.ok && !rR.ok) {
+        cloudSyncState = { ok: false, at: Date.now(), err: String(rS.status || rR.status || 'error') };
+        return false;
+      }
+      cloudSyncState = { ok: !!(rS.ok && rR.ok), at: Date.now(), err: !rS.ok ? 'c_students' : (!rR.ok ? 'c_records' : '') };
+      if (rS.ok) changed = mergeCloudStudents(rS.data) || changed;
+      if (rR.ok) changed = mergeCloudRecords(rR.data) || changed;
+      return changed;
+    } catch (e) {
+      cloudSyncState = { ok: false, at: Date.now(), err: String(e) };
+      return false;
+    } finally {
+      cloudSyncBusy = false;
+      var waiters = cloudSyncWaiters; cloudSyncWaiters = [];
+      if (cloudSyncQueued) {
+        cloudSyncQueued = false;
+        syncClassCloud({ force: true }).then(function (ch2) { waiters.forEach(function (fn) { fn(ch2); }); });
+      } else {
+        waiters.forEach(function (fn) { fn(changed); });
+      }
+    }
+  })();
 }
-async function syncClassStudentsFromCloud(force) {
-  if (!fbBase()) return false;
+function syncClassStudentsFromCloud(force) {
+  if (!fbBase()) return Promise.resolve(false);
   var now = Date.now();
-  if (cloudStudentsSyncing) return false;
-  if (!force && now - cloudStudentsAt < 5000) return false;
+  if (cloudStudentsSyncing) { if (force) cloudStudentsQueued = true; return Promise.resolve(false); }
+  if (!force && now - cloudStudentsAt < 5000) return Promise.resolve(false);
   cloudStudentsSyncing = true; cloudStudentsAt = now;
-  try {
-    var r = await fbReq('c_students/' + clsCode(), 'GET');
-    if (!r || !r.ok) return false;
-    return mergeCloudStudents(r.data);
-  } catch (e) { return false; }
-  finally { cloudStudentsSyncing = false; }
+  return (async function () {
+    try {
+      var m = await checkCloudMeta('students');
+      if (!force && m.known && !m.changed) return false;
+      if (m.known) metaSeen.students = m.ver;
+      var r = await fbReq('c_students/' + clsCode(), 'GET');
+      if (!r || !r.ok) return false;
+      statusLoaded = true;
+      return mergeCloudStudents(r.data);
+    } catch (e) { return false; }
+    finally {
+      cloudStudentsSyncing = false;
+      if (cloudStudentsQueued) {
+        cloudStudentsQueued = false;
+        setTimeout(function () {
+          syncClassStudentsFromCloud(true).then(function () {
+            if (curTab === 'status' && current) { renderPodium(); renderRankCard(); }
+          });
+        }, 30);
+      }
+    }
+  })();
 }
 function rankEntries() {
   var cc = clsCode();
@@ -1647,21 +2109,24 @@ function rankEntries() {
   return list;
 }
 function rankRowHTML(e, rank, tied) {
-  var medal = rank === 1 ? '🥇' : rank === 2 ? '🥈' : rank === 3 ? '🥉' : String(rank);
+  var noRank = (rank == null);
+  var medal = noRank ? '🌱' : (rank === 1 ? '🥇' : rank === 2 ? '🥈' : rank === 3 ? '🥉' : String(rank));
   var gt = rankGradeTitle(e.points);
-  return '<div class="rank-row' + (rank <= 3 ? ' top' + rank : '') + (e.isMe ? ' me' : '') + '">' +
+  return '<div class="rank-row' + (!noRank && rank <= 3 ? ' top' + rank : '') + (e.isMe ? ' me' : '') + '">' +
     '<span class="rank-badge">' + medal + '</span>' +
-    (tied ? '<span class="rank-tie">공동 ' + rank + '위</span>' : '') +
+    (noRank ? '<span class="rank-tie">도전 중</span>' : (tied ? '<span class="rank-tie">공동 ' + rank + '위</span>' : '')) +
     '<span class="rank-name">' + esc(e.name) + (e.isMe ? ' <em>나</em>' : '') +
       '<small>' + gradeLabel(e.grade) + (e.num ? ' ' + esc(e.num) + '번' : '') + '</small></span>' +
     '<span class="rank-grade">' + gt.icon + ' ' + gt.title + '</span>' +
     '<span class="rank-pts"><b>' + e.points + '</b>점</span>' +
   '</div>';
 }
-/* 동점 처리: 같은 점수는 같은 등수, 다음 등수는 앞선 인원만큼 건너뛰어요 (1, 1, 3 …) */
+/* 동점 처리: 같은 점수는 같은 등수, 다음 등수는 앞선 인원만큼 건너뛰어요 (1, 1, 3 …)
+   P10: 0점은 아직 순위가 없어요(null) — '아직 점수 획득 전' / '도전 중'으로 표시 */
 function rankWithTies(list) {
   var out = [], prevPts = null, prevRank = 0;
   (list || []).forEach(function (e, i) {
+    if (!e || (Number(e.points) || 0) <= 0) { out.push(null); return; }
     var rk = (prevPts !== null && e.points === prevPts) ? prevRank : i + 1;
     prevPts = e.points; prevRank = rk;
     out.push(rk);
@@ -1670,7 +2135,7 @@ function rankWithTies(list) {
 }
 function tieCountsOf(ranks) {
   var m = {};
-  (ranks || []).forEach(function (r) { m[r] = (m[r] || 0) + 1; });
+  (ranks || []).forEach(function (r) { if (r != null) m[r] = (m[r] || 0) + 1; });
   return m;
 }
 /* ── 올림픽 시상대: 왼쪽 2등(은) · 가운데 1등(금·왕관) · 오른쪽 3등(동) ── */
@@ -1704,20 +2169,28 @@ function renderPodium() {
   if (!current) { box.hidden = true; return; }
   box.hidden = false;
   var list = rankEntries();
-  var ranks = rankWithTies(list);
+  /* P10: 1점 이상 있는 학생만 시상대에 올라요. 0점은 '아직 점수 획득 전'으로 깔끔하게 처리 */
+  var scored = list.filter(function (e) { return (Number(e.points) || 0) > 0; });
+  var ranks = rankWithTies(scored);
   var ties = tieCountsOf(ranks);
   var order = [1, 0, 2]; // 시상대 배치: 왼쪽 2등 · 가운데 1등 · 오른쪽 3등
   var cols = order.map(function (idx) {
-    var e = list[idx] || null;
+    var e = scored[idx] || null;
     var rk = e ? ranks[idx] : (idx + 1);
-    return podiumColHTML(e, idx + 1, rk, ties[rk] || 1);
+    return podiumColHTML(e, idx + 1, rk, e ? (ties[rk] || 1) : 1);
   }).join('');
+  var loading = !!(fbBase() && !statusLoaded);
   var html = '<div class="podium-head"><h3>🏆 올림픽 시상대</h3>' +
-    '<span class="podium-sub">반 코드 ' + esc(clsCode()) + ' · ' + list.length + '명</span></div>' +
+    '<span class="podium-sub">반 코드 ' + esc(clsCode()) + ' · ' + list.length + '명' + (loading ? ' · 불러오는 중…' : '') + '</span></div>' +
     '<div class="podium" role="list" aria-label="우리 반 1, 2, 3등 시상대">' + cols + '</div>' +
     '<div class="podium-floor" aria-hidden="true"></div>';
-  if (!list.length) {
-    html += '<p class="podium-empty-note muted">아직 참여한 친구가 없어요. 단어장에서 ‘공부했어요’를 누르거나 퀴즈를 풀면 점수가 쌓여요!</p>';
+  if (loading) {
+    html += '<div class="sync-loading">☁ 친구들 점수를 불러오는 중이에요…</div>';
+  }
+  if (!scored.length) {
+    html += '<p class="podium-empty-note muted">' + (list.length
+      ? '아직 점수 획득 전이에요! 친구들이 첫 점수를 모으면 시상대에 올라요.'
+      : '아직 참여한 친구가 없어요. 단어장에서 ‘공부했어요’를 누르거나 퀴즈를 풀면 점수가 쌓여요!') + '</p>';
   }
   box.innerHTML = html;
 }
@@ -1725,8 +2198,10 @@ function renderStatus() {
   if (!current) return;
   renderPodium();
   renderRankCard();
-  syncClassStudentsFromCloud().then(function (changed) {
-    if (changed && curTab === 'status') { renderPodium(); renderRankCard(); }
+  /* P6: 로그인 직후 8초 폴링을 기다리지 않고 즉시 강제 동기화 — 결과와 상관없이 한 번 더 그려요 */
+  syncClassStudentsFromCloud(true).then(function () {
+    statusLoaded = true;
+    if (curTab === 'status') { renderPodium(); renderRankCard(); }
   });
 }
 function renderRankCard() {
@@ -1742,12 +2217,14 @@ function renderRankCard() {
   var me = myIdx >= 0 ? list[myIdx] : null;
   var myPts = computeStudentPoints(current.key);
   var gt = rankGradeTitle(me ? me.points : myPts.points);
-  var myRankLabel = me ? ((ties[ranks[myIdx]] > 1 ? '공동 ' : '') + ranks[myIdx] + '위') : '';
+  var myRankLabel = me ? (ranks[myIdx] == null ? '도전 중' : ((ties[ranks[myIdx]] > 1 ? '공동 ' : '') + ranks[myIdx] + '위')) : '';
+  var loading = !!(fbBase() && !statusLoaded);
   var html = '<div class="rank-head"><h3>🏆 우리반 맞춤법 순위</h3>' +
     '<div class="rank-head-btns">' +
       '<button class="btn tiny ghost' + (rankHelpOpen ? ' on' : '') + '" type="button" data-rank="help" aria-expanded="' + (rankHelpOpen ? 'true' : 'false') + '">? 점수 기준</button>' +
       '<button class="btn tiny ghost" type="button" data-rank="toggle">' + (rankExpanded ? '접기 ▴' : '펼치기 ▾') + '</button>' +
     '</div></div>';
+  if (loading) html += '<div class="sync-loading">☁ 친구들 기록을 불러오는 중이에요…</div>';
   if (me) {
     html += '<div class="rank-me">' +
       '<div class="rank-me-left"><span class="rank-me-rank">' + myRankLabel + '</span>' +
@@ -1763,7 +2240,7 @@ function renderRankCard() {
     if (!rankExpanded && me && myIdx >= 3) show = show.concat([me]);
     html += '<div class="rank-list">' + show.map(function (e) {
       var i = list.indexOf(e);
-      return rankRowHTML(e, ranks[i], ties[ranks[i]] > 1);
+      return rankRowHTML(e, ranks[i], ranks[i] != null && ties[ranks[i]] > 1);
     }).join('') + '</div>';
     if (list.length > 3) {
       html += '<button class="btn ghost small rank-more" type="button" data-rank="toggle">' +
@@ -1774,13 +2251,14 @@ function renderRankCard() {
     html += '<div class="rank-help">' +
       '<h4>점수 변환 기준</h4>' +
       '<ul>' +
-        '<li>📚 단어장 완료(<b>공부했어요</b>): 1쌍당 <b>+5점</b></li>' +
+        '<li>📚 단어장 완료(<b>공부했어요</b>): 1쌍당 <b>+5점</b> (체크를 풀면 -5점)</li>' +
         '<li>📝 빈칸 퀴즈 정답: 1문항당 <b>+10점</b></li>' +
         '<li>✍️ 쓰기 문제 정답: 1문항당 <b>+20점</b> (초성 힌트 사용 시 <b>+12점</b>)</li>' +
         '<li>🎓 오답 단어장 졸업(연속 2회 맞힘): 1낱말당 <b>+15점</b></li>' +
         '<li>🏫 우리말 과거시험 응시: 참여 <b>+20점</b> + 획득 점수(100점 만점) <b>×1점</b></li>' +
         '<li>🌟 실력 테스트 참여: <b>+50점</b> (처음 참여·최고 기록 기준 한 번)</li>' +
         '<li>🤝 동점이면 같은 등수(공동 순위)로 표시돼요. (1위가 둘이면 다음은 3위)</li>' +
+        '<li>🌱 아직 0점이면 순위 대신 <b>도전 중</b>으로 표시돼요.</li>' +
       '</ul>' +
       '<h4>호칭</h4>' +
       '<div class="rank-grades"><span>🌱 한글 새싹 (0~99점)</span><span>✏️ 집현전 견습생 (100~299점)</span><span>📜 지혜로운 선비 (300~699점)</span><span>👑 어전 장원급제 (700점~)</span></div>' +
@@ -1885,10 +2363,22 @@ function enterApp(st, tab) {
   setCurrent(st);
   quizGrades = null; writeGrades = null;
   applyStudentGradeFilter(st);
+  /* P5: 로그인 시점의 로컬 계산값을 기준점으로 잡아 두어야 체크 해제 차감이 정확히 반영돼요 */
+  seedPointsBaseline(st.key);
   $('#screenStart').hidden = true;
   $('#shell').hidden = false;
   renderHeader();
   goTab(tab || 'status', true);
+  /* P6: 로그인 직후 1~2초 안에 친구 명단이 다 모이도록 짧게 재시도 */
+  [600, 1600].forEach(function (ms) {
+    setTimeout(function () {
+      if (curTab === 'status' && current && !document.hidden) {
+        syncClassStudentsFromCloud(true).then(function () {
+          if (curTab === 'status') { renderPodium(); renderRankCard(); }
+        });
+      }
+    }, ms);
+  });
 }
 function showShell(tab) {
   $('#screenStart').hidden = true;
@@ -2298,9 +2788,28 @@ function pickKoVoice() {
   return null;
 }
 function stopSpeak() { try { if (ttsSupported()) window.speechSynthesis.cancel(); } catch (e) {} }
+/* P12: 한국어 음성이 없을 때 안내를 더 친절하게 (설정 → 음성 확인 팁) */
+function ttsHintHTML() {
+  if (!ttsSupported()) return '<div class="tts-hint">🔈 이 기기는 문장 읽어주기를 지원하지 않아요. (기기 설정 → 음성 → 한국어 읽어주기 확인)</div>';
+  var vs = [];
+  try { vs = window.speechSynthesis.getVoices() || []; } catch (e) {}
+  if (!vs.length) return '<div class="tts-hint">🔈 문장 듣기를 누르면 기기의 한국어 음성으로 읽어줘요. 소리가 안 나면 <b>설정 → 음성(또는 접근성 → 내용 읽어주기)</b>에서 한국어 음성을 확인해 주세요.</div>';
+  if (!pickKoVoice()) return '<div class="tts-hint">🔈 이 기기에는 한국어 음성이 없어요. <b>설정 → 음성 → 한국어 음성 추가</b> 후 다시 눌러 주세요.</div>';
+  return '';
+}
 function speakText(text, rate) {
-  if (!ttsSupported()) { toast('이 기기는 읽어주기를 지원하지 않아요'); return false; }
+  if (!ttsSupported()) {
+    toast('이 기기는 읽어주기를 지원하지 않아요. 기기 설정 → 음성에서 한국어 음성을 확인해 주세요.', 2800);
+    return false;
+  }
   try {
+    if (!pickKoVoice()) {
+      var vs = [];
+      try { vs = window.speechSynthesis.getVoices() || []; } catch (e) {}
+      if (!vs.length) toast('한국어 음성을 준비하고 있어요. 잠시 뒤 다시 눌러 주세요. (설정 → 음성 → 한국어 확인)', 2600);
+      else toast('이 기기에는 한국어 음성이 없어요. 설정 → 음성(또는 접근성 → 내용 읽어주기)에서 한국어 음성을 추가해 주세요.', 3000);
+      return false;
+    }
     window.speechSynthesis.cancel();
     var u = new SpeechSynthesisUtterance(String(text || ''));
     u.lang = 'ko-KR';
@@ -2308,10 +2817,13 @@ function speakText(text, rate) {
     u.pitch = 1;
     var v = pickKoVoice();
     if (v) u.voice = v;
-    u.onerror = function () { toast('이 기기에서는 읽어주기를 재생하지 못했어요. 한국어 음성 설정을 확인해 주세요.', 2600); };
+    u.onerror = function () { toast('읽어주기를 재생하지 못했어요. 설정 → 음성에서 한국어 음성을 확인해 주세요.', 2800); };
     window.speechSynthesis.speak(u);
     return true;
-  } catch (e) { toast('이 기기는 읽어주기를 지원하지 않아요'); return false; }
+  } catch (e) {
+    toast('이 기기는 읽어주기를 재생하지 못했어요. 기기 설정 → 음성에서 한국어 음성을 확인해 주세요.', 2600);
+    return false;
+  }
 }
 function sentenceForTts(item, blankOut) {
   var s = String(item.sentence || '').replace(/\u00a0/g, ' ');
@@ -2446,7 +2958,7 @@ function renderQuestion() {
     html += '</div>';
   } else {
     html += '<div class="write-row">';
-    if (!S.answered) html += ttsRowHTML(item);
+    if (!S.answered) html += ttsRowHTML(item) + ttsHintHTML();
     html += '<input id="writeInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="빈칸에 들어갈 낱말을 써 주세요" value="' + esc(S.answered ? (S.given || '') : S.writeDraft) + '"' + (S.answered ? ' disabled' : '') + ' aria-label="답 입력">';
     if (!S.answered) {
       html += '<div class="wr-btns"><button type="button" class="btn ghost" data-ex="hint">💡 초성 힌트</button>' +
@@ -2613,7 +3125,9 @@ function finishSession(timedOut) {
     classCode: classOf(S.student),
     correct: correct, total: total, score: pct, hints: S.hints || 0,
     hintCorrect: hintCorrectN, choiceCorrect: choiceCorrectN, writeCorrect: writeCorrectN,
-    wrongWords: wrongList.slice(), memo: '', examCode: S.code || null, examTitle: S.exam ? S.exam.title : null,
+    wrongWords: wrongList.slice(),
+    itemIds: S.qs.map(function (q) { return q.item.id; }), // P3: 교사 오답 통계·정답률 계산용
+    memo: '', examCode: S.code || null, examTitle: S.exam ? S.exam.title : null,
     date: now, source: 'quiz'
   };
   var modeKey = 'choice', modeLabel = '빈칸 고르기';
@@ -2652,32 +3166,62 @@ function finishSession(timedOut) {
     save(LS.leveltests, levelTests);
   }
 
+  var uploads = [];
   if (S.kind === 'class' && S.exam) {
     var code = S.code;
     var list = examResults[code] || [];
-    var attempts = list.filter(function (x) { return x.studentKey === S.student.key; }).length;
+    var prevList = list.filter(function (x) { return x.studentKey === S.student.key; });
+    var attempts = prevList.length;
+    var prevAttempts = [];
+    var lastPrev = prevList.length ? prevList[prevList.length - 1] : null;
+    if (lastPrev) {
+      prevAttempts = (Array.isArray(lastPrev.prevAttempts) ? lastPrev.prevAttempts.slice(-4) : []).slice(0);
+      prevAttempts.push({ attempt: lastPrev.attempt || 1, score: lastPrev.score, correct: lastPrev.correct, total: lastPrev.total, submittedAt: lastPrev.submittedAt });
+    }
     var res = {
       studentKey: S.student.key, name: S.student.name, num: S.student.num || '', grade: Number(S.student.grade),
       classCode: classOf(S.student),
       correct: correct, total: total, score: pct, hints: S.hints || 0, wrongWords: wrongList.slice(),
       submittedAt: now, timeUsedSec: Math.round((Date.now() - S.startedAt) / 1000), attempt: attempts + 1,
-      timedOut: !!timedOut, examCode: code, examTitle: S.exam.title
+      prevAttempts: prevAttempts, timedOut: !!timedOut, examCode: code, examTitle: S.exam.title
     };
     list.push(res); examResults[code] = list; save(LS.examresults, examResults);
-    if (fbBase()) fbReq('c_results/' + code + '/' + encodeURIComponent(S.student.key), 'PUT', res);
+    uploads.push(fbWrite('c_results/' + code + '/' + encodeURIComponent(S.student.key), 'PUT', res, { kind: 'result' }));
     result.examResult = res;
   }
 
   records.unshift(rec);
   if (records.length > 3000) records.length = 3000;
   save(LS.records, records);
-  putCloudRecord(rec);                       // c_records/{classCode}/{recordId} 항목별 PUT
-  refreshStudentPoints(S.student.key);       // 순위 점수 재계산 + c_students/{classCode}/{studentKey} PUT
+  uploads.push(putCloudRecord(rec));       // c_records/{classCode}/{recordId} 항목별 PUT (실패 시 재시도 큐 · P8)
+  refreshStudentPoints(S.student.key);     // 순위 점수 재계산 + c_students/{classCode}/{studentKey} PATCH
   S.finished = true; S.result = result;
+  S.uploadState = { pending: !!fbBase(), saved: !fbBase() };
+  if (uploads.length) {
+    Promise.all(uploads).then(function (rs) {
+      var allOk = rs.every(function (r) { return r && (r.ok || r.skipped); });
+      S.uploadState = { pending: false, saved: allOk };
+      updateResultSavedText();
+    });
+  }
   var bar = $('#examProgressBar'); if (bar) bar.style.width = '100%';
   playSfx('finish');
   if (S.kind === 'leveltest') renderLevelResult(); else renderResultCard();
   renderHeader();
+}
+/* P8: 결과 화면에 저장 상태(저장 중 / 저장됨 / 저장 대기)를 보여줘요 */
+function savedLineText() {
+  if (!S) return '';
+  var base = S.kind === 'class' ? '선생님 대시보드와 우리말 과거시험 결과에 자동으로 저장됐어요.'
+    : (S.kind === 'leveltest' ? '교사용 대시보드에 ‘실력 테스트’ 기록으로 자동 저장됐어요.' : '교사용 대시보드에 자동으로 기록됐어요.');
+  if (!fbBase()) return base;
+  if (S.uploadState && S.uploadState.pending) return '☁ 저장 중이에요…';
+  if (S.uploadState && S.uploadState.saved) return '☁ 저장됐어요 — ' + base;
+  return '☁ 저장 대기 중이에요 — 인터넷이 연결되면 자동으로 다시 보내요.';
+}
+function updateResultSavedText() {
+  var el = $('#resultSavedLine');
+  if (el) { el.textContent = savedLineText(); el.classList.toggle('pending', !!(S && S.uploadState && !S.uploadState.pending && !S.uploadState.saved)); }
 }
 function resultTitleOf(r) {
   if (r.kind === 'class') return '우리말 과거시험 제출 완료!';
@@ -2704,7 +3248,7 @@ function renderResultCard() {
   } else {
     ws = '<div class="wrong-summary-box"><h4>틀린 낱말이 없어요! 멋져요 👏</h4></div>';
   }
-  var savedLine = r.kind === 'class' ? '선생님 대시보드와 우리말 과거시험 결과에 자동으로 저장됐어요.' : '교사용 대시보드에 자동으로 기록됐어요.';
+  var savedLine = savedLineText();
   var actions;
   if (r.kind === 'class') {
     actions = '<button class="btn teal" type="button" data-ex="go-book">📖 오답 단어장 보기</button>' +
@@ -2720,7 +3264,7 @@ function renderResultCard() {
     '<div class="result-score">' + pct + '<small>점 / 100점</small></div>' +
     '<div class="result-sub">' + r.total + '문항 중 ' + r.correct + '개 맞힘' + (r.hints ? ' · 힌트 ' + r.hints + '회 사용' : '') + (r.timedOut ? ' · ⏰ 시간이 다 되어 자동 제출했어요' : '') + '</div>' +
     '<div class="result-sub">' + esc(praise) + '</div>' + ws +
-    '<div class="result-sub" style="font-size:12.5px">' + esc(savedLine) + '</div>' +
+    '<div class="result-sub" id="resultSavedLine" style="font-size:12.5px">' + esc(savedLine) + '</div>' +
     '<div class="result-actions">' + actions + '</div></div>';
   $('#examLayer').innerHTML = '<div class="exam-shell"><div class="exam-top"><div class="ex-title">' + esc(S.title) + '</div>' +
     '<button class="sound-btn" type="button" data-ex="sound" aria-label="효과음">' + (settings.sound ? '🔊' : '🔇') + '</button></div>' +
@@ -2751,7 +3295,7 @@ function renderLevelResult() {
     '<div class="bands">' + bands + '</div>' +
     '<div class="lt-rec"><b>📚 추천 공부 학년: ' + esc(gradeLabel(lv.recommendedGrade)) + '</b><p>' + esc(lv.recommendedText) + '</p></div>' +
     ws +
-    '<div class="result-sub" style="font-size:12.5px">교사용 대시보드에 ‘실력 테스트’ 기록으로 자동 저장됐어요.</div>' +
+    '<div class="result-sub" id="resultSavedLine" style="font-size:12.5px">' + esc(savedLineText()) + '</div>' +
     '<div class="result-actions">' +
       '<button class="btn primary" type="button" data-ex="lt-learn">📚 추천 학년 단어장 보러 가기 →</button>' +
       '<button class="btn teal" type="button" data-ex="lt-again">🔄 다시 테스트하기</button>' +
@@ -2790,15 +3334,16 @@ function startLevelTest() {
 
 /* ═══════════════ Firebase (선택) ═══════════════ */
 function fbBase() { return String(settings.firebaseUrl || DEFAULT_FB_URL).trim().replace(/\/+$/, ''); }
-async function fbReq(path, method, body) {
+async function fbReq(path, method, body, opts) {
   var base = fbBase();
   if (!base) return { ok: false, skipped: true };
+  var timeoutMs = (opts && opts.timeoutMs) || FB_TIMEOUT_MS; // P8: 7초 (기존 2.6초)
   try {
     var ctrl = new AbortController();
-    var timer = setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, 2600);
-    var opts = { method: method || 'GET', signal: ctrl.signal };
-    if (body !== undefined) { opts.headers = { 'Content-Type': 'application/json' }; opts.body = JSON.stringify(body); }
-    var res = await fetch(base + '/' + path + '.json', opts);
+    var timer = setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, timeoutMs);
+    var o = { method: method || 'GET', signal: ctrl.signal };
+    if (body !== undefined) { o.headers = { 'Content-Type': 'application/json' }; o.body = JSON.stringify(body); }
+    var res = await fetch(base + '/' + path + '.json', o);
     clearTimeout(timer);
     if (!res.ok) return { ok: false, status: res.status };
     var data = null;
@@ -2806,22 +3351,83 @@ async function fbReq(path, method, body) {
     return { ok: true, data: data };
   } catch (e) { return { ok: false, error: String(e) }; }
 }
-/* ── 교사 설정(PIN·반 코드) RTDB 동기화 (c_settings) ── */
+
+/* ── P8: 실패한 쓰기는 오프라인 재시도 큐(localStorage)에 넣고 백오프(최대 3회) 후에도 계속 재시도 ── */
+function updateOutboxBadge() {
+  var el = $('#outboxBadge'); if (!el) return;
+  var n = outbox.length;
+  el.hidden = !n;
+  el.textContent = n ? ('☁ 저장 대기 ' + n) : '';
+}
+function outboxSave() { save(LS.outbox, outbox); updateOutboxBadge(); }
+function outboxEnqueue(path, method, body) {
+  outbox.push({ id: 'ob_' + Date.now() + '_' + Math.floor(Math.random() * 9999), path: path, method: method, body: body, attempts: 1, nextAt: Date.now() + 1500, at: nowIso() });
+  if (outbox.length > 80) outbox = outbox.slice(-80);
+  outboxSave();
+  scheduleOutboxRetry(1500);
+}
+function scheduleOutboxRetry(delay) {
+  if (outboxTimer) clearTimeout(outboxTimer);
+  outboxTimer = setTimeout(function () { flushOutbox(); }, delay || 2000);
+}
+async function flushOutbox(force) {
+  if (outboxFlushing || !outbox.length || !fbBase()) return 0;
+  outboxFlushing = true;
+  var now = Date.now(), remaining = [], sent = 0;
+  for (var i = 0; i < outbox.length; i++) {
+    var it = outbox[i];
+    if (!force && it.nextAt && it.nextAt > now) { remaining.push(it); continue; }
+    var r = await fbReq(it.path, it.method, it.body, { timeoutMs: 8000 });
+    if (r && r.ok) { sent++; bumpCloudMeta('retry'); continue; }
+    it.attempts = (Number(it.attempts) || 0) + 1;
+    if (it.attempts >= OUTBOX_MAX_ATTEMPTS) it.attempts = OUTBOX_MAX_ATTEMPTS;
+    it.nextAt = Date.now() + (it.attempts === 2 ? 4000 : 20000);
+    remaining.push(it);
+  }
+  outbox = remaining;
+  outboxSave();
+  outboxFlushing = false;
+  if (sent && curTab === 'teacher' && teacherUnlocked) refreshTeacherView();
+  if (outbox.length) scheduleOutboxRetry(outbox.some(function (x) { return (x.attempts || 0) < OUTBOX_MAX_ATTEMPTS; }) ? 4200 : 20000);
+  return sent;
+}
+async function fbWrite(path, method, body, opts) {
+  if (!fbBase()) return { ok: false, skipped: true };
+  var r = await fbReq(path, method, body, opts);
+  if (r && r.ok) { bumpCloudMeta(opts && opts.kind); return r; }
+  if (r && r.skipped) return r;
+  var isWrite = (method === 'PUT' || method === 'PATCH');
+  if (isWrite && !(opts && opts.noQueue)) {
+    outboxEnqueue(path, method, body);
+    toast('☁ 저장이 잠시 늦어지고 있어요. 인터넷이 연결되면 자동으로 다시 보내요.', 2600);
+  }
+  return r || { ok: false };
+}
+/* ── 교사 설정(PIN 해시·반 코드·재응시) RTDB 동기화 (c_settings) ── */
 const LS_PENDING = 'sj_spell_settings_pending_v1';
 let settingsPending = load(LS_PENDING, {});
 if (!settingsPending || typeof settingsPending !== 'object') settingsPending = {};
+if (settingsPending.pin) { settingsPending.pinHash = true; delete settingsPending.pin; save(LS_PENDING, settingsPending); }
 let settingsSyncBusy = false;
 let settingsSyncAt = 0;
 function normPin(v) { return String(v == null ? '' : v).replace(/\D/g, '').slice(0, 4); }
 function markSettingPending(field) { settingsPending[field] = true; save(LS_PENDING, settingsPending); }
 function clearSettingPending(field) { if (settingsPending[field]) { delete settingsPending[field]; save(LS_PENDING, settingsPending); } }
+/* P2: PIN 은 해시(pinHash)로만 저장하고 평문 c_settings/pin 은 지워요 */
 async function putSettingToDb(field) {
   if (!fbBase()) return { ok: false, skipped: true };
-  var val = field === 'pin' ? normPin(settings.pin) : normClassCode(settings.classCode);
-  var r = await fbReq('c_settings/' + field, 'PUT', val);
-  if (r && r.ok) clearSettingPending(field);
+  var val;
+  if (field === 'pinHash') val = String(settings.pinHash || '');
+  else if (field === 'allowRetake') val = !!settings.allowRetake;
+  else val = normClassCode(settings.classCode);
+  var r = await fbWrite('c_settings/' + field, 'PUT', val, { kind: 'settings' });
+  if (r && r.ok) {
+    clearSettingPending(field);
+    if (field === 'pinHash') fbReq('c_settings/pin', 'DELETE');
+  }
   return r || { ok: false };
 }
+/* P2: 학생 기기는 PIN·pinHash 를 전혀 받아오지 않아요. 공개 설정(반 코드·재응시 허용)만 동기화 */
 async function syncSettingsFromDb(opts) {
   if (!fbBase()) return false;
   var force = !!(opts && opts.force);
@@ -2830,19 +3436,22 @@ async function syncSettingsFromDb(opts) {
   if (!force && now - settingsSyncAt < 4000) return false;
   settingsSyncBusy = true; settingsSyncAt = now;
   try {
-    var r = await fbReq('c_settings', 'GET');
-    if (!r || !r.ok || !r.data || typeof r.data !== 'object') return false;
-    var d = r.data, changed = false;
-    if (settingsPending.pin) await putSettingToDb('pin');
-    else {
-      var dbPin = normPin(d.pin);
-      if (dbPin.length === 4 && dbPin !== String(settings.pin || '')) { settings.pin = dbPin; changed = true; }
-    }
+    var rs = await Promise.all([
+      fbReq('c_settings/classCode', 'GET'),
+      fbReq('c_settings/allowRetake', 'GET')
+    ]);
+    var r0 = rs[0] || {}, r1 = rs[1] || {}, changed = false;
     if (settingsPending.classCode) await putSettingToDb('classCode');
-    else {
-      var dbCode = normClassCode(d.classCode);
-      if (dbCode.length === 4 && dbCode !== String(settings.classCode || '')) { settings.classCode = dbCode; changed = true; }
+    else if (r0.ok) {
+      var dbCode = normClassCode(r0.data);
+      if (dbCode.length === 4 && dbCode !== String(settings.classCode || '')) {
+        settings.classCode = dbCode; changed = true;
+        metaSeen = { students: '', teacher: '' };
+        cloudStudentsAt = 0; cloudSyncAt = 0; statusLoaded = false;
+      }
     }
+    if (settingsPending.allowRetake) await putSettingToDb('allowRetake');
+    else if (r1.ok && typeof r1.data === 'boolean' && r1.data !== !!settings.allowRetake) { settings.allowRetake = r1.data; changed = true; }
     if (changed) {
       save(LS.settings, settings);
       if (teacherUnlocked && curTab === 'teacher' && teacherSub === 'settings') renderSettings();
@@ -2851,19 +3460,58 @@ async function syncSettingsFromDb(opts) {
   } catch (e) { return false; }
   finally { settingsSyncBusy = false; }
 }
-function newExamCode() {
+/* P2: 교사 PIN 확인 — 교사가 PIN을 입력한 그 순간에만 DB 확인. 평문 pin 은 해시로 자동 마이그레이션 */
+async function verifyTeacherPin(pin) {
+  var h = hashPin(pin);
+  var localHash = (typeof settings.pinHash === 'string' && /^[0-9a-f]{64}$/.test(settings.pinHash)) ? settings.pinHash : '';
+  if (localHash && localHash === h) { if (settings.pin) { delete settings.pin; save(LS.settings, settings); } return true; }
+  if (fbBase()) {
+    var r = await fbReq('c_settings', 'GET');
+    if (r && r.ok && r.data && typeof r.data === 'object') {
+      var d = r.data;
+      var dbHash = (typeof d.pinHash === 'string' && /^[0-9a-f]{64}$/.test(d.pinHash)) ? d.pinHash : '';
+      if (dbHash && dbHash === h) { settings.pinHash = dbHash; delete settings.pin; save(LS.settings, settings); return true; }
+      var legacy = normPin(d.pin);
+      if (legacy.length === 4 && hashPin(legacy) === h) {
+        settings.pinHash = h; delete settings.pin; save(LS.settings, settings);
+        fbReq('c_settings/pinHash', 'PUT', h).then(function () { fbReq('c_settings/pin', 'DELETE'); });
+        return true;
+      }
+      if (dbHash || legacy.length === 4) return false;
+    }
+  }
+  if (localHash && localHash !== h) return false;
+  return h === defaultPinHash();
+}
+function usedExamCodes() {
   var used = {};
-  exams.forEach(function (e) { used[e.code] = true; });
-  for (var t = 0; t < 300; t++) {
+  exams.forEach(function (e) { if (e && e.code) used[String(e.code)] = true; });
+  return used;
+}
+function newExamCode(usedMap) {
+  var used = usedMap || usedExamCodes();
+  for (var t = 0; t < 500; t++) {
     var c = String(1000 + Math.floor(Math.random() * 9000));
     if (!used[c]) return c;
   }
-  return String(1000 + Math.floor(Math.random() * 9000));
+  return null;
 }
-function registerExam(def) {
+/* P11: 기존 c_exams(다른 반 포함) 코드와 겹치지 않게 확인 후 재생성 */
+async function freshExamCode() {
+  var used = usedExamCodes();
+  if (fbBase()) {
+    var r = await fbReq('c_exams', 'GET');
+    if (r && r.ok && r.data && typeof r.data === 'object') {
+      Object.keys(r.data).forEach(function (code) { used[String(code)] = true; });
+    }
+  }
+  return newExamCode(used) || String(1000 + Math.floor(Math.random() * 9000));
+}
+async function registerExam(def) {
   var mode = normExamMode(def.mode);
+  var code = await freshExamCode();
   var ex = {
-    code: newExamCode(), title: def.title,
+    code: code, title: def.title,
     grade: def.grade === 'all' ? 'all' : Number(def.grade),
     mode: mode,
     count: def.items.length, timeLimit: Number(def.timeLimit) || 0,
@@ -2872,7 +3520,7 @@ function registerExam(def) {
   if (mode === 'mixed') ex.qmodes = makeQmodes(ex.items.length);
   exams.push(ex);
   save(LS.exams, exams);
-  if (fbBase()) fbReq('c_exams/' + ex.code, 'PUT', ex);
+  if (fbBase()) await fbWrite('c_exams/' + ex.code, 'PUT', ex, { kind: 'exam' });
   return ex;
 }
 function uniqueResults(arr) {
@@ -2990,37 +3638,64 @@ function openClassExamEntryModal() {
 function openClassConfirmModal(exam) {
   var isAll = exam.grade === 'all';
   var st = current;
+  var hasLogin = !!(st && st.name);
   var gradeVal = isAll ? (st ? st.grade : 2) : Number(exam.grade);
   var gradeField = isAll
     ? '<label class="field"><span>학년</span><select id="mGrade">' + [1, 2, 3, 4, 5, 6].map(function (g) { return '<option value="' + g + '"' + (g === gradeVal ? ' selected' : '') + '>' + GRADE_NAMES[g] + '</option>'; }).join('') + '</select></label>'
     : '<div class="field"><span>학년</span><div class="pill grade-pill" style="align-self:flex-start;font-size:14px;padding:7px 12px">' + gradeLabel(exam.grade) + '</div></div>';
+  /* P9: 로그인한 학생은 이름·번호·학년 자동 고정 (친구 이름 사칭 방지) */
+  var whoBlock;
+  if (hasLogin) {
+    whoBlock = '<div class="exam-who"><span class="exam-who-avatar">' + esc(initialOf(st.name)) + '</span>' +
+        '<div><div class="exam-who-name">' + esc(st.name) + (st.num ? ' · ' + esc(st.num) + '번' : '') + '</div>' +
+        '<div class="exam-who-meta">' + gradeLabel(st.grade) + ' · 로그인한 내 정보로 응시해요</div></div></div>' +
+      '<p class="muted">다른 친구 이름으로 바꿔 응시할 수 없어요. 다른 학생으로 응시하려면 먼저 학생을 바꿔 주세요.</p>';
+  } else {
+    whoBlock = '<div style="display:grid;grid-template-columns:0.8fr 1.4fr;gap:9px">' +
+        '<label class="field"><span>번호 (선택)</span><input id="mNum" type="text" inputmode="numeric" maxlength="3" value="" autocomplete="off"></label>' +
+        '<label class="field"><span>이름</span><input id="mName" type="text" maxlength="12" value="" autocomplete="off"></label>' +
+      '</div>' + gradeField +
+      '<p class="muted">로그인하면 내 이름으로 자동 고정돼요.</p>';
+  }
   openModal(modalHead('🏫 ' + exam.title) +
     '<div class="modal-body">' +
       '<div class="exam-created-meta"><b>시험 코드 ' + esc(exam.code) + ' · ' + gradeLabel(exam.grade) + ' · ' + examModeLabel(exam.mode) + ' · ' + exam.items.length + '문제' + (exam.timeLimit ? ' · 제한 시간 ' + exam.timeLimit + '분' : '') + '</b></div>' +
       '<p class="muted">우리 반 모두 같은 문제·순서로 함께 응시해요.' + (exam.mode === 'mixed' ? ' 혼합 시험은 문항마다 빈칸 고르기와 직접 쓰기가 번갈아 나와요.' : '') + ' 시작하면 선생님 화면에 제출 현황이 바로 보여요!' + (exam.timeLimit ? ' ⏱ 시간이 다 되면 자동으로 제출돼요.' : '') + '</p>' +
-      '<div style="display:grid;grid-template-columns:0.8fr 1.4fr;gap:9px">' +
-        '<label class="field"><span>번호 (선택)</span><input id="mNum" type="text" inputmode="numeric" maxlength="3" value="' + esc(st ? (st.num || '') : '') + '" autocomplete="off"></label>' +
-        '<label class="field"><span>이름</span><input id="mName" type="text" maxlength="12" value="' + esc(st ? st.name : '') + '" autocomplete="off"></label>' +
-      '</div>' + gradeField +
+      whoBlock +
       '<div class="err-msg" id="mNameErr"></div>' +
       '<div class="modal-actions"><button class="btn ghost" type="button" data-act="close">취소</button>' +
       '<button class="btn primary" type="button" id="mClassGo">시험 시작 →</button></div>' +
     '</div>');
-  $('#mClassGo').onclick = function () {
-    var nm = norm($('#mName').value);
-    if (!nm) { $('#mNameErr').textContent = '이름을 적어 주세요.'; $('#mName').focus(); return; }
-    var num = norm($('#mNum').value).replace(/[^0-9]/g, '');
-    var gr = isAll ? Number($('#mGrade').value) : Number(exam.grade);
-    var student = touchStudent(nm, num, gr, clsCode());
+  $('#mClassGo').onclick = async function () {
+    var nm, num, gr;
+    if (hasLogin) {
+      nm = st.name; num = st.num || ''; gr = Number(st.grade) || (isAll ? 2 : Number(exam.grade)) || 1;
+    } else {
+      nm = norm($('#mName').value);
+      if (!nm) { $('#mNameErr').textContent = '이름을 적어 주세요.'; $('#mName').focus(); return; }
+      num = normNum($('#mNum').value);
+      gr = isAll ? Number($('#mGrade').value) : Number(exam.grade);
+    }
+    var student = hasLogin ? (students.find(function (s) { return s.key === st.key; }) || Object.assign({}, st)) : touchStudent(nm, num, gr, clsCode());
     var prev = (examResults[exam.code] || []).filter(function (x) { return x.studentKey === student.key; });
+    if (!prev.length && fbBase()) {
+      /* 이미 다른 기기에서 제출했는지 확인 (P9) */
+      var rr = await fbReq('c_results/' + exam.code + '/' + encodeURIComponent(student.key), 'GET');
+      if (rr && rr.ok && rr.data && rr.data.studentKey) prev = [rr.data];
+    }
     var go = function () {
       setCurrent(student);
+      seedPointsBaseline(student.key);
       renderHeader();
       launchClassExam(exam, student);
     };
-    closeModal();
     if (prev.length) {
-      uiConfirm('이미 제출한 기록이 있어요', student.name + ' 님은 이 시험을 이미 봤어요 (' + prev[prev.length - 1].score + '점). 다시 응시하면 새 결과가 추가돼요.', '다시 응시하기', go, '취소');
+      if (settings.allowRetake === false) {
+        $('#mNameErr').textContent = '선생님이 이 시험의 재응시를 막았어요. 이미 제출한 기록이 있어요 (' + prev[prev.length - 1].score + '점).';
+        return;
+      }
+      closeModal();
+      uiConfirm('이미 제출한 기록이 있어요', student.name + ' 님은 이 시험을 이미 봤어요 (' + prev[prev.length - 1].score + '점). 다시 응시하면 새 결과가 이전 결과와 함께 남아요.', '다시 응시하기', go, '취소');
     } else go();
   };
 }
@@ -3029,6 +3704,7 @@ function launchClassExam(exam, student) {
   if (!items.length) { toast('시험 문제를 불러올 수 없어요. 선생님께 다시 여쭤보세요.'); return; }
   if ($('#shell').hidden) {
     current = Object.assign({}, student); setCurrent(current);
+    seedPointsBaseline(student.key);
     applyStudentGradeFilter(student);
     $('#screenStart').hidden = true; $('#shell').hidden = false;
     renderHeader(); curTab = 'quiz'; goTab('quiz', true);
@@ -3094,11 +3770,16 @@ function refreshTeacherView() {
   updateTeacherSyncBar();
 }
 function manualCloudRefresh() {
+  /* P13: 자동 동기화와 겹쳐도 반드시 한 번 더 강제로 읽고, 끝난 뒤에 그려요 */
+  var btn = $('#btnRecRefresh');
+  if (btn) { btn.disabled = true; btn.textContent = '🔄 새로고침 중…'; }
+  toast('☁ 최신 기록을 불러오는 중이에요…', 1200);
   syncClassCloud({ force: true }).then(function () {
+    if (btn) { btn.disabled = false; btn.textContent = '🔄 새로고침'; }
     updateTeacherSyncBar();
     refreshTeacherView();
-    if (cloudSyncState.ok === true) toast('☁ 동기화 완료 — 학생 ' + rankEntries().length + '명 · 기록 ' + records.length + '건', 1900);
-    else toast('동기화가 아직 준비되지 않았어요. Firebase 규칙에 c_students · c_records를 추가해 주세요.', 3000);
+    if (cloudSyncState.ok === true) toast('☁ 새로고침 완료 — 학생 ' + rankEntries().length + '명 · 기록 ' + records.length + '건', 1900);
+    else toast('동기화가 아직 준비되지 않았어요. Firebase 규칙(c_meta · c_students · c_records)을 확인해 주세요.', 3000);
   });
 }
 
@@ -3136,10 +3817,66 @@ function renderRecords() {
   renderRecList();
   updateTeacherSyncBar();
 }
+/* P3: 교사 오답 통계는 학생 기기 로컬 stats 가 아니라 c_records 의 wrongWords·itemIds 에서 만든어요 */
+function wrongStatsFromRecords(gradeFilter) {
+  var map = {};
+  function ensure(it) {
+    if (!map[it.id]) map[it.id] = { word: it.correct, wrong: it.wrong, grade: it.grade, itemId: it.id, wrongCount: 0, attempts: 0, wrongForms: {}, students: {} };
+    return map[it.id];
+  }
+  (records || []).forEach(function (rec) {
+    if (!rec || typeof rec !== 'object') return;
+    if (gradeFilter && Number(rec.grade) !== Number(gradeFilter)) return;
+    var sid = rec.studentKey; if (!sid) return;
+    if (Array.isArray(rec.itemIds)) {
+      var seen = {};
+      rec.itemIds.forEach(function (id) {
+        if (seen[id]) return; seen[id] = true;
+        var it = byId.get(id); if (!it) return;
+        if (gradeFilter && Number(it.grade) !== Number(gradeFilter)) return;
+        ensure(it).attempts++;
+      });
+    }
+    var ww = Array.isArray(rec.wrongWords) ? rec.wrongWords : [];
+    ww.forEach(function (w) {
+      if (!w) return;
+      var it = byId.get(w.itemId) || byWord.get(w.word); if (!it) return;
+      if (gradeFilter && Number(it.grade) !== Number(gradeFilter)) return;
+      var s = ensure(it);
+      var given = norm(w.given) || '(빈칸)';
+      s.wrongCount++;
+      s.wrongForms[given] = (s.wrongForms[given] || 0) + 1;
+      var st = s.students[sid];
+      if (!st) st = s.students[sid] = { studentKey: sid, name: rec.name || '', wrong: 0, correct: 0, forms: {} };
+      if (rec.name) st.name = rec.name;
+      st.wrong++; st.forms[given] = (st.forms[given] || 0) + 1;
+    });
+  });
+  var out = [];
+  Object.keys(map).forEach(function (id) {
+    var s = map[id];
+    if (!s.wrongCount) return;
+    var stuList = Object.keys(s.students).map(function (k) {
+      var v = s.students[k];
+      var fk = Object.keys(v.forms).sort(function (a, b) { return (v.forms[b] || 0) - (v.forms[a] || 0); });
+      return { studentKey: k, name: v.name, given: fk.length ? fk[0] : '', wrong: v.wrong || 1 };
+    }).sort(function (a, b) { return b.wrong - a.wrong; });
+    out.push({
+      itemId: s.itemId, correct: s.word, wrong: s.wrong, grade: s.grade,
+      wrongCount: s.wrongCount, studentCount: stuList.length,
+      attempts: s.attempts, pct: s.attempts ? Math.round(Math.max(0, s.attempts - s.wrongCount) / s.attempts * 100) : null,
+      forms: Object.keys(s.wrongForms).map(function (f) { return { form: f, count: s.wrongForms[f] }; }).sort(function (a, b) { return b.count - a.count; }),
+      students: stuList
+    });
+  });
+  out.sort(function (a, b) { return b.wrongCount - a.wrongCount || String(a.correct).localeCompare(String(b.correct)); });
+  return out;
+}
 function topStats() {
-  return Object.keys(stats).map(function (k) { return stats[k]; })
-    .filter(function (s) { return s && s.wrong > 0; })
-    .sort(function (a, b) { return (b.wrong || 0) - (a.wrong || 0) || String(a.word).localeCompare(String(b.word)); });
+  return wrongStatsFromRecords(null).map(function (x) {
+    var wf = x.forms.reduce(function (m, f) { m[f.form] = f.count; return m; }, {});
+    return { word: x.correct, itemId: x.itemId, grade: x.grade, wrong: x.wrongCount, correct: x.attempts ? Math.max(0, x.attempts - x.wrongCount) : 0, wrongForms: wf, students: {} };
+  });
 }
 function renderKpis() {
   var scored = records.filter(function (r) { return r.total > 0; });
@@ -3366,14 +4103,15 @@ function openStudentDetail(sk) {
     var lrec = recs.filter(function (r) { return r.mode === 'level-test' && r.level; });
     if (lrec.length) { var lv = lrec[lrec.length - 1].level; lt = { score: lv.score, gradeTitle: lv.gradeTitle, recommendedGrade: lv.recommendedGrade, correct: lrec[lrec.length - 1].correct, total: lrec[lrec.length - 1].total }; }
   }
-  var weak = Object.keys(stats).map(function (k) { return stats[k]; })
-    .filter(function (s) { return s.students && s.students[sk] && s.students[sk].wrong > 0; })
-    .sort(function (a, b) { return (b.students[sk].wrong) - (a.students[sk].wrong); }).slice(0, 5);
+  var weak = wrongStatsFromRecords(null).map(function (x) {
+    var me = x.students.find(function (s) { return s.studentKey === sk; });
+    if (!me) return null;
+    return { word: x.correct, given: me.given, wrong: me.wrong, item: byWord.get(x.correct) };
+  }).filter(Boolean).sort(function (a, b) { return b.wrong - a.wrong; }).slice(0, 5);
   var weakHTML = weak.length ? weak.map(function (s) {
-    var it = byWord.get(s.word);
-    var form = Object.keys(s.students[sk].forms || {}).sort(function (a, b) { return (s.students[sk].forms[b] || 0) - (s.students[sk].forms[a] || 0); })[0];
-    return '<div class="weak-row"><b>' + esc(s.word) + '</b><s>✗ ' + esc(it ? it.wrong : '') + '</s>' + (form ? '<span class="muted">(적은 답: ' + esc(form) + ')</span>' : '') +
-      '<span class="wr-n">' + s.students[sk].wrong + '회</span></div>';
+    var it = s.item;
+    return '<div class="weak-row"><b>' + esc(s.word) + '</b><s>✗ ' + esc(it ? it.wrong : '') + '</s>' + (s.given ? '<span class="muted">(적은 답: ' + esc(s.given) + ')</span>' : '') +
+      '<span class="wr-n">' + s.wrong + '회</span></div>';
   }).join('') : '<p class="muted">아직 틀린 낱말이 없어요.</p>';
   var ltBox = lt
     ? '<div class="sd-lt"><span>🌟 사전 진단(실력 테스트)</span> <b>' + lt.score + '점</b>' + (lt.correct != null ? '<span>' + lt.correct + '/' + lt.total + '</span>' : '') +
@@ -3549,7 +4287,7 @@ function openBulkRosterModal() {
       var p = studentPointsFields(st);
       st.points = p.points; st.learnedCount = p.learnedCount; st.quizCorrect = p.quizCorrect;
       st.writeCorrect = p.writeCorrect; st.graduatedCount = p.graduatedCount; st.examCount = p.examCount; st.levelScore = p.levelScore;
-      return putCloudStudent(st); // 저장 즉시 c_students/{classCode}/{studentKey} PUT
+      return putCloudStudent(st, { identityOnly: true }); // P4: 신원 필드만 PATCH — 기존 점수·기록 보존
     });
     save(LS.students, students);
     closeModal();
@@ -3687,25 +4425,13 @@ function computeWrongList() {
       });
     });
   } else {
-    Object.keys(stats).forEach(function (k) {
-      var s = stats[k];
-      if (!s || !s.wrong) return;
-      if (gradeFilter && Number(s.grade) !== gradeFilter) return;
-      var forms = Object.keys(s.wrongForms || {}).map(function (f) { return { form: f, count: s.wrongForms[f] }; })
-        .sort(function (a, b) { return b.count - a.count; });
-      var stuList = Object.keys(s.students || {}).filter(function (key) { return s.students[key].wrong > 0; }).map(function (key) {
-        var v = s.students[key];
-        var fk = Object.keys(v.forms || {}).sort(function (a, b) { return (v.forms[b] || 0) - (v.forms[a] || 0); });
-        return { studentKey: key, name: v.name, given: fk.length ? fk[0] : '', wrong: v.wrong || 1 };
-      }).sort(function (a, b) { return b.wrong - a.wrong; });
-      var attempts = (s.correct || 0) + (s.wrong || 0);
-      var std = byWord.get(s.word);
-      out.push({
-        itemId: s.itemId || (std ? std.id : null), correct: s.word, wrong: std ? std.wrong : '', grade: s.grade,
-        wrongCount: s.wrong, studentCount: stuList.length, attempts: attempts,
-        pct: attempts ? Math.round((s.correct || 0) / attempts * 100) : 0,
-        forms: forms, students: stuList
-      });
+    out = wrongStatsFromRecords(gradeFilter).map(function (x) {
+      return {
+        itemId: x.itemId, correct: x.correct, wrong: x.wrong, grade: x.grade,
+        wrongCount: x.wrongCount, studentCount: x.studentCount, attempts: x.attempts,
+        pct: x.pct == null ? 0 : x.pct, pctKnown: x.pct != null,
+        forms: x.forms, students: x.students
+      };
     });
   }
   out.sort(function (a, b) { return b.wrongCount - a.wrongCount || String(a.correct).localeCompare(String(b.correct)); });
@@ -3744,8 +4470,8 @@ function renderWrongAnalysis() {
         '<span class="wc-word">' + esc(x.correct) + '</span>' +
         '<span class="wc-vs">vs <s>' + esc(x.wrong) + '</s></span></div>' +
         '<div class="wc-count"><b>' + x.wrongCount + '</b>회 틀림</div></div>' +
-      '<div class="wc-bar-row"><span>틀린 학생 <b>' + x.studentCount + '</b>명</span><span>정답률 <b>' + x.pct + '%</b></span>' +
-        '<div class="wc-bar"><i style="width:' + x.pct + '%"></i></div></div>' +
+      '<div class="wc-bar-row"><span>틀린 학생 <b>' + x.studentCount + '</b>명</span><span>정답률 <b>' + (x.pctKnown === false ? '—' : x.pct + '%') + '</b></span>' +
+        '<div class="wc-bar"><i style="width:' + (x.pctKnown === false ? 0 : x.pct) + '%"></i></div></div>' +
       '<div class="wc-forms">학생들이 적은 오답: ' +
         (forms.length ? forms.map(function (f) { return '<span class="form-tag">' + esc(f.form) + ' ×' + f.count + '</span>'; }).join('') : '<span class="form-tag">기록 없음</span>') + '</div>' +
       '<div class="wc-students">틀린 학생: ' +
@@ -3755,13 +4481,13 @@ function renderWrongAnalysis() {
     '</article>';
   }).join('');
 }
-function retestFromWrong() {
+async function retestFromWrong() {
   var list = computeWrongList().filter(function (x) { return x.itemId && byId.get(x.itemId); }).slice(0, 15);
   if (!list.length) { toast('재시험으로 만들 낱말이 없어요.'); return; }
   var itemIds = list.map(function (x) { return x.itemId; });
   var g = wrongGrade === 'all' ? 'all' : Number(wrongGrade);
   var titles = ['자주 틀리는 단어 재시험', '틀린 낱말 다시 잡기', '우리말 과거시험 재시험'];
-  var exam = registerExam({
+  var exam = await registerExam({
     title: titles[Math.floor(Math.random() * titles.length)] + ' (' + fmtMonthDay(new Date()) + ')',
     grade: g, mode: 'choice', timeLimit: 0, items: itemIds, source: 'retest'
   });
@@ -3871,7 +4597,7 @@ function autoFillFromWrong() {
   renderExamBuilderPanel();
   toast('자주 틀리는 단어 ' + Math.min(picked.length, want) + '개를 채웠어요!', 1600);
 }
-function createExamFromBuilder() {
+async function createExamFromBuilder() {
   var mode = normExamMode($('#exMode').value);
   var gradeSel = $('#exGrade').value;
   var grade = gradeSel === 'all' ? 'all' : Number(gradeSel);
@@ -3891,7 +4617,7 @@ function createExamFromBuilder() {
     ids = exAutoPicked.filter(function (id) { return byId.get(id); }).slice(0, 20);
     if (!ids.length) { toast('자동으로 채울 낱말이 없어요. 학년을 바꿔 보세요.'); return; }
   }
-  var exam = registerExam({ title: title, grade: grade, mode: mode, timeLimit: timeLimit, items: ids, source: exSource === 'auto' ? 'auto-wrong' : (exSource === 'manual' ? 'manual' : 'random') });
+  var exam = await registerExam({ title: title, grade: grade, mode: mode, timeLimit: timeLimit, items: ids, source: exSource === 'auto' ? 'auto-wrong' : (exSource === 'manual' ? 'manual' : 'random') });
   showExamCreatedModal(exam, false);
   renderExamList();
   renderExamBuilderPanel();
@@ -4048,7 +4774,7 @@ function renderExamResultsBody() {
     '<div class="result-table">' + results.map(function (r) {
       var ww = r.wrongWords || [];
       return '<div class="er-row"><div class="er-main">' +
-        '<div class="er-name">' + esc(r.name) + (r.num ? ' <span class="pill">' + esc(r.num) + '번</span>' : '') + ' <span class="pill grade-pill">' + gradeLabel(r.grade) + '</span>' + (r.attempt > 1 ? ' <span class="pill">' + r.attempt + '번째 응시</span>' : '') + '</div>' +
+        '<div class="er-name">' + esc(r.name) + (r.num ? ' <span class="pill">' + esc(r.num) + '번</span>' : '') + ' <span class="pill grade-pill">' + gradeLabel(r.grade) + '</span>' + (r.attempt > 1 ? ' <span class="pill">' + r.attempt + '번째 응시</span>' : '') + ((r.prevAttempts && r.prevAttempts.length) ? ' <span class="muted" style="font-size:11.5px">이전 응시: ' + r.prevAttempts.map(function (a) { return (Number(a.score) || 0) + '점'; }).join(' / ') + '</span>' : '') + '</div>' +
         '<div class="er-meta">' + esc(fmtDateTime(r.submittedAt)) + (r.hints ? ' · 힌트 ' + r.hints + '회' : '') + ' · ' + fmtClock(r.timeUsedSec || 0) + ' 소요' + (r.timedOut ? ' · ⏰ 시간 초과 자동 제출' : '') + '</div>' +
         (ww.length ? '<div class="rec-wrong" style="margin-top:4px">' + ww.map(function (w) { return '<span class="wchip"><b>' + esc(w.word) + '</b>' + (w.given ? ' ← ' + esc(w.given) : '') + '</span>'; }).join('') + '</div>' : '') +
       '</div><div class="er-score">' + r.correct + '/' + r.total + '<span style="font-size:12px;color:var(--quiet)"> · ' + r.score + '점</span></div></div>';
@@ -4081,10 +4807,14 @@ function renderSettings() {
   if (rh) {
     rh.innerHTML = '<b>실시간 현황(학생 로그인·기록·순위)에 필요한 RTDB 규칙:</b> ' +
       (cloudSyncState.ok === true ? '✅ 지금 작동 중이에요.' :
-       cloudSyncState.ok === false ? '⚠ 아직 규칙이 없어요. Firebase 콘솔 → Realtime Database → 규칙에 아래 경로를 추가해 주세요.' : '확인 중…') +
-      '<pre class="rules-pre">"c_students": { ".read": true, ".write": true },\n"c_records": { ".read": true, ".write": true }</pre>' +
+       cloudSyncState.ok === false ? '⚠ 아직 규칙이 없어요. Firebase 콘솔 → Realtime Database → 규칙에 v5 규칙 파일(firebase-rules-koreamunbub-v5.json)을 붙여넣어 주세요.' : '확인 중…') +
+      '<pre class="rules-pre">v5 규칙 파일: firebase-rules-koreamunbub-v5.json\n경로: c_students · c_records · c_exams · c_results · c_settings · c_meta\n· 점수 0~20000 범위 · 문자열 길이 검증 · 항목 삭제 방지(newData.exists)\n· c_meta/{반} 버전 마커로 폴링 트래픽 절감</pre>' +
       (cloudSyncState.ok === false && cloudSyncState.err ? '<span class="muted"> (지금 응답: ' + esc(cloudSyncState.err) + ')</span>' : '');
   }
+  var ar = $('#setAllowRetake');
+  if (ar && document.activeElement !== ar) ar.checked = settings.allowRetake !== false;
+  var ars = $('#allowRetakeStatus');
+  if (ars) ars.textContent = settings.allowRetake !== false ? '지금은 다시 응시할 수 있어요(확인 모달 후 새 결과가 남아요).' : '지금은 다시 응시할 수 없어요.';
 }
 function csvCell(v) { return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; }
 function downloadFile(filename, text, mime) {
@@ -4122,7 +4852,14 @@ function exportJsonBackup() {
 }
 function applyBackup(obj) {
   if (!obj || typeof obj !== 'object') { toast('백업 파일을 읽을 수 없어요.'); return; }
-  if (obj.settings) settings = Object.assign({ pin: '1234', sound: true, firebaseUrl: DEFAULT_FB_URL, classCode: DEFAULT_CLASS }, obj.settings);
+  if (obj.settings) {
+    var bs = Object.assign({ sound: true, firebaseUrl: DEFAULT_FB_URL, classCode: DEFAULT_CLASS, allowRetake: true }, obj.settings);
+    if (bs.pin && !bs.pinHash) bs.pinHash = hashPin(normPin(bs.pin));
+    delete bs.pin;
+    if (typeof bs.pinHash !== 'string' || !/^[0-9a-f]{64}$/.test(bs.pinHash)) bs.pinHash = '';
+    bs.allowRetake = bs.allowRetake !== false;
+    settings = bs;
+  }
   if (!String(settings.firebaseUrl || '').trim()) settings.firebaseUrl = DEFAULT_FB_URL;
   if (normClassCode(settings.classCode).length !== 4) settings.classCode = DEFAULT_CLASS; else settings.classCode = normClassCode(settings.classCode);
   if (Array.isArray(obj.students)) students = obj.students;
@@ -4185,14 +4922,20 @@ function bindEvents() {
     var b = e.target.closest('[data-done]');
     if (!b || !current) return;
     var id = b.getAttribute('data-done');
+    /* P15: 연타 방지 — 같은 낱말 버튼은 450ms 안에 다시 누름이 무시돼요 */
+    var nowT = Date.now();
+    if (doneToggleLock[id] && nowT - doneToggleLock[id] < 450) return;
+    doneToggleLock[id] = nowT;
     if (!doneMap[current.key]) doneMap[current.key] = {};
-    if (doneMap[current.key][id]) delete doneMap[current.key][id];
+    var wasDone = !!doneMap[current.key][id];
+    if (wasDone) delete doneMap[current.key][id];
     else doneMap[current.key][id] = nowIso();
     save(LS.done, doneMap);
     refreshStudentPoints(current.key);
     renderLearnList();
     renderPodium();
     renderRankCard();
+    if (wasDone) toast('공부했어요 체크를 풀었어요 · 5점이 빠졌어요', 1400);
   });
 
   /* 퀴즈 */
@@ -4235,17 +4978,32 @@ function bindEvents() {
   });
   $('#btnStartWrite').addEventListener('click', startWrite);
 
-  /* 교사 PIN */
-  $('#pinForm').addEventListener('submit', function (e) {
+  /* 교사 PIN — P2: 해시로만 비교, 시도 제한, 기본 PIN 안내 없음 */
+  $('#pinForm').addEventListener('submit', async function (e) {
     e.preventDefault();
     var v = String($('#pinInput').value || '').replace(/\D/g, '');
-    if (v === String(settings.pin || '1234')) {
+    if (v.length !== 4) { $('#pinErr').textContent = 'PIN 4자리를 넣어 주세요.'; return; }
+    var nowT = Date.now();
+    if (pinLockUntil && nowT < pinLockUntil) {
+      $('#pinErr').textContent = '시도 횟수가 많아요. ' + Math.ceil((pinLockUntil - nowT) / 1000) + '초 뒤에 다시 시도해 주세요.';
+      return;
+    }
+    var ok = await verifyTeacherPin(v);
+    if (ok) {
+      pinFailCount = 0; pinLockUntil = 0;
       teacherUnlocked = true;
       try { sessionStorage.setItem(SESSION_TEACHER, '1'); } catch (e2) {}
+      $('#pinErr').textContent = '';
       renderTeacherGate();
     } else {
-      $('#pinErr').textContent = 'PIN이 맞지 않아요. 기본 PIN은 1234예요.';
-      var c = $('.pin-card'); c.classList.remove('shake'); void c.offsetWidth; c.classList.add('shake');
+      pinFailCount++;
+      if (pinFailCount >= 5) {
+        pinFailCount = 0; pinLockUntil = Date.now() + 30000;
+        $('#pinErr').textContent = 'PIN을 5번 잘못 입력했어요. 30초 뒤에 다시 시도해 주세요.';
+      } else {
+        $('#pinErr').textContent = 'PIN이 맞지 않아요. 다시 확인해 주세요.';
+      }
+      var c = $('.pin-card'); if (c) { c.classList.remove('shake'); void c.offsetWidth; c.classList.add('shake'); }
       $('#pinInput').value = ''; $('#pinInput').focus();
     }
   });
@@ -4372,13 +5130,25 @@ function bindEvents() {
     var b = String($('#pinNew2').value || '').replace(/\D/g, '');
     if (a.length !== 4) { toast('새 PIN은 숫자 4자리로 정해 주세요.'); return; }
     if (a !== b) { toast('두 번 적은 PIN이 서로 달라요. 다시 확인해 주세요.'); return; }
-    settings.pin = a; save(LS.settings, settings);
+    /* P2: 평문 대신 해시(pinHash)만 저장 */
+    settings.pinHash = hashPin(a); delete settings.pin;
+    save(LS.settings, settings);
     $('#pinNew').value = ''; $('#pinNew2').value = '';
     toast('교사 PIN을 바꿨어요.');
-    markSettingPending('pin');
-    putSettingToDb('pin').then(function (r) {
-      if (r && r.ok) toast('☁ 교사 PIN을 DB에도 저장했어요. 다른 패드에서도 새 PIN을 써요.', 2400);
+    markSettingPending('pinHash');
+    putSettingToDb('pinHash').then(function (r) {
+      if (r && r.ok) toast('☁ 교사 PIN(해시)을 DB에도 저장했어요. 다른 패드에서도 새 PIN을 써요.', 2400);
       else if (!(r && r.skipped)) toast('이 기기엔 저장됐지만 DB 규칙(c_settings) 확인이 필요해요', 3200);
+    });
+  });
+  var arEl = $('#setAllowRetake');
+  if (arEl) arEl.addEventListener('change', function () {
+    settings.allowRetake = !!this.checked; save(LS.settings, settings);
+    renderSettings();
+    markSettingPending('allowRetake');
+    putSettingToDb('allowRetake').then(function (r) {
+      if (r && r.ok) toast('☁ 재응시 설정을 저장했어요: ' + (settings.allowRetake ? '허용' : '막음'), 2000);
+      else if (!(r && r.skipped)) toast('이 기기엔 저장됐지만 DB 규칙(c_settings) 확인이 필요해요', 3000);
     });
   });
   $('#btnSaveFb').addEventListener('click', function () {
@@ -4415,15 +5185,16 @@ function bindEvents() {
     uiConfirm('학습 기록을 모두 지울까요?', '학습 기록·오답 단어장·통계·실력 테스트 기록·우리말 과거시험 결과가 지워져요. 학생 명단, 설정, 만든 시험지는 남아요.', '기록 지우기', function () {
       records = []; stats = {}; wrongbook = {}; examResults = {}; levelTests = {}; doneMap = {};
       students.forEach(function (s) { s.points = 0; s.learnedCount = 0; s.quizCorrect = 0; s.writeCorrect = 0; s.graduatedCount = 0; s.examCount = 0; s.levelScore = 0; });
+      pointsBaseline = {};
       save(LS.students, students);
       save(LS.records, records); save(LS.stats, stats); save(LS.wrongbook, wrongbook);
       save(LS.examresults, examResults); save(LS.leveltests, levelTests); save(LS.done, doneMap);
       if (fbBase()) {
         var ccR = clsCode();
-        students.forEach(function (s) { putCloudStudent(s); });
+        students.forEach(function (s) { patchCloudStudent(s, { learnedIds: '', wrongbook: '[]' }); putCloudStudent(s); });
         fbReq('c_records/' + ccR, 'GET').then(function (rr) {
           if (rr && rr.ok && rr.data && typeof rr.data === 'object') {
-            Object.keys(rr.data).forEach(function (id) { fbReq('c_records/' + ccR + '/' + encodeURIComponent(id), 'DELETE'); });
+            Object.keys(rr.data).forEach(function (id) { fbReq('c_records/' + ccR + '/' + encodeURIComponent(id), 'PATCH', { deleted: true, deletedAt: nowIso() }); });
           }
         });
       }
@@ -4432,8 +5203,8 @@ function bindEvents() {
     });
   });
   $('#btnResetAll').addEventListener('click', function () {
-    uiConfirm('전체 데이터를 처음 상태로 되돌릴까요?', '학생 명단·기록·오답·시험지·설정(PIN 1234)까지 모두 지워지고, 처음 화면으로 돌아가요.', '전부 지우기', function () {
-      settings = { pin: '1234', sound: true, firebaseUrl: DEFAULT_FB_URL, classCode: DEFAULT_CLASS };
+    uiConfirm('전체 데이터를 처음 상태로 되돌릴까요?', '학생 명단·기록·오답·시험지·설정(PIN 초기화)까지 모두 지워지고, 처음 화면으로 돌아가요.', '전부 지우기', function () {
+      settings = { pinHash: '', sound: true, firebaseUrl: DEFAULT_FB_URL, classCode: DEFAULT_CLASS, allowRetake: true };
       students = []; records = []; stats = {}; wrongbook = {}; exams = []; examResults = {}; levelTests = {}; doneMap = {};
       save(LS.settings, settings); save(LS.students, students); save(LS.records, records); save(LS.stats, stats);
       save(LS.wrongbook, wrongbook); save(LS.exams, exams); save(LS.examresults, examResults); save(LS.leveltests, levelTests); save(LS.done, doneMap);
@@ -4552,7 +5323,7 @@ function init() {
   try { if (sessionStorage.getItem(SESSION_TEACHER) === '1') teacherUnlocked = true; } catch (e) {}
   try { if (ttsSupported()) window.speechSynthesis.getVoices(); } catch (e) {}
 
-  /* 순위 실시간 갱신: 우리반 현황 탭이 열려 있는 동안 8초마다 c_students 다시 읽기 */
+  /* 순위 실시간 갱신(P7): 8초마다 c_meta 버전만 확인 → 바뀈을 때만 c_students 읽기. 화면이 숨겨지면(document.hidden) 폴링을 쉬어요 */
   setInterval(function () {
     if (curTab === 'status' && current && !document.hidden && $('#shell') && !$('#shell').hidden) {
       syncClassStudentsFromCloud().then(function (changed) {
@@ -4560,7 +5331,7 @@ function init() {
       });
     }
   }, 8000);
-  /* 교사 대시보드 실시간 갱신: 열려 있는 동안 5초마다 c_students · c_records 병합 */
+  /* 교사 대시보드 실시간 갱신(P7): 5초마다 c_meta만 확인 → 변경 시에만 c_students · c_records 병합 */
   setInterval(function () {
     if (teacherUnlocked && curTab === 'teacher' && !document.hidden) {
       syncClassCloud().then(function (changed) {
@@ -4569,10 +5340,22 @@ function init() {
       });
     }
   }, 5000);
+  /* P8: 오프라인 재시도 큐 — 인터넷이 돌아오면 바로 다시 보내고, 15초마다 대기분을 재시도 */
+  window.addEventListener('online', function () { flushOutbox(true); syncSettingsFromDb({ force: true }); });
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) return;
+    if (curTab === 'status' && current && $('#shell') && !$('#shell').hidden) {
+      syncClassStudentsFromCloud(true).then(function () { if (curTab === 'status') { renderPodium(); renderRankCard(); } });
+    } else if (teacherUnlocked && curTab === 'teacher') {
+      syncClassCloud({ force: true }).then(function (ch) { updateTeacherSyncBar(); if (ch) refreshTeacherView(); });
+    }
+  });
+  setInterval(function () { if (!document.hidden && outbox.length) flushOutbox(); }, 15000);
 
-  if (current) { applyStudentGradeFilter(current); showShell('status'); }
+  if (current) { seedPointsBaseline(current.key); applyStudentGradeFilter(current); showShell('status'); }
   else showStart();
   syncSettingsFromDb();
+  updateOutboxBadge();
 }
 init();
 
