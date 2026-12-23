@@ -1125,6 +1125,9 @@ input.err{border-color:var(--lose);box-shadow:0 0 0 3px rgba(178,58,46,.14)}
 .ltc-pill{display:inline-flex;align-items:center;font-size:11px;font-weight:900;border-radius:999px;padding:2px 8px;background:var(--fill-2);color:var(--quiet)}
 .ltc-pill.on{background:var(--burgundy);color:#FFF3D6}
 .ltc-updated{font-size:11.5px;font-weight:700;color:var(--quiet);margin-left:2px}
+.ltc-cloud{margin-top:5px;font-size:11.5px;font-weight:800;color:var(--quiet);line-height:1.45}
+.ltc-cloud.ok{color:#1E7A52}
+.ltc-cloud.warn{color:var(--burgundy)}
 .ltc-dist{display:flex;flex-direction:column;gap:4px;background:var(--fill);border-radius:14px;padding:9px 11px}
 .ltc-dist-title{font-size:11.5px;font-weight:900;color:var(--quiet);margin-bottom:2px}
 .ltc-bar-row{display:grid;grid-template-columns:46px 1fr 52px;align-items:center;gap:7px;font-size:12px;font-weight:800;color:var(--ink)}
@@ -1565,7 +1568,7 @@ input.err{border-color:var(--lose);box-shadow:0 0 0 3px rgba(178,58,46,.14)}
           <div id="ts-leveltest" class="ts-pane" hidden>
             <div class="card lt-teacher-card">
               <h3 class="ts-title">🌟 실력테스트 구성</h3>
-              <p class="muted">학생이 첫 로그인 팝업이나 <b>퀴즈 → 🌟 실력 테스트</b>에서 응시하는 문항 세트를 교사가 직접 구성해요. 문항을 담지 않으면 기본 24문항(1~6학년 각 4문항 랜덤)으로 운영돼요.</p>
+              <p class="muted">학생이 첫 로그인 팝업이나 <b>퀴즈 → 🌟 실력 테스트</b>에서 응시하는 문항 세트를 교사가 직접 구성해요. 문항을 담지 않으면 기본 24문항(1~6학년 각 4문항 랜덤)으로 운영돼요. <b>교사가 고른 세트는 Firebase에 자동 저장(동기화)</b>되어 같은 반 아이들 패드에도 똑같이 떠요. <b>기본 24문항으로 복원</b>하면 저장된 세트도 지워져요.</p>
               <div id="ltSummary" class="bank-summary"></div>
               <div id="ltCurrentHead" class="ltc-head"></div>
               <div id="ltGradeDist" class="ltc-dist"></div>
@@ -1731,7 +1734,8 @@ const LS = {
   printopts: 'sj_spell_printopts_v1',
   remember: 'sj_spell_remember_v1',
   ltprompt: 'sj_spell_lt_prompt_v1',
-  ltcustom: 'sj_spell_level_test_custom_v1'
+  ltcustom: 'sj_spell_level_test_custom_v1',
+  ltsync: 'sj_spell_level_test_sync_v1'
 };
 const SESSION_CUR = 'sj_spell_current_v1';
 const SESSION_TEACHER = 'sj_spell_teacher_unlocked';
@@ -2199,7 +2203,8 @@ function shouldShowLevelPrompt(st) {
   if (ltPromptDismissed[st.key]) return false;
   return true;
 }
-function openLevelTestPrompt() {
+function openLevelTestPrompt(skipSync) {
+  if (!skipSync) syncLevelTestFromCloud();   /* v8.1: 팝업을 열 때도 최신 교사 세트를 받아와요 */
   var ltCountNow = levelTestCountNow();
   var ltDesc = isCustomLevelTest()
     ? '선생님이 고른 <b>' + ltCountNow + '문항</b>이야.<br>내 맞춤법 점수와 학년별 정답률, 추천 공부 학년을 알려 준단다!'
@@ -3147,6 +3152,8 @@ function enterApp(st, tab) {
   goTab(tab || 'status', true);
   /* v7: 아직 실력 테스트 기록이 없는 학생의 첫 로그인 → 24문항 실력 테스트 팝업 */
   maybeShowFirstLoginPrompt(st);
+  /* v8.1: 로그인 시 교사가 구성한 실력 테스트 세트(c_leveltest/{반})를 받아와 반영 */
+  syncLevelTestFromCloud({ force: true });
   /* P6: 로그인 직후 1~2초 안에 친구 명단이 다 모이도록 짧게 재시도 */
   [600, 1600].forEach(function (ms) {
     setTimeout(function () {
@@ -3174,7 +3181,7 @@ function goTab(tab, force) {
   $$('#tabbar button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-tab') === tab); });
   if (tab === 'status') renderStatus();
   else if (tab === 'learn') renderLearn();
-  else if (tab === 'quiz') renderQuizSetup();
+  else if (tab === 'quiz') { renderQuizSetup(); syncLevelTestFromCloud(); }   /* v8.1: 실력테스트 탭을 열 때 최신 세트 확인 */
   else if (tab === 'book') renderBook();
   else if (tab === 'teacher') renderTeacherGate();
   window.scrollTo(0, 0);
@@ -4172,7 +4179,16 @@ async function flushOutbox(force) {
     var it = outbox[i];
     if (!force && it.nextAt && it.nextAt > now) { remaining.push(it); continue; }
     var r = await fbReq(it.path, it.method, it.body, { timeoutMs: 8000 });
-    if (r && r.ok) { sent++; bumpCloudMeta('retry'); continue; }
+    if (r && r.ok) {
+      sent++; bumpCloudMeta('retry');
+      /* v8.1: 밀린 실력테스트 세트 PUT 이 성공했고 그 뒤에 새로 바뀐 게 없으면 dirty 해제 */
+      if (it.path && it.path.indexOf('c_leveltest/') === 0 && it.method === 'PUT' && isCustomLevelTest()
+          && it.body && String(it.body.updatedAt || '') === String(levelTestCustom.updatedAt || '')) {
+        levelTestCloudState = { ok: true, at: Date.now(), err: '' };
+        levelTestDirty = false; levelTestDirtyAt = ''; levelTestSyncSave();
+      }
+      continue;
+    }
     it.attempts = (Number(it.attempts) || 0) + 1;
     if (it.attempts >= OUTBOX_MAX_ATTEMPTS) it.attempts = OUTBOX_MAX_ATTEMPTS;
     it.nextAt = Date.now() + (it.attempts === 2 ? 4000 : 20000);
@@ -4242,6 +4258,8 @@ async function syncSettingsFromDb(opts) {
         settings.classCode = dbCode; changed = true;
         metaSeen = { students: '', teacher: '' };
         cloudStudentsAt = 0; cloudSyncAt = 0; statusLoaded = false;
+        levelTestSyncAt = 0;
+        syncLevelTestFromCloud({ force: true });
       }
     }
     if (settingsPending.allowRetake) await putSettingToDb('allowRetake');
@@ -4528,7 +4546,7 @@ function renderTeacherGate() {
     { value: 'bank', label: '📚 문항 관리' },
     { value: 'print', label: '🖨️ 출력물' },
     { value: 'settings', label: '⚙️ 설정' }
-  ], teacherSub, function (v) { teacherSub = v; renderTeacherGate(); });
+  ], teacherSub, function (v) { teacherSub = v; if (v === 'leveltest') syncLevelTestFromCloud({ force: true }); renderTeacherGate(); });
   renderTeacherSub();
   updateTeacherSyncBar();
   syncClassCloud().then(function (changed) {
@@ -4542,7 +4560,7 @@ function renderTeacherSub() {
   else if (teacherSub === 'wrong') renderWrongAnalysis();
   else if (teacherSub === 'students') renderRoster();
   else if (teacherSub === 'exams') { renderExamBuilderPanel(); renderExamList(); }
-  else if (teacherSub === 'leveltest') renderLevelTestTeacher();
+  else if (teacherSub === 'leveltest') { renderLevelTestTeacher(); syncLevelTestFromCloud(); }
   else if (teacherSub === 'bank') renderBank();
   else if (teacherSub === 'print') renderPrintTab();
   else if (teacherSub === 'settings') renderSettings();
@@ -4581,6 +4599,7 @@ function manualCloudRefresh() {
     if (btn) { btn.disabled = false; btn.textContent = '🔄 새로고침'; }
     updateTeacherSyncBar();
     refreshTeacherView();
+    syncLevelTestFromCloud({ force: true }).then(function (lr) { if (lr && lr.applied && teacherSub === 'leveltest') renderLevelTestTeacher(); });
     if (cloudSyncState.ok === true) toast('☁ 새로고침 완료 — 학생 ' + rankEntries().length + '명 · 기록 ' + records.length + '건', 1900);
     else toast('동기화가 아직 준비되지 않았어요. Firebase 규칙(c_meta · c_students · c_records)을 확인해 주세요.', 3000);
   });
@@ -6996,15 +7015,171 @@ function levelTestItemsFromIds(ids) {
   return (Array.isArray(ids) ? ids : []).map(function (id) { return byId.get(id); }).filter(Boolean);
 }
 function levelTestHas(id) { return isCustomLevelTest() && levelTestCustom.ids.indexOf(String(id)) !== -1; }
-function saveLevelTestCustom(ids, source) {
+function saveLevelTestCustom(ids, source, opts) {
   var clean = cleanLevelTestIds(ids);
-  if (!clean.length) { clearLevelTestCustom(); return; }
-  levelTestCustom = { ids: clean, updatedAt: nowIso(), source: source || 'teacher' };
+  if (!clean.length) { clearLevelTestCustom(opts); return; }
+  levelTestCustom = { ids: clean, updatedAt: nowIso(), source: String(source || 'teacher').slice(0, 20) };
   save(LS.ltcustom, levelTestCustom);
+  /* v8.1: 교사가 바꾼 세트는 DB(c_leveltest/{반})로도 보내 아이들 패드에 똑같이 뜨게 해요 */
+  if (!(opts && opts.noSync)) { markLevelTestDirty(); pushLevelTestToDb(); }
 }
-function clearLevelTestCustom() {
+function clearLevelTestCustom(opts) {
   levelTestCustom = null;
   try { localStorage.removeItem(LS.ltcustom); } catch (e) {}
+  /* v8.1: 기본 24문항으로 복원 → 서버의 교사 세트도 지워요(DELETE) */
+  if (!(opts && opts.noSync)) { markLevelTestDirty(); pushLevelTestToDb(); }
+}
+
+/* ── v8.1: 실력테스트 교사 세트 RTDB 동기화 (c_leveltest/{반코드}) ──
+   게시된 v8 규칙과 정확히 맞는 필드 3개만 보내요: { ids:[문항ID…], updatedAt:'ISO', source:'edit' } ($other 금지)
+   · 교사 담기/빼기/순서/추천 24문항/백업 복원 → PUT /c_leveltest/{반코드}
+   · 기본 24문항으로 복원 → DELETE /c_leveltest/{반코드}
+   · 로그인 · 초기 부팅 · 실력테스트 탭/팝업 열기 → GET 후 196쌍에 있는 ID만 반영, 서버 null 이면 기본 24문항 */
+const LT_SYNC_THROTTLE_MS = 3000;
+const LT_AUTO_PUSH_GAP_MS = 15000;
+let levelTestDirty = false, levelTestDirtyAt = '', levelTestChangeSeq = 0;
+let levelTestSyncBusy = false, levelTestSyncWanted = false, levelTestSyncAt = 0, levelTestPushAt = 0;
+let levelTestCloudState = { ok: null, at: 0, err: '' };
+function levelTestSyncSave() {
+  try {
+    save(LS.ltsync, {
+      dirty: levelTestDirty ? 1 : 0, dirtyAt: levelTestDirtyAt || '',
+      at: levelTestCloudState.at || 0,
+      ok: levelTestCloudState.ok === null ? '' : (levelTestCloudState.ok ? 1 : 0)
+    });
+  } catch (e) {}
+}
+(function initLevelTestSyncMeta() {
+  var m = load(LS.ltsync, null);
+  if (m && typeof m === 'object' && (m.dirty === 0 || m.dirty === 1)) {
+    levelTestDirty = !!m.dirty;
+    levelTestDirtyAt = typeof m.dirtyAt === 'string' ? m.dirtyAt : '';
+    if (levelTestCloudState.ok === null && (m.ok === 1 || m.ok === 0)) levelTestCloudState = { ok: !!m.ok, at: Number(m.at) || 0, err: '' };
+  } else if (isCustomLevelTest()) {
+    /* v8 → v8.1 첫 실행: 이 기기에만 저장돼 있던 교사 세트를 DB로 올리기 위해 dirty 처리 */
+    levelTestDirty = true;
+    levelTestDirtyAt = String(levelTestCustom.updatedAt || nowIso());
+  }
+  if (levelTestDirty) levelTestChangeSeq = 1;
+  levelTestSyncSave();
+})();
+function levelTestPayload() {
+  if (!isCustomLevelTest()) return null;
+  var ids = levelTestCustom.ids.slice(0, 300).map(function (x) { return String(x).slice(0, 12); });
+  var at = String(levelTestCustom.updatedAt || nowIso()).slice(0, 40);
+  var src = String(levelTestCustom.source || 'edit').slice(0, 20) || 'edit';
+  return { ids: ids, updatedAt: at, source: src };
+}
+function sanitizeLevelTestCloud(d) {
+  if (!d || typeof d !== 'object' || Array.isArray(d)) return null;
+  if (!Array.isArray(d.ids)) return null;
+  var ids = cleanLevelTestIds(d.ids);   /* 196쌍에 실제 존재하는 ID만 · 중복 제거 · 최대 300 */
+  if (!ids.length) return null;
+  var at = (typeof d.updatedAt === 'string') ? d.updatedAt.slice(0, 40) : '';
+  var src = (typeof d.source === 'string' && d.source) ? d.source.slice(0, 20) : 'edit';
+  return { ids: ids, updatedAt: at, source: src };
+}
+function markLevelTestDirty() {
+  levelTestChangeSeq++;
+  levelTestDirty = true;
+  levelTestDirtyAt = nowIso();
+  levelTestSyncSave();
+}
+function pushLevelTestToDb() {
+  if (!fbBase()) return Promise.resolve({ ok: false, skipped: true });
+  if (levelTestSyncBusy) { levelTestSyncWanted = true; return Promise.resolve({ ok: true, queued: true }); }
+  levelTestSyncBusy = true; levelTestSyncWanted = false;
+  levelTestPushAt = Date.now();
+  var seq = levelTestChangeSeq;
+  var del = !isCustomLevelTest();
+  var cc = clsCode();
+  var payload = del ? undefined : levelTestPayload();
+  var p = del
+    ? fbWrite('c_leveltest/' + cc, 'DELETE', undefined, { kind: 'leveltest', noQueue: true })
+    : fbWrite('c_leveltest/' + cc, 'PUT', payload, { kind: 'leveltest' });
+  return Promise.resolve(p).catch(function (e) { return { ok: false, error: String(e) }; }).then(function (r) {
+    if (r && r.ok) {
+      levelTestCloudState = { ok: true, at: Date.now(), err: '' };
+      if (seq === levelTestChangeSeq) { levelTestDirty = false; levelTestDirtyAt = ''; }
+      else levelTestSyncWanted = true;
+    } else {
+      var st = (r && (r.status || r.error || r.skipped)) || 'error';
+      levelTestCloudState = { ok: false, at: Date.now(), err: String(st) };
+      try { if (typeof console !== 'undefined' && console.warn) console.warn('[실력테스트 동기화] ' + (del ? '기본 복원' : '세트 저장') + ' 실패 (' + st + ') — 이 기기에는 저장됐어요.'); } catch (e2) {}
+      if (del && !(r && r.skipped)) toast('☁ 실력테스트 기본 복원을 DB에 알리지 못했어요. 이 기기에는 적용됐어요.', 2600);
+    }
+    levelTestSyncSave();
+    levelTestSyncBusy = false;
+    if (curTab === 'teacher' && teacherSub === 'leveltest') renderLevelTestTeacher();   /* 동기화 상태 문구·목록 최신화 */
+    if (levelTestSyncWanted) { levelTestSyncWanted = false; return pushLevelTestToDb(); }
+    return r || { ok: false };
+  });
+}
+function applyLevelTestCloud(doc) {
+  var local = isCustomLevelTest() ? levelTestCustom : null;
+  if (levelTestDirty) {
+    /* 아직 DB에 못 보낸 이 기기 변경이 있으면 그쪽을 우선 — 단, 서버가 더 새로운 변경이면 서버 채택 */
+    var sAt = doc ? String(doc.updatedAt || '') : '';
+    if (!(doc && sAt && levelTestDirtyAt && sAt > levelTestDirtyAt)) return false;
+  }
+  if (doc) {
+    var same = !!(local && local.ids.join(',') === doc.ids.join(',') && String(local.updatedAt || '') === String(doc.updatedAt || ''));
+    if (same && !levelTestDirty) return false;
+    levelTestCustom = { ids: doc.ids, updatedAt: doc.updatedAt || (local && local.updatedAt) || nowIso(), source: doc.source || 'edit' };
+    save(LS.ltcustom, levelTestCustom);
+    levelTestDirty = false; levelTestDirtyAt = '';
+    levelTestSyncSave();
+    return true;
+  }
+  if (local) {
+    /* 서버가 null → 교사가 기본 24문항으로 복원한 상태이므로 로컬 세트도 비워요 */
+    levelTestCustom = null;
+    try { localStorage.removeItem(LS.ltcustom); } catch (e) {}
+    levelTestDirty = false; levelTestDirtyAt = '';
+    levelTestSyncSave();
+    return true;
+  }
+  return false;
+}
+function afterLevelTestCloudApplied() {
+  if (curTab === 'quiz' && quizMode === 'leveltest') renderQuizSetup();
+  var m = $('#modalLayer');
+  if (m && !m.hidden && /(^|\s)lt-prompt-layer(\s|$)/.test(String(m.className || ''))) openLevelTestPrompt(true);
+  if (curTab === 'teacher' && teacherSub === 'leveltest') renderLevelTestTeacher();
+}
+function syncLevelTestFromCloud(opts) {
+  if (!fbBase()) return Promise.resolve({ ok: false, skipped: true, applied: false });
+  var force = !!(opts && opts.force);
+  var now = Date.now();
+  if (!force && levelTestSyncAt && (now - levelTestSyncAt) < LT_SYNC_THROTTLE_MS) return Promise.resolve({ ok: true, skipped: true, applied: false, throttled: true });
+  levelTestSyncAt = now;
+  var cc = clsCode();
+  return (async function () {
+    var r = await fbReq('c_leveltest/' + cc, 'GET');
+    if (!r || !r.ok) {
+      levelTestCloudState = { ok: false, at: Date.now(), err: String((r && (r.status || r.error)) || 'error') };
+      levelTestSyncSave();
+      return { ok: false, applied: false, status: r && r.status };
+    }
+    var doc = sanitizeLevelTestCloud(r.data);
+    var applied = applyLevelTestCloud(doc);
+    levelTestCloudState = { ok: true, at: Date.now(), err: '' };
+    levelTestSyncSave();
+    if (applied) afterLevelTestCloudApplied();
+    if (levelTestDirty && (!levelTestPushAt || Date.now() - levelTestPushAt > LT_AUTO_PUSH_GAP_MS)) pushLevelTestToDb();
+    return { ok: true, applied: applied, data: doc };
+  })().catch(function (e) {
+    levelTestCloudState = { ok: false, at: Date.now(), err: String(e) };
+    levelTestSyncSave();
+    return { ok: false, applied: false, error: String(e) };
+  });
+}
+function levelTestCloudText() {
+  if (!fbBase()) return '이 기기(localStorage)에만 저장돼요.';
+  if (levelTestCloudState.ok === false) return '⚠ DB 동기화 대기 — ' + (levelTestCloudState.err || '오류') + ' · 이 기기에는 저장됐어요';
+  if (levelTestDirty) return '☁ DB에 보내는 중…';
+  if (levelTestCloudState.ok === true) return '☁ DB 동기화됨 — 같은 반 아이들 패드에도 이 세트가 떠요';
+  return '☁ DB 동기화 대기';
 }
 function setLevelTestCustom(ids, source) { saveLevelTestCustom(ids, source); return customLevelTestIds(); }
 function addToLevelTestCustom(ids) {
@@ -7406,9 +7581,11 @@ function renderLevelTestTeacher() {
   var ids = customLevelTestIds();
   var head = $('#ltCurrentHead');
   if (head) {
-    head.innerHTML = custom
+    var cloudCls = (levelTestCloudState.ok === false) ? ' warn' : (levelTestCloudState.ok === true && !levelTestDirty ? ' ok' : '');
+    head.innerHTML = (custom
       ? '<div class="ltc-title"><span class="ltc-pill on">교사 구성</span> 현재 실력테스트 <b>' + ids.length + '문항</b><span class="ltc-updated">' + esc(fmtDateTime(levelTestCustom.updatedAt) || '방금') + ' 저장</span></div>'
-      : '<div class="ltc-title"><span class="ltc-pill">기본</span> 현재 실력테스트 <b>기본 24문항</b><span class="ltc-updated">1~6학년 각 4문항 랜덤 출제</span></div>';
+      : '<div class="ltc-title"><span class="ltc-pill">기본</span> 현재 실력테스트 <b>기본 24문항</b><span class="ltc-updated">1~6학년 각 4문항 랜덤 출제</span></div>') +
+      '<div class="ltc-cloud' + cloudCls + '" id="ltCloudState">' + esc(levelTestCloudText()) + '</div>';
   }
   var dist = $('#ltGradeDist');
   if (dist) { dist.hidden = !custom; dist.innerHTML = custom ? gradeDistHTML(ids) : ''; }
@@ -7478,7 +7655,7 @@ function init() {
     }
   }, 5000);
   /* P8: 오프라인 재시도 큐 — 인터넷이 돌아오면 바로 다시 보내고, 15초마다 대기분을 재시도 */
-  window.addEventListener('online', function () { flushOutbox(true); syncSettingsFromDb({ force: true }); });
+  window.addEventListener('online', function () { flushOutbox(true); syncSettingsFromDb({ force: true }); syncLevelTestFromCloud({ force: true }); });
   document.addEventListener('visibilitychange', function () {
     if (document.hidden) return;
     if (curTab === 'status' && current && $('#shell') && !$('#shell').hidden) {
@@ -7492,6 +7669,7 @@ function init() {
   if (current) { seedPointsBaseline(current.key); applyStudentGradeFilter(current); showShell('status'); }
   else showStart();
   syncSettingsFromDb();
+  syncLevelTestFromCloud({ force: true });   /* v8.1: 초기 부팅 시 교사 세트 불러오기 */
   updateOutboxBadge();
 }
 init();
