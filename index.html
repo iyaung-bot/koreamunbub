@@ -156,14 +156,15 @@ input.err{border-color:var(--lose);box-shadow:0 0 0 3px rgba(178,58,46,.14)}
 .hero-title{font-family:var(--ff-title);font-weight:400;font-size:clamp(34px,8.4vw,52px);line-height:1.12;color:var(--ink);margin:14px 0 10px;letter-spacing:-.01em;text-shadow:0 2px 0 rgba(200,150,62,.25)}
 .hero-title em{font-style:normal;color:var(--burgundy)}
 .hero-sub{color:var(--quiet);font-size:15px;line-height:1.6}
-.hero-art{display:flex;align-items:flex-end;justify-content:center;gap:10px;margin-top:18px;flex-wrap:wrap}
-.hero-art img{width:178px;height:178px;object-fit:cover;border-radius:26px;background:#F9F5EC;box-shadow:var(--shadow);border:2px solid #EFE2CC}
+.hero-art{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:13px;margin-top:16px}
+.hero-art img{width:156px;height:156px;object-fit:cover;border-radius:26px;background:#F9F5EC;box-shadow:var(--shadow);border:2px solid #EFE2CC}
 .speech{
-  position:relative;max-width:250px;text-align:left;background:var(--card);border:2px solid var(--gold);
-  border-radius:18px 18px 18px 6px;padding:12px 15px;font-weight:800;font-size:14.5px;color:#4A3A28;
-  box-shadow:var(--shadow);margin-bottom:12px;
+  position:relative;max-width:330px;text-align:center;background:var(--card);border:2px solid var(--gold);
+  border-radius:22px;padding:12px 20px;font-family:var(--ff-title);font-weight:400;font-size:17px;line-height:1.4;color:#4A3A28;
+  box-shadow:var(--shadow);margin:0;
 }
-.speech::before{content:"";position:absolute;left:-10px;bottom:14px;width:16px;height:16px;background:var(--card);border-left:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:rotate(45deg)}
+.speech b{display:inline-block;font-weight:400;font-size:1.2em;color:var(--burgundy);letter-spacing:-.01em}
+.speech::before{content:"";position:absolute;left:50%;bottom:-10px;width:18px;height:18px;margin-left:-9px;background:var(--card);border-right:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:rotate(45deg)}
 .start-grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:6px}
 .start-card .card-title{font-size:19px}
 .start-card .field-row{display:grid;grid-template-columns:1fr 1.4fr;gap:10px;margin-bottom:12px}
@@ -177,7 +178,17 @@ input.err{border-color:var(--lose);box-shadow:0 0 0 3px rgba(178,58,46,.14)}
 .test-card p{font-size:14px;color:var(--quiet)}
 .lt-badge{margin:12px 0;min-height:46px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.72);border:1px dashed #DCC79F;font-size:13.5px;color:#5B4A32;display:flex;align-items:center;gap:8px;flex-wrap:wrap;line-height:1.45}
 .lt-badge b{font-size:20px;color:var(--burgundy);font-family:var(--ff-title)}
-.start-links{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+/* v7.1: 교사용 대시보드 입장 칩 — 로그인 카드 바로 위 */
+.teacher-entry{max-width:560px;margin:0 auto 4px;display:flex;justify-content:center}
+.teacher-entry-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:46px;padding:0 18px;
+  border-radius:999px;background:var(--teal-soft);border:1.5px solid #B5D6D6;color:var(--teal-deep);
+  font-weight:800;font-size:14px;letter-spacing:-.01em;
+  transition:transform .12s ease-out, background-color .15s ease-out;
+}
+.teacher-entry-btn:active{transform:scale(.97)}
+.teacher-entry-btn .te-ico{font-size:17px;line-height:1}
+.teacher-entry-btn .te-arrow{font-weight:900;opacity:.65}
 
 /* ── Shell / topbar / tabbar ── */
 .shell{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
@@ -617,9 +628,9 @@ input.err{border-color:var(--lose);box-shadow:0 0 0 3px rgba(178,58,46,.14)}
   .exam-list{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
   .wrong-word-list{display:grid;grid-template-columns:1fr 1fr;gap:11px;align-items:start}
   .wrong-word-list .wc-empty{grid-column:1/-1}
-  .start-wrap{padding-top:44px}
-  .hero-art img{width:210px;height:210px}
-  .speech{max-width:300px;font-size:15.5px}
+  .start-wrap{padding-top:36px}
+  .hero-art img{width:190px;height:190px}
+  .speech{max-width:360px;font-size:18px}
   #tab-quiz{max-width:860px}
   #tab-learn,#tab-book,#tab-status{max-width:1080px}
 }
@@ -702,7 +713,7 @@ input.err{border-color:var(--lose);box-shadow:0 0 0 3px rgba(178,58,46,.14)}
   .roster-list{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 }
 
-/* ═══════════ v4: 올림픽 시상대 · 우리반 현황 · 동점자 ═══════════ */
+/* ═══════════ v4: 우리반 현황 시상대 · 동점자 (v7에서 조선시대 장원·방안·탐화로 개편) ═══════════ */
 .rank-tie{font-size:10px;font-weight:900;color:var(--gold-ink);background:var(--gold-soft);border-radius:999px;padding:2px 6px;white-space:nowrap;flex-shrink:0}
 .podium-card{
   display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden;
@@ -986,12 +997,126 @@ input.err{border-color:var(--lose);box-shadow:0 0 0 3px rgba(178,58,46,.14)}
 .teacher-subnav{flex-wrap:wrap;overflow-x:visible;border-radius:20px}
 .teacher-subnav>button{flex:1 1 auto;min-width:96px;min-height:40px}
 
+/* ═══════════ v7: 첫 화면 정리 · 학생 기록하기 · 실력 테스트(24문항) · 조선시대 과거시험 단상 ═══════════ */
+.start-grid{grid-template-columns:minmax(0,560px);justify-content:center}
+.saved-login{display:flex;flex-direction:column;gap:9px;background:linear-gradient(150deg,#FFF9EC,#F6EBD3);border:1.5px solid #E4CB96;border-radius:16px;padding:11px 12px;margin-bottom:12px}
+.sl-head{display:flex;align-items:center;gap:7px;font-weight:900;font-size:14.5px;color:#4A3A22;line-height:1.4}
+.sl-head .sl-ico{font-size:18px}
+.sl-btns{display:flex;gap:7px;align-items:center}
+.sl-btns .btn{flex:1}
+.sl-btns .btn.small{flex:0 0 auto;min-width:74px}
+.remember-row{display:flex;align-items:center;gap:10px;min-height:48px;padding:8px 11px;border-radius:14px;background:var(--fill);margin:0 0 10px;cursor:pointer}
+.remember-row input{width:22px;height:22px;accent-color:var(--burgundy);flex-shrink:0}
+.rm-text{display:flex;flex-direction:column;line-height:1.3;min-width:0}
+.rm-text b{font-size:14px;font-weight:900;color:var(--ink)}
+.rm-text small{font-size:11.5px;color:var(--quiet);font-weight:700}
+
+/* 퀴즈 3모드 + 나의 현재 수준 */
+.quiz-mode-seg>button{padding:0 6px;font-size:12.5px}
+.level-test-setup{background:linear-gradient(155deg,#FFFDF8,#FBF2DE);border-color:#E9D8B7}
+.level-test-setup .lt-head{margin-bottom:0}
+.level-test-setup .lt-head h2{font-size:20px}
+.level-check-card{display:flex;flex-direction:column;gap:11px}
+.lc-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.lc-head h3{font-family:var(--ff-title);font-weight:400;font-size:19px;color:var(--teal-deep)}
+.lc-sub{font-size:11.5px;font-weight:800;color:var(--quiet)}
+.lc-empty{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;background:var(--fill);border-radius:16px;padding:16px 12px}
+.lc-empty-ico{font-size:30px;line-height:1}
+.lc-empty b{font-size:15px;font-weight:900;color:var(--ink)}
+.lc-empty p{font-size:13px;color:var(--quiet);font-weight:700}
+.lc-summary{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:linear-gradient(150deg,#FFFBF0,#F8ECCF);border:1px solid #E9D7AE;border-radius:16px;padding:12px 14px}
+.lc-score{display:flex;flex-direction:column;align-items:center;min-width:86px}
+.lc-score b{font-family:var(--ff-title);font-weight:400;font-size:42px;line-height:1;color:var(--burgundy)}
+.lc-score small{font-size:12px;font-weight:800;color:var(--quiet);margin-top:2px}
+.lc-score span{font-size:11px;font-weight:800;color:var(--gold-ink)}
+.lc-meta{flex:1;min-width:170px;display:flex;flex-direction:column;gap:5px;align-items:flex-start}
+.lc-badge,.lc-rec,.lc-change{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:800;border-radius:999px;padding:3px 9px;line-height:1.4}
+.lc-badge{font-family:var(--ff-title);font-weight:400;font-size:16px;color:var(--burgundy);background:#FFF6DF;border:1px solid #E9D7AE}
+.lc-rec{background:var(--teal-soft);color:var(--teal-deep)}
+.lc-change.up{background:var(--win-soft);color:#145C33}
+.lc-change.down{background:var(--lose-soft);color:#8E2A20}
+.lc-change.same,.lc-change.first{background:var(--fill);color:var(--quiet)}
+.bands-title{font-size:13px;font-weight:900;color:#3D3327}
+.bands .band-row{grid-template-columns:62px 1fr 48px}
+.lc-attempts{font-size:12px;font-weight:700;color:var(--quiet);text-align:center}
+.lt-compare{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;border-radius:14px;padding:10px 12px;font-size:13px;font-weight:800;background:var(--fill);color:var(--quiet);text-align:left}
+.lt-compare b{font-size:13.5px;font-weight:900}
+.lt-compare.up{background:var(--win-soft);color:#145C33}
+.lt-compare.down{background:var(--lose-soft);color:#8E2A20}
+.lt-compare.first{background:var(--gold-soft);color:var(--gold-ink)}
+
+/* 첫 로그인 실력 테스트 팝업 */
+.modal-layer.lt-prompt-layer .modal{align-items:center;text-align:center;gap:10px;background:linear-gradient(170deg,#FFFDF8 0%,#FBF2DE 62%,#F6E7C8 100%);border:1.5px solid #E6CF9F}
+.ltp-art{position:relative;display:flex;justify-content:center;padding-top:4px}
+.ltp-art::before{content:"";position:absolute;top:-8px;left:50%;width:152px;height:152px;transform:translateX(-50%);background:radial-gradient(circle,rgba(233,194,90,.42),transparent 68%);border-radius:50%}
+.ltp-art img{position:relative;z-index:1;width:120px;height:120px;border-radius:28px;object-fit:cover;background:#F9F5EC;border:2px solid #EBD9B8;box-shadow:0 8px 20px rgba(160,110,40,.22)}
+.ltp-badge{display:inline-flex;align-items:center;gap:5px;padding:5px 12px;border-radius:999px;background:var(--burgundy);color:#FFF3D6;font-size:12px;font-weight:900;letter-spacing:.01em}
+.ltp-title{font-family:var(--ff-title);font-weight:400;font-size:24px;line-height:1.3;color:var(--ink)}
+.ltp-desc{font-size:13.5px;line-height:1.6;color:#5B4A32;font-weight:700}
+.ltp-desc b{color:var(--burgundy)}
+.ltp-chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.ltp-chips span{font-size:11.5px;font-weight:800;color:var(--gold-ink);background:var(--gold-soft);border-radius:999px;padding:4px 9px}
+.lt-prompt-layer .modal-actions{width:100%}
+
+/* 조선시대 과거시험 단상: 장원·방안·탐화 */
+.podium{padding:56px 2px 0;gap:7px;align-items:end}
+.podium-head h3{display:inline-flex;align-items:center;gap:6px}
+.pod-h3-ico{font-size:18px;line-height:1}
+.podium-plaque{display:flex;align-items:center;justify-content:center;align-self:center;padding:5px 18px;border-radius:8px;background:linear-gradient(180deg,#7B4A22 0%,#5B3516 100%);border:2px solid #C8963E;box-shadow:inset 0 0 0 2px rgba(255,220,150,.18),0 4px 10px rgba(70,40,10,.18);color:#FFE7A6;font-family:var(--ff-serif);font-size:12.5px;font-weight:800;letter-spacing:.14em;line-height:1.25;position:relative}
+.podium-plaque::before,.podium-plaque::after{content:"";width:6px;height:6px;border-radius:50%;background:#E9C25A;box-shadow:0 0 0 1px #8B6117}
+.podium-plaque::before{margin-right:8px}
+.podium-plaque::after{margin-left:8px}
+.pod{position:relative}
+.pod-plate{position:relative;gap:3px}
+.pod-1 .pod-plate{background:linear-gradient(175deg,#FFFDF3 0%,#FFF2C6 55%,#F5D98F 100%);border:2px solid #DFB955;padding-top:18px}
+.pod-roof{position:absolute;left:50%;top:-31px;transform:translateX(-50%);width:min(118%,140px);max-width:none;height:auto;z-index:1;pointer-events:none;filter:drop-shadow(0 3px 3px rgba(40,60,60,.25))}
+.pod.empty .pod-roof{opacity:.38;filter:grayscale(.6)}
+.pod-1 .pod-crown{top:-50px;font-size:25px}
+.pod-emblem{display:inline-flex;align-items:center;justify-content:center}
+.jb-svg{display:block;width:34px;height:34px;filter:drop-shadow(0 1px 1px rgba(80,50,10,.25))}
+.pod-1 .jb-svg{width:42px;height:42px}
+.jb-svg.sm{width:26px;height:26px;filter:none}
+.pod-rank-label{font-size:11px;font-weight:900;letter-spacing:.02em;padding:2px 9px}
+.pod-1 .pod-rank-label{background:linear-gradient(180deg,#B8302E,#8E2223);color:#FFE9A8;border-color:#6E1A1B}
+.pod-title-2 .pod-rank-label{background:linear-gradient(180deg,#286F76,#15474D);color:#EAF7F7;border-color:#15474D}
+.pod-title-3 .pod-rank-label{background:linear-gradient(180deg,#C07A38,#8B5020);color:#FFF1DC;border-color:#8B5020}
+.pod-step{flex-direction:column;align-items:center;justify-content:flex-start;gap:2px;border:2px solid transparent}
+.pod-step-name{font-family:var(--ff-title);font-weight:400;line-height:1}
+.pod-step-hanja{font-family:var(--ff-serif);font-weight:700;font-size:11px;opacity:.78;letter-spacing:.08em;line-height:1}
+.pod-1 .pod-step{height:116px;padding-top:13px;background:linear-gradient(180deg,#C63C36 0%,#9E2A2B 52%,#7E1F20 100%);border-color:#E9C25A;border-bottom:5px solid #611617;color:#FFE9A8}
+.pod-1 .pod-step-name{font-size:38px}
+.pod-2 .pod-step{height:86px;padding-top:10px;background:linear-gradient(180deg,#3F8389 0%,#1D5C63 52%,#15474D 100%);border-color:#BFD8DA;border-bottom:5px solid #10383D;color:#EAF7F7}
+.pod-2 .pod-step-name{font-size:27px}
+.pod-3 .pod-step{height:68px;padding-top:8px;background:linear-gradient(180deg,#D19A57 0%,#B26B2E 52%,#8B5020 100%);border-color:#F0CFA0;border-bottom:5px solid #6E3F19;color:#FFF1DC}
+.pod-3 .pod-step-name{font-size:24px}
+
+/* 순위 목록 조선시대 배지 */
+.rank-badge.jb{background:transparent;padding:0}
+.rank-role{font-size:10px;font-weight:900;border-radius:999px;padding:2px 7px;white-space:nowrap;flex-shrink:0;line-height:1.5}
+.rank-role.jb-role-1{background:var(--burgundy);color:#FFE9A8}
+.rank-role.jb-role-2{background:var(--teal-deep);color:#EAF7F7}
+.rank-role.jb-role-3{background:#A1622A;color:#FFF1DC}
+@media (min-width:720px){
+  .podium{padding-top:64px}
+  .pod-1 .pod-roof{width:168px;top:-37px}
+  .pod-1 .pod-crown{top:-60px}
+  .pod-1 .pod-step-name{font-size:44px}
+  .pod-2 .pod-step-name{font-size:31px}
+  .pod-3 .pod-step-name{font-size:27px}
+}
+@media (max-width:430px){
+  .rank-badge.jb .jb-svg{width:24px;height:24px}
+  .rank-role{font-size:9px;padding:1px 5px}
+  .pod-step-hanja{font-size:10px}
+  .quiz-mode-seg>button{font-size:12px}
+}
+
 </style>
 </head>
 <body>
 <div id="app">
 
-  <!-- ═══════════ 첫 화면 (로그인 · 실력 테스트) ═══════════ -->
+  <!-- ═══════════ 첫 화면 (로그인 · 학생 기록하기) ═══════════ -->
   <section id="screenStart" class="screen">
     <div class="start-wrap">
       <header class="start-hero">
@@ -999,14 +1124,28 @@ input.err{border-color:var(--lose);box-shadow:0 0 0 3px rgba(178,58,46,.14)}
         <h1 class="hero-title">세종대왕의<br><em>우리말 맞춤법</em></h1>
         <p class="hero-sub">세종대왕이 알려 주는 자주 틀리는 우리말!<br>단어장 · 퀴즈 · 오답 단어장으로 정복해요.</p>
         <div class="hero-art">
+          <div class="speech" id="heroSpeech"><b>어서 오렴!</b><br> 오늘은 어떤 우리말을 배워 볼까?</div>
           <img id="heroImg" alt="친절하게 설명하는 세종대왕">
-          <div class="speech" id="heroSpeech">어서 오렴! 오늘은 어떤 우리말을 배워 볼까?</div>
         </div>
       </header>
+
+      <!-- v7.1: 교사용 대시보드 입장 — 로그인 카드 바로 위 (맨 아래 버튼 제거 · 과거시험 코드 입장은 로그인 후 앱 안에서) -->
+      <div class="teacher-entry">
+        <button class="teacher-entry-btn" id="btnTeacherFromStart" type="button">
+          <span class="te-ico" aria-hidden="true">👩‍🏫</span><span>교사용 대시보드 입장</span><span class="te-arrow" aria-hidden="true">→</span>
+        </button>
+      </div>
 
       <div class="start-grid">
         <section class="card start-card" id="startCard">
           <h2 class="card-title">로그인</h2>
+          <div class="saved-login" id="savedLoginBox" hidden>
+            <div class="sl-head"><span class="sl-ico" aria-hidden="true">👋</span><span id="savedLoginLabel"></span></div>
+            <div class="sl-btns">
+              <button class="btn teal" id="btnQuickLogin" type="button">바로 로그인 →</button>
+              <button class="btn ghost small" id="btnForgetLogin" type="button">지우기</button>
+            </div>
+          </div>
           <div class="field-row">
             <label class="field"><span>학급 번호 (선택)</span>
               <input id="inNum" type="text" inputmode="numeric" maxlength="3" placeholder="예: 5" autocomplete="off">
@@ -1023,22 +1162,14 @@ input.err{border-color:var(--lose);box-shadow:0 0 0 3px rgba(178,58,46,.14)}
             <input id="inClassCode" type="text" inputmode="numeric" maxlength="4" placeholder="예: 2121" autocomplete="off" aria-label="반 코드">
           </label>
           <p class="muted class-hint">선생님이 알려 준 반 코드를 넣으면 같은 반 학생으로 기록돼요.</p>
+          <label class="remember-row" for="chkRemember">
+            <input type="checkbox" id="chkRemember">
+            <span class="rm-text"><b>학생 기록하기</b><small>다음에 이 기기에서 바로 로그인할 수 있어요</small></span>
+          </label>
           <div id="startErr" class="err-msg" role="alert"></div>
           <button class="btn primary big" id="btnStart" type="button">시작하기 →</button>
         </section>
 
-        <section class="card test-card" id="levelTestCard">
-          <div class="lt-head"><span class="lt-ico">🌟</span><h2>나의 맞춤법 실력 테스트</h2></div>
-          <p>초등 1~6학년 대표 문제 <b>12문항</b>으로 지금 내 맞춤법 실력을 점검해요. 점수와 학년 구간별 실력, 추천 공부 학년까지 알려 줘요!</p>
-          <div id="ltBadge" class="lt-badge"></div>
-          <button class="btn teal big" id="btnLevelTest" type="button">실력 테스트 시작하기</button>
-        </section>
-
-      </div>
-
-      <div class="start-links">
-        <button class="btn ghost" id="btnOpenClassFromStart" type="button">🏫 우리말 과거시험 코드로 입장</button>
-        <button class="btn ghost" id="btnTeacherFromStart" type="button">👩‍🏫 교사용 대시보드</button>
       </div>
     </div>
   </section>
@@ -1056,13 +1187,13 @@ input.err{border-color:var(--lose);box-shadow:0 0 0 3px rgba(178,58,46,.14)}
     </header>
 
     <main class="main">
-      <!-- ① 우리반 현황 (올림픽 시상대 + 우리반 맞춤법 순위) -->
+      <!-- ① 우리반 현황 (조선시대 과거시험 단상: 장원·방안·탐화 + 우리반 맞춤법 순위) -->
       <section class="tab" id="tab-status" hidden>
         <div class="tab-head">
           <div class="tab-title-row">
             <h2>🏆 우리반 현황</h2>
           </div>
-          <p class="tab-sub">올림픽 시상대처럼 1·2·3등을 뽑고, 우리 반 친구들의 맞춤법 순위를 한눈에 봐요. 친구들이 문제를 풀면 점수가 실시간으로 모여요!</p>
+          <p class="tab-sub">조선시대 과거시험처럼 1등은 <b>장원</b>·2등은 <b>방안</b>·3등은 <b>탐화</b> 단상에 올라요. 우리 반 친구들의 맞춤법 순위를 한눈에 봐요. 친구들이 문제를 풀면 점수가 실시간으로 모여요!</p>
         </div>
         <div class="card podium-card" id="podiumCard"></div>
         <div class="card rank-card" id="rankCard"></div>
@@ -1073,7 +1204,7 @@ input.err{border-color:var(--lose);box-shadow:0 0 0 3px rgba(178,58,46,.14)}
         <div class="tab-head">
           <div class="tab-title-row">
             <h2>📚 단어장</h2>
-            <button class="btn small teal" id="btnLearnLevelTest" type="button">🌟 실력 테스트 다시 보기</button>
+            <button class="btn small teal" id="btnLearnLevelTest" type="button">🌟 실력 테스트 보기</button>
           </div>
           <p class="tab-sub">학년별로 자주 틀리는 맞춤법을 짝지어 익혀요. ‘공부했어요’를 누르면 1쌍당 +5점이 쌓여요.</p>
           <div class="sejong-banner">
@@ -1099,11 +1230,11 @@ input.err{border-color:var(--lose);box-shadow:0 0 0 3px rgba(178,58,46,.14)}
         <button class="btn ghost more-btn" id="btnLearnMore" type="button" hidden>더 보기</button>
       </section>
 
-      <!-- ② 퀴즈 (빈칸 퀴즈 · 쓰기 문제 · 우리말 과거시험) -->
+      <!-- ② 퀴즈 (빈칸 퀴즈 · 쓰기 문제 · 실력 테스트(24문항) · 우리말 과거시험) -->
       <section class="tab" id="tab-quiz" hidden>
         <div class="tab-head">
           <h2>🎯 퀴즈</h2>
-          <p class="tab-sub">빈칸에 들어갈 우리말을 고르는 <b>빈칸 퀴즈</b>와 직접 써 보는 <b>쓰기 문제</b>로 실력을 쌓아요. 틀린 낱말은 오답 단어장에 자동으로 저장돼요!</p>
+          <p class="tab-sub">빈칸에 들어갈 우리말을 고르는 <b>빈칸 퀴즈</b>, 직접 써 보는 <b>쓰기 문제</b>, 24문항으로 내 수준을 확인하는 <b>실력 테스트</b>가 있어요. 틀린 낱말은 오답 단어장에 자동으로 저장돼요!</p>
         </div>
         <div class="seg-row quiz-mode-seg" id="quizModeSeg" role="tablist" aria-label="퀴즈 방식"></div>
 
@@ -1154,6 +1285,19 @@ input.err{border-color:var(--lose);box-shadow:0 0 0 3px rgba(178,58,46,.14)}
           <div class="card mini-tip-card">
             <img id="quizWriteSejongImg" alt="엄지척하는 세종대왕">
             <p>세종대왕이 말해요: “빈칸에 들어갈 낱말을 직접 써 보렴! 초성 힌트도 볼 수 있단다.”</p>
+          </div>
+        </div>
+
+        <div id="quizLevelPane" class="quiz-pane" hidden>
+          <div class="card setup-card level-test-setup">
+            <div class="lt-head"><span class="lt-ico" aria-hidden="true">🌟</span><h2>실력 테스트 <small class="h3-sub">24문항 · 약 5분</small></h2></div>
+            <p class="muted">1~6학년에서 <b>4문항씩 고르게</b> 뽑은 <b>24문항</b>으로 내 맞춤법 실력을 정확히 점검해요. 100점 환산 점수, 1~6학년 학년별 정답률, 세종대왕 호칭과 추천 공부 학년을 알려 줘요!</p>
+            <button class="btn primary big" id="btnStartLevelTest" type="button">🌟 24문항 실력 테스트 시작하기</button>
+          </div>
+          <div id="levelCheckWrap"></div>
+          <div class="card mini-tip-card">
+            <img id="quizLevelSejongImg" alt="세종대왕">
+            <p>세종대왕이 말해요: “어렵거나 모르는 문제가 있어도 괜찮단다. 결과로 내가 잘하는 학년과 다시 공부할 학년을 알려 줄게!”</p>
           </div>
         </div>
 
@@ -1439,7 +1583,9 @@ const LS = {
   examresults: 'sj_spell_examresults_v1',
   leveltests: 'sj_spell_leveltests_v1',
   outbox: 'sj_spell_outbox_v1',
-  printopts: 'sj_spell_printopts_v1'
+  printopts: 'sj_spell_printopts_v1',
+  remember: 'sj_spell_remember_v1',
+  ltprompt: 'sj_spell_lt_prompt_v1'
 };
 const SESSION_CUR = 'sj_spell_current_v1';
 const SESSION_TEACHER = 'sj_spell_teacher_unlocked';
@@ -1457,11 +1603,16 @@ const MAX_WRONGBOOK_LEN = 6000;
 const byId = new Map(ITEMS.map(function (it) { return [it.id, it]; }));
 const byWord = new Map(ITEMS.map(function (it) { return [it.correct, it]; }));
 
-const LEVEL_WORDS = ['며칠', '돼', '깨끗이', '궁금해요', '웬일', '금세', '멋쟁이', '어쨌든', '학생으로서', '결재', '싫증', '달라요'];
+/* v7: 실력 테스트 24문항 — 1~6학년 각 4문항씩 고르게 뽑아요 (Fisher-Yates 랜덤 추출) */
+const LEVEL_PER_GRADE = 4;
+const LEVEL_TOTAL = LEVEL_PER_GRADE * 6;   // 24문항
 const LEVEL_BANDS = [
-  { label: '1~2학년', start: 1, end: 2 },
-  { label: '3~4학년', start: 3, end: 4 },
-  { label: '5~6학년', start: 5, end: 6 }
+  { label: '1학년', start: 1, end: 1 },
+  { label: '2학년', start: 2, end: 2 },
+  { label: '3학년', start: 3, end: 3 },
+  { label: '4학년', start: 4, end: 4 },
+  { label: '5학년', start: 5, end: 5 },
+  { label: '6학년', start: 6, end: 6 }
 ];
 
 /* ── 유틸 ── */
@@ -1621,6 +1772,8 @@ let wrongbook = load(LS.wrongbook, {}); if (!wrongbook || typeof wrongbook !== '
 let exams = load(LS.exams, []); if (!Array.isArray(exams)) exams = [];
 let examResults = load(LS.examresults, {}); if (!examResults || typeof examResults !== 'object') examResults = {};
 let levelTests = load(LS.leveltests, {}); if (!levelTests || typeof levelTests !== 'object') levelTests = {};
+/* v7: 첫 로그인 실력 테스트 팝업 — '나중에 하기' 한 학생은 다시 자동으로 띄우지 않아요 */
+let ltPromptDismissed = load(LS.ltprompt, {}); if (!ltPromptDismissed || typeof ltPromptDismissed !== 'object') ltPromptDismissed = {};
 save(LS.settings, settings);
 
 /* ── 상태 ── */
@@ -1658,6 +1811,7 @@ var outboxFlushing = false, outboxTimer = null;
 var metaBumpTimer = null, metaBumpPending = false, metaBumpKind = '';
 var cloudSyncQueued = false, cloudSyncWaiters = [];
 var adoptBusy = {};
+var ltPromptShown = {};             // v7: 이번 세션에서 실력 테스트 팝업을 이미 띄운 학생
 
 /* ── 소리 ── */
 let actx = null;
@@ -1763,8 +1917,143 @@ function latestLevelTest(sk) {
       if (!found || String(r.date || '') > String(found.date || '')) found = r;
     }
   });
-  if (found) return { date: found.date, score: Number(found.score) || 0, correct: found.correct, total: found.total, gradeTitle: (found.level && found.level.gradeTitle) || '', recommendedGrade: (found.level && found.level.recommendedGrade) || 1 };
+  if (found) return { date: found.date, score: Number(found.score) || 0, correct: found.correct, total: found.total, gradeTitle: (found.level && found.level.gradeTitle) || '', recommendedGrade: (found.level && found.level.recommendedGrade) || 1, bandStats: (found.level && found.level.bandStats) || [] };
   return null;
+}
+/* v7: 실력 테스트 기록 목록 (이 기기 levelTests 우선, 없으면 다른 기기 records 에서 모아요) */
+function levelTestHistory(sk) {
+  var arr = (levelTests[sk] || []).filter(function (x) { return x && typeof x === 'object'; }).slice();
+  if (arr.length) return arr;
+  var out = [];
+  (records || []).forEach(function (r) {
+    if (r && r.studentKey === sk && r.mode === 'level-test') {
+      out.push({
+        date: r.date, score: Number(r.score) || 0, correct: r.correct, total: r.total,
+        gradeTitle: (r.level && r.level.gradeTitle) || '',
+        recommendedGrade: (r.level && r.level.recommendedGrade) || 1,
+        bandStats: (r.level && r.level.bandStats) || []
+      });
+    }
+  });
+  out.sort(function (a, b) { return String(a.date || '').localeCompare(String(b.date || '')); });
+  return out;
+}
+function levelDeltaInfo(hist) {
+  var arr = (hist || []).filter(Boolean);
+  if (!arr.length) return null;
+  var latest = arr[arr.length - 1];
+  var prev = arr.length >= 2 ? arr[arr.length - 2] : null;
+  var score = Number(latest.score) || 0;
+  var delta = prev ? score - (Number(prev.score) || 0) : null;
+  return { latest: latest, prev: prev, score: score, delta: delta, count: arr.length };
+}
+function levelDeltaText(delta, prevScore) {
+  var tail = (prevScore != null) ? ' (지난번 ' + prevScore + '점)' : '';
+  if (delta == null) return { cls: 'first', text: '첫 실력 테스트 기록' };
+  if (delta > 0) return { cls: 'up', text: '▲ +' + delta + '점 상승' + tail };
+  if (delta < 0) return { cls: 'down', text: '▼ ' + delta + '점 하락' + tail };
+  return { cls: 'same', text: '– 변동 없음' + tail };
+}
+function levelBandRowsHTML(bandStats) {
+  var arr = Array.isArray(bandStats) ? bandStats : [];
+  if (!arr.length) return '';
+  return arr.map(function (b) {
+    var pct = Math.max(0, Math.min(100, Number(b.pct) || 0));
+    return '<div class="band-row' + (pct < 60 ? ' low' : '') + '"><span>' + esc(b.label) + '</span>' +
+      '<div class="band-track"><i style="width:' + pct + '%"></i></div>' +
+      '<span class="band-pct">' + pct + '%</span></div>';
+  }).join('');
+}
+/* v7: 실력 테스트 24문항 — 1~6학년에서 각 4문항씩 고르게, 중복 0 (Fisher-Yates 랜덤) */
+function buildLevelTestItems(seed) {
+  var out = [];
+  for (var g = 1; g <= 6; g++) {
+    var pool = ITEMS.filter(function (it) { return it.grade === g; });
+    var pick = (seed !== undefined) ? shuffled(pool, seed + '|g' + g) : shuffled(pool);
+    out = out.concat(pick.slice(0, Math.min(LEVEL_PER_GRADE, pick.length)));
+  }
+  return (seed !== undefined) ? out : shuffled(out);
+}
+/* v7: 퀴즈 탭 '나의 현재 수준' 카드 — 최근 점수·호칭·추천 학년·1~6학년 정답률 막대·이전 대비 변화 */
+function levelCheckCardHTML(sk) {
+  var hist = levelTestHistory(sk);
+  var nm = (current && current.key === sk && current.name) ? current.name : (String(sk).split('|')[2] || '');
+  var head = '<div class="lc-head"><h3>📊 나의 현재 수준</h3>';
+  if (!hist.length) {
+    return '<div class="card level-check-card" id="levelCheckCard">' + head + '<span class="lc-sub">아직 기록 없음</span></div>' +
+      '<div class="lc-empty"><span class="lc-empty-ico" aria-hidden="true">🌱</span>' +
+      '<b>아직 기록 없음</b><p>24문항 테스트로 내 수준을 알아보세요!</p></div>' +
+      '<button class="btn teal" type="button" data-lt-go>🌟 24문항 실력 테스트 시작하기</button></div>';
+  }
+  var info = levelDeltaInfo(hist);
+  var lt = info.latest, score = info.score;
+  var tInfo = titleForScore(score);
+  var title = lt.gradeTitle || tInfo.title;
+  var icon = lt.gradeIcon || tInfo.icon;
+  var recGrade = Number(lt.recommendedGrade) || 1;
+  var dt = levelDeltaText(info.delta, info.prev ? (Number(info.prev.score) || 0) : null);
+  return '<div class="card level-check-card" id="levelCheckCard">' + head +
+      '<span class="lc-sub">' + esc(nm) + ' 님 · 최근 응시 ' + esc(fmtDateTime(lt.date) || '방금') + '</span></div>' +
+    '<div class="lc-summary">' +
+      '<div class="lc-score"><b>' + score + '</b><small>점 / 100</small><span>최근 실력 테스트</span></div>' +
+      '<div class="lc-meta">' +
+        '<span class="lc-badge">' + icon + ' ' + esc(title) + '</span>' +
+        '<span class="lc-rec">📚 추천 공부 학년: <b>' + esc(gradeLabel(recGrade)) + '</b></span>' +
+        '<span class="lc-change ' + dt.cls + '">' + esc(dt.text) + '</span>' +
+      '</div>' +
+    '</div>' +
+    '<div class="bands-title">📈 1~6학년 학년별 정답률</div>' +
+    '<div class="bands">' + levelBandRowsHTML(lt.bandStats) + '</div>' +
+    (info.count > 1 ? '<div class="lc-attempts">지금까지 실력 테스트 <b>' + info.count + '번</b> 응시했어요 · 최고 <b>' + Math.max.apply(null, hist.map(function (h) { return Number(h.score) || 0; })) + '점</b></div>' : '') +
+    '<button class="btn primary" type="button" data-lt-go>🌟 다시 테스트하기 (24문항)</button>' +
+  '</div>';
+}
+function renderLevelPane() {
+  if (!current) return;
+  var wrap = $('#levelCheckWrap');
+  if (wrap) wrap.innerHTML = levelCheckCardHTML(current.key);
+}
+/* v7: 첫 로그인 실력 테스트 팝업 — 아직 테스트 기록이 없는 학생에게 한 번만 자동으로 보여 줘요 */
+function shouldShowLevelPrompt(st) {
+  if (!st || !st.key) return false;
+  if (latestLevelTest(st.key)) return false;
+  if (ltPromptShown[st.key]) return false;
+  if (ltPromptDismissed[st.key]) return false;
+  return true;
+}
+function openLevelTestPrompt() {
+  openModal(
+    '<div class="ltp-art"><img src="' + IMG.explain + '" alt="세종대왕"></div>' +
+    '<div class="ltp-badge">🌟 나의 맞춤법 실력 테스트</div>' +
+    '<h3 class="ltp-title">24문항 실력 테스트를<br>해 볼까요?</h3>' +
+    '<p class="ltp-desc">1~6학년에서 4문항씩 고르게 뽑은 <b>24문항</b>이야.<br>내 맞춤법 점수와 학년별 정답률, 추천 공부 학년을 알려 준단다!</p>' +
+    '<div class="ltp-chips"><span>⏱ 약 5분</span><span>📊 100점 환산 점수</span><span>📈 학년별 정답률</span><span>👑 세종대왕 호칭</span></div>' +
+    '<div class="modal-actions">' +
+      '<button class="btn ghost" type="button" data-act="lt-later">나중에 하기</button>' +
+      '<button class="btn primary" type="button" data-act="lt-go">지금 시작하기 →</button>' +
+    '</div>', 'lt-prompt-layer');
+}
+function maybeShowFirstLoginPrompt(st) {
+  if (!shouldShowLevelPrompt(st)) return false;
+  ltPromptShown[st.key] = true;
+  openLevelTestPrompt();
+  return true;
+}
+function dismissLevelTestPrompt() {
+  if (current && current.key) {
+    ltPromptDismissed[current.key] = nowIso();
+    ltPromptShown[current.key] = true;
+    save(LS.ltprompt, ltPromptDismissed);
+  }
+  closeModal();
+  toast('언제든 🎯 퀴즈 → 🌟 실력 테스트에서 다시 시작할 수 있어요!', 2800);
+}
+function startLevelTestFromPrompt() {
+  closeModal();
+  if (!current) { showStart(); return; }
+  quizMode = 'leveltest';
+  goTab('quiz');
+  startLevelTest();
 }
 
 /* ═══════════════ 우리반 맞춤법 순위: 점수 변환 & 실시간 동기화 ═══════════════ */
@@ -2310,13 +2599,59 @@ function rankEntries() {
   list.sort(function (a, b) { return b.points - a.points || String(a.name).localeCompare(String(b.name)); });
   return list;
 }
+/* ── v7: 조선시대 과거시험 배지 — 1등 장원(壯元) · 2등 방안(榜眼) · 3등 탐화(探花) ── */
+var JB_TITLES = { 1: '장원', 2: '방안', 3: '탐화' };
+var JB_HANJA = { 1: '壯元', 2: '榜眼', 3: '探花' };
+function jbTitleOfRank(rank) { return JB_TITLES[rank] || ''; }
+function jbHanjaOfRank(rank) { return JB_HANJA[rank] || ''; }
+function jbRankLabel(rank, tied) {
+  if (rank == null) return '도전 중';
+  var t = jbTitleOfRank(rank) || (rank + '위');
+  return (tied ? '공동 ' : '') + t;
+}
+/* 메달 대신 전통 매화 꽃 배지(인라인 SVG) — 장원 금·홍, 방안 청록·은, 탐화 황토·동 */
+function jbEmblemSVG(rank, cls) {
+  var c = rank === 1 ? { bg: '#9E2A2B', ring: '#E9C25A', petal: '#FFE08A', petal2: '#F6BE4B', core: '#B77B1E', leaf: '#2F7A63' }
+    : rank === 2 ? { bg: '#1D5C63', ring: '#CFE3E4', petal: '#E6F5F5', petal2: '#B7DEDF', core: '#6FA6A9', leaf: '#2C6E6B' }
+      : { bg: '#B26B2E', ring: '#F3D5A8', petal: '#FDE7C4', petal2: '#EAC28A', core: '#8B5620', leaf: '#7A5A2E' };
+  var petals = '';
+  for (var i = 0; i < 5; i++) {
+    petals += '<ellipse cx="32" cy="19" rx="7" ry="10" fill="' + (i % 2 ? c.petal2 : c.petal) + '" transform="rotate(' + (i * 72) + ' 32 32)"/>';
+  }
+  return '<svg class="jb-svg' + (cls ? ' ' + cls : '') + '" viewBox="0 0 64 64" aria-hidden="true" focusable="false">' +
+    '<circle cx="32" cy="32" r="30" fill="' + c.bg + '" stroke="' + c.ring + '" stroke-width="3"/>' +
+    '<circle cx="32" cy="32" r="25.5" fill="none" stroke="' + c.ring + '" stroke-opacity=".55" stroke-width="1.5" stroke-dasharray="2 3"/>' +
+    '<path d="M20 46 C16 52 12 52 9 50 C14 55 19 56 24 51 Z" fill="' + c.leaf + '"/>' +
+    '<path d="M44 46 C48 52 52 52 55 50 C50 55 45 56 40 51 Z" fill="' + c.leaf + '"/>' +
+    petals +
+    '<circle cx="32" cy="32" r="5.5" fill="' + c.core + '" stroke="' + c.ring + '" stroke-width="2"/>' +
+  '</svg>';
+}
+/* 장원 단상 위 기와지붕(인라인 SVG) */
+var POD_ROOF_SVG = '<svg class="pod-roof" viewBox="0 0 120 40" aria-hidden="true" focusable="false">' +
+  '<path d="M4 30 C14 14 34 5 60 5 C86 5 106 14 116 30 Z" fill="#2C6E73"/>' +
+  '<path d="M4 30 C14 14 34 5 60 5 C86 5 106 14 116 30 Z" fill="none" stroke="#1B4B50" stroke-width="3"/>' +
+  '<path d="M14 30 C24 19 40 12 60 12 C80 12 96 19 106 30" fill="none" stroke="#9FD0D2" stroke-width="3" stroke-linecap="round" opacity=".72"/>' +
+  '<path d="M60 5 V30" stroke="#9FD0D2" stroke-width="2" opacity=".45"/>' +
+  '<path d="M36 11 L30 30 M84 11 L90 30" stroke="#9FD0D2" stroke-width="2" opacity=".42"/>' +
+  '<rect x="4" y="29" width="112" height="8" rx="3" fill="#9E2A2B"/>' +
+  '<rect x="4" y="29" width="112" height="3" rx="1.5" fill="#E9C25A"/>' +
+  '<circle cx="60" cy="5" r="5" fill="#E9C25A" stroke="#B77B1E" stroke-width="2"/>' +
+  '<path d="M4 30 q-4 -6 2 -9" fill="none" stroke="#1B4B50" stroke-width="3" stroke-linecap="round"/>' +
+  '<path d="M116 30 q4 -6 -2 -9" fill="none" stroke="#1B4B50" stroke-width="3" stroke-linecap="round"/>' +
+'</svg>';
 function rankRowHTML(e, rank, tied) {
   var noRank = (rank == null);
-  var medal = noRank ? '🌱' : (rank === 1 ? '🥇' : rank === 2 ? '🥈' : rank === 3 ? '🥉' : String(rank));
+  var jt = noRank ? '' : jbTitleOfRank(rank);
+  var badge = noRank ? '🌱' : (rank <= 3 ? jbEmblemSVG(rank, 'sm') : esc(String(rank)));
+  var badgeCls = 'rank-badge' + (!noRank && rank <= 3 ? ' jb jb-' + rank : '');
+  var tag = '';
+  if (noRank) tag = '<span class="rank-tie">도전 중</span>';
+  else if (tied) tag = '<span class="rank-tie">공동 ' + (jt || rank + '위') + '</span>';
+  else if (jt) tag = '<span class="rank-role jb-role-' + rank + '">' + jt + '</span>';
   var gt = rankGradeTitle(e.points);
   return '<div class="rank-row' + (!noRank && rank <= 3 ? ' top' + rank : '') + (e.isMe ? ' me' : '') + '">' +
-    '<span class="rank-badge">' + medal + '</span>' +
-    (noRank ? '<span class="rank-tie">도전 중</span>' : (tied ? '<span class="rank-tie">공동 ' + rank + '위</span>' : '')) +
+    '<span class="' + badgeCls + '">' + badge + '</span>' + tag +
     '<span class="rank-name">' + esc(e.name) + (e.isMe ? ' <em>나</em>' : '') +
       '<small>' + gradeLabel(e.grade) + (e.num ? ' ' + esc(e.num) + '번' : '') + '</small></span>' +
     '<span class="rank-grade">' + gt.icon + ' ' + gt.title + '</span>' +
@@ -2340,15 +2675,19 @@ function tieCountsOf(ranks) {
   (ranks || []).forEach(function (r) { if (r != null) m[r] = (m[r] || 0) + 1; });
   return m;
 }
-/* ── 올림픽 시상대: 왼쪽 2등(은) · 가운데 1등(금·왕관) · 오른쪽 3등(동) ── */
+/* ── v7: 조선시대 과거시험 단상 — 왼쪽 방안(2등) · 가운데 장원(1등·기와지붕·어사화·홍패) · 오른쪽 탐화(3등) ── */
 function podiumColHTML(e, place, rank, tieCount) {
   var cls = 'pod pod-' + place + (e ? '' : ' empty') + (e && e.isMe ? ' me' : '');
-  var medal = rank === 1 ? '🥇' : rank === 2 ? '🥈' : rank === 3 ? '🥉' : String(rank);
-  var rankLabel = (tieCount > 1 ? '공동 ' : '') + rank + '위';
-  var html = '<div class="' + cls + '" role="listitem" data-place="' + place + '" data-rank="' + rank + '">';
-  if (place === 1) html += '<span class="pod-crown" aria-hidden="true">👑</span>';
+  var jt = jbTitleOfRank(rank);
+  var hanja = jbHanjaOfRank(rank);
+  var titleCls = jt ? ' pod-title-' + rank : '';
+  var rankLabel = jbRankLabel(rank, tieCount > 1);
+  var badge = rank <= 3 ? jbEmblemSVG(rank) : esc(String(rank));
+  var stepName = jt || (rank + '위');
+  var html = '<div class="' + cls + titleCls + '" role="listitem" data-place="' + place + '" data-rank="' + rank + '">';
+  if (place === 1) html += '<span class="pod-crown" aria-hidden="true">👑</span>' + POD_ROOF_SVG;
   html += '<div class="pod-plate">' +
-    '<span class="pod-medal" aria-hidden="true">' + medal + '</span>' +
+    '<span class="pod-medal pod-emblem" aria-hidden="true">' + badge + '</span>' +
     '<span class="pod-rank-label">' + rankLabel + '</span>';
   if (e) {
     var gt = rankGradeTitle(e.points);
@@ -2361,7 +2700,8 @@ function podiumColHTML(e, place, rank, tieCount) {
       '<span class="pod-meta">—</span>';
   }
   html += '</div>' +
-    '<div class="pod-step" aria-hidden="true"><span>' + rank + '</span></div>' +
+    '<div class="pod-step" aria-hidden="true"><span class="pod-step-name">' + esc(stepName) + '</span>' +
+      (hanja ? '<small class="pod-step-hanja">' + hanja + '</small>' : '') + '</div>' +
   '</div>';
   return html;
 }
@@ -2375,23 +2715,24 @@ function renderPodium() {
   var scored = list.filter(function (e) { return (Number(e.points) || 0) > 0; });
   var ranks = rankWithTies(scored);
   var ties = tieCountsOf(ranks);
-  var order = [1, 0, 2]; // 시상대 배치: 왼쪽 2등 · 가운데 1등 · 오른쪽 3등
+  var order = [1, 0, 2]; // 단상 배치: 왼쪽 2등(방안) · 가운데 1등(장원) · 오른쪽 3등(탐화)
   var cols = order.map(function (idx) {
     var e = scored[idx] || null;
     var rk = e ? ranks[idx] : (idx + 1);
     return podiumColHTML(e, idx + 1, rk, e ? (ties[rk] || 1) : 1);
   }).join('');
   var loading = !!(fbBase() && !statusLoaded);
-  var html = '<div class="podium-head"><h3>🏆 올림픽 시상대</h3>' +
+  var html = '<div class="podium-head"><h3><span class="pod-h3-ico" aria-hidden="true">🏮</span> 과거시험 장원 단상</h3>' +
     '<span class="podium-sub">반 코드 ' + esc(clsCode()) + ' · ' + list.length + '명' + (loading ? ' · 불러오는 중…' : '') + '</span></div>' +
-    '<div class="podium" role="list" aria-label="우리 반 1, 2, 3등 시상대">' + cols + '</div>' +
+    '<div class="podium-plaque" aria-hidden="true"><b>우리반 과거시험 발표</b></div>' +
+    '<div class="podium" role="list" aria-label="우리 반 장원·방안·탐화 과거시험 단상">' + cols + '</div>' +
     '<div class="podium-floor" aria-hidden="true"></div>';
   if (loading) {
     html += '<div class="sync-loading">☁ 친구들 점수를 불러오는 중이에요…</div>';
   }
   if (!scored.length) {
     html += '<p class="podium-empty-note muted">' + (list.length
-      ? '아직 점수 획득 전이에요! 친구들이 첫 점수를 모으면 시상대에 올라요.'
+      ? '아직 점수 획득 전이에요! 친구들이 첫 점수를 모으면 장원 단상에 올라요.'
       : '아직 참여한 친구가 없어요. 단어장에서 ‘공부했어요’를 누르거나 퀴즈를 풀면 점수가 쌓여요!') + '</p>';
   }
   box.innerHTML = html;
@@ -2419,7 +2760,7 @@ function renderRankCard() {
   var me = myIdx >= 0 ? list[myIdx] : null;
   var myPts = computeStudentPoints(current.key);
   var gt = rankGradeTitle(me ? me.points : myPts.points);
-  var myRankLabel = me ? (ranks[myIdx] == null ? '도전 중' : ((ties[ranks[myIdx]] > 1 ? '공동 ' : '') + ranks[myIdx] + '위')) : '';
+  var myRankLabel = me ? jbRankLabel(ranks[myIdx], ranks[myIdx] != null && ties[ranks[myIdx]] > 1) : '';
   var loading = !!(fbBase() && !statusLoaded);
   var html = '<div class="rank-head"><h3>🏆 우리반 맞춤법 순위</h3>' +
     '<div class="rank-head-btns">' +
@@ -2459,7 +2800,7 @@ function renderRankCard() {
         '<li>🎓 오답 단어장 졸업(연속 2회 맞힘): 1낱말당 <b>+15점</b></li>' +
         '<li>🏫 우리말 과거시험 응시: 참여 <b>+20점</b> + 획득 점수(100점 만점) <b>×1점</b></li>' +
         '<li>🌟 실력 테스트 참여: <b>+50점</b> (처음 참여·최고 기록 기준 한 번)</li>' +
-        '<li>🤝 동점이면 같은 등수(공동 순위)로 표시돼요. (1위가 둘이면 다음은 3위)</li>' +
+        '<li>🤔 동점이면 같은 등수(<b>공동 장원</b>·<b>공동 방안</b> 등)로 표시돼요. (1위가 둘이면 다음은 3위)</li>' +
         '<li>🌱 아직 0점이면 순위 대신 <b>도전 중</b>으로 표시돼요.</li>' +
       '</ul>' +
       '<h4>호칭</h4>' +
@@ -2500,7 +2841,7 @@ function showStart() {
   $('#shell').hidden = true;
   $('#screenStart').hidden = false;
   renderStartGradeChips();
-  updateLtBadge();
+  renderRememberedLogin();
   syncSettingsFromDb();
   window.scrollTo(0, 0);
 }
@@ -2508,31 +2849,82 @@ function renderStartGradeChips() {
   setChips($('#gradeChipsStart'),
     [1, 2, 3, 4, 5, 6].map(function (g) { return { value: String(g), label: GRADE_NAMES[g] }; }),
     startGrade == null ? '' : String(startGrade),
-    function (v) { startGrade = Number(v); $('#startErr').textContent = ''; renderStartGradeChips(); updateLtBadge(); });
+    function (v) { startGrade = Number(v); $('#startErr').textContent = ''; renderStartGradeChips(); });
 }
-function findStudentForStart() {
-  var nm = norm($('#inName').value);
-  if (!nm) return null;
-  if (startGrade) {
-    var st = students.find(function (s) { return s.name === nm && Number(s.grade) === startGrade; });
-    if (st) return st;
-  }
-  var cands = students.filter(function (s) { return s.name === nm; });
-  if (!cands.length) return null;
-  cands.sort(function (a, b) { return String(b.lastSeen || '').localeCompare(String(a.lastSeen || '')); });
-  return cands[0];
+
+/* ── v7: 학생 기록하기(로그인 기억) — 이 기기에 마지막 로그인 정보를 저장해 다음에 바로 로그인 ── */
+function getRememberedLogin() {
+  var r = load(LS.remember, null);
+  if (!r || typeof r !== 'object') return null;
+  var nm = norm(r.name); if (!nm) return null;
+  var gr = Number(r.grade); if (!(gr >= 1 && gr <= 6)) return null;
+  var cc = normClassCode(r.classCode) || clsCode();
+  return { classCode: cc, grade: gr, num: normNum(r.num), name: nm, savedAt: r.savedAt || '' };
 }
-function updateLtBadge() {
-  var st = findStudentForStart();
-  var lt = st ? latestLevelTest(st.key) : null;
-  var badge = $('#ltBadge'), btn = $('#btnLevelTest');
-  if (lt) {
-    badge.innerHTML = '<span>지난번 실력 테스트</span><b>' + lt.score + '점</b><span>' + esc(lt.gradeTitle) + '</span><span class="sd-idiag">추천 ' + gradeLabel(lt.recommendedGrade) + '</span>';
-    btn.textContent = '🌟 다시 테스트하기';
-  } else {
-    badge.textContent = '아직 테스트 기록이 없어요. 12문항 · 3분이면 충분해요!';
-    btn.textContent = '🌟 실력 테스트 시작하기';
+function fillStartFields(r) {
+  if (!r) return;
+  var iN = $('#inName'), iU = $('#inNum'), iC = $('#inClassCode');
+  if (iN) iN.value = r.name || '';
+  if (iU) iU.value = r.num || '';
+  if (iC) iC.value = r.classCode || '';
+  startGrade = Number(r.grade) || null;
+  renderStartGradeChips();
+}
+function renderRememberedLogin() {
+  var r = getRememberedLogin();
+  var box = $('#savedLoginBox'), label = $('#savedLoginLabel'), chk = $('#chkRemember');
+  if (!r) {
+    if (box) box.hidden = true;
+    return;
   }
+  if (label) label.textContent = (GRADE_NAMES[r.grade] || (r.grade + '학년')) + ' ' + (r.num ? r.num + '번 ' : '') + r.name + ' 님';
+  if (box) box.hidden = false;
+  fillStartFields(r);
+  if (chk) chk.checked = true;
+}
+function saveRememberedLogin(st) {
+  if (!st) return;
+  var data = {
+    classCode: normClassCode(st.classCode) || clsCode(),
+    grade: Number(st.grade) || 0, num: normNum(st.num), name: norm(st.name), savedAt: nowIso()
+  };
+  save(LS.remember, data);
+  renderRememberedLogin();
+}
+function clearRememberedLogin(opts) {
+  try { localStorage.removeItem(LS.remember); } catch (e) {}
+  var box = $('#savedLoginBox'); if (box) box.hidden = true;
+  if (opts && opts.resetForm) {
+    var iN = $('#inName'), iU = $('#inNum'), iC = $('#inClassCode'), chk = $('#chkRemember');
+    if (iN) iN.value = '';
+    if (iU) iU.value = '';
+    if (iC) iC.value = '';
+    startGrade = null;
+    if (chk) chk.checked = false;
+    var err = $('#startErr'); if (err) err.textContent = '';
+    renderStartGradeChips();
+  }
+}
+function handleRememberOnLogin(st) {
+  if (!st) return;
+  var chk = $('#chkRemember');
+  if (chk && chk.checked) saveRememberedLogin(st);
+  else clearRememberedLogin();
+}
+function quickLoginFromRemembered() {
+  var r = getRememberedLogin();
+  if (!r) { toast('저장된 학생 정보가 없어요. 이름과 학년을 넣고 로그인해 주세요.', 2400); return; }
+  var err = $('#startErr');
+  if (r.classCode !== clsCode()) {
+    fillStartFields(r);
+    if (err) err.textContent = '반 코드가 바뀌었어요. 선생님께 새 반 코드를 확인해 주세요!';
+    if ($('#inClassCode')) $('#inClassCode').focus();
+    return;
+  }
+  if (err) err.textContent = '';
+  startGrade = r.grade;
+  var st = touchStudent(r.name, r.num, r.grade, r.classCode);
+  enterApp(st, 'status');
 }
 function ensureStartStudent(needGrade) {
   var nm = norm($('#inName').value);
@@ -2571,6 +2963,8 @@ function enterApp(st, tab) {
   $('#shell').hidden = false;
   renderHeader();
   goTab(tab || 'status', true);
+  /* v7: 아직 실력 테스트 기록이 없는 학생의 첫 로그인 → 24문항 실력 테스트 팝업 */
+  maybeShowFirstLoginPrompt(st);
   /* P6: 로그인 직후 1~2초 안에 친구 명단이 다 모이도록 짧게 재시도 */
   [600, 1600].forEach(function (ms) {
     setTimeout(function () {
@@ -2683,22 +3077,25 @@ function renderLearnList() {
   $('#learnClear').hidden = !learnQuery;
 }
 
-/* ═══════════════ ② 퀴즈 (빈칸 퀴즈 · 쓰기 문제) ═══════════════ */
+/* ═══════════════ ② 퀴즈 (빈칸 퀴즈 · 쓰기 문제 · 실력 테스트 24문항) ═══════════════ */
 function renderQuizSetup() {
   initQuizGrades();
   setSeg($('#quizModeSeg'), [
     { value: 'choice', label: '📝 빈칸 퀴즈' },
-    { value: 'write', label: '✍️ 쓰기 문제' }
+    { value: 'write', label: '✍️ 쓰기 문제' },
+    { value: 'leveltest', label: '🌟 실력 테스트' }
   ], quizMode, function (v) { switchQuizMode(v); });
-  var isChoice = quizMode !== 'write';
-  $('#quizChoicePane').hidden = !isChoice;
-  $('#quizWritePane').hidden = isChoice;
-  if (isChoice) renderChoiceSetup(); else renderWriteSetup();
+  $('#quizChoicePane').hidden = (quizMode !== 'choice');
+  $('#quizWritePane').hidden = (quizMode !== 'write');
+  if ($('#quizLevelPane')) $('#quizLevelPane').hidden = (quizMode !== 'leveltest');
+  if (quizMode === 'choice') renderChoiceSetup();
+  else if (quizMode === 'write') renderWriteSetup();
+  else renderLevelPane();
   renderActiveExams();
   syncClassExams().then(function (c) { if (c) renderActiveExams(); });
 }
 function switchQuizMode(m) {
-  quizMode = (m === 'write') ? 'write' : 'choice';
+  quizMode = (m === 'write') ? 'write' : (m === 'leveltest' ? 'leveltest' : 'choice');
   renderQuizSetup();
 }
 function initQuizGrades() {
@@ -3353,18 +3750,24 @@ function finishSession(timedOut) {
     }
     bands.forEach(function (b) { b.pct = b.total ? Math.round(b.correct / b.total * 100) : 0; });
     var lowest = bands[0];
-    bands.forEach(function (b) { if (b.pct < lowest.pct) lowest = b; });
+    bands.forEach(function (b) { if (b.total && b.pct < lowest.pct) lowest = b; });
     var allPerfect = correct === total;
     var recommendedGrade = allPerfect ? 6 : lowest.start;
     var recommendedText = allPerfect ? '모두 맞혔어요! 5~6학년 심화 문제에 도전해 보세요.' : (lowest.label + '부터 차근차근 다시 공부해 보세요.');
     var info = titleForScore(pct);
+    /* v7: 이번 응시 전까지의 기록(다른 기기 포함)과 비교해 변화량을 알려 줘요 */
+    var histBefore = levelTestHistory(S.student.key);
+    var prevLt = histBefore.length ? histBefore[histBefore.length - 1] : null;
+    var prevScore = prevLt ? (Number(prevLt.score) || 0) : null;
+    var delta = (prevScore == null) ? null : (pct - prevScore);
     result.level = {
       score: pct, correct: correct, total: total, gradeTitle: info.title, gradeIcon: info.icon, gradeMsg: info.msg,
-      recommendedGrade: recommendedGrade, recommendedText: recommendedText, bandStats: bands
+      recommendedGrade: recommendedGrade, recommendedText: recommendedText, bandStats: bands,
+      prevScore: prevScore, delta: delta, attempt: histBefore.length + 1
     };
     rec.level = { score: pct, gradeTitle: info.title, recommendedGrade: recommendedGrade, bandStats: bands };
     if (!levelTests[S.student.key]) levelTests[S.student.key] = [];
-    levelTests[S.student.key].push({ date: now, score: pct, correct: correct, total: total, gradeTitle: info.title, recommendedGrade: recommendedGrade, bandStats: bands });
+    levelTests[S.student.key].push({ date: now, score: pct, correct: correct, total: total, gradeTitle: info.title, gradeIcon: info.icon, recommendedGrade: recommendedGrade, bandStats: bands });
     save(LS.leveltests, levelTests);
   }
 
@@ -3476,24 +3879,27 @@ function renderResultCard() {
 function renderLevelResult() {
   var r = S.result, lv = r.level;
   var imgMood = lv.score >= 55 ? 'praise' : 'cheer';
-  var bands = lv.bandStats.map(function (b) {
-    return '<div class="band-row' + (b.pct < 60 ? ' low' : '') + '"><span>' + esc(b.label) + '</span>' +
-      '<div class="band-track"><i style="width:' + b.pct + '%"></i></div><span class="band-pct">' + b.pct + '%</span></div>';
-  }).join('');
+  var bands = levelBandRowsHTML(lv.bandStats);
+  var dOnly = (lv.delta == null) ? null : levelDeltaText(lv.delta, null);
+  var compareHTML = dOnly
+    ? '<div class="lt-compare ' + dOnly.cls + '"><span>지난번 ' + lv.prevScore + '점 → 이번 ' + lv.score + '점</span><b>' + esc(dOnly.text) + '</b></div>'
+    : '<div class="lt-compare first"><span>첫 실력 테스트 기록이에요!</span><b>다음에 다시 보면 얼마나 늘었는지 알려 줄게요</b></div>';
   var ws;
   if (r.wrongList.length) {
     ws = '<div class="wrong-summary-box"><h4>틀린 문항 ' + r.wrongList.length + '개 — 오답 단어장에 자동 저장됐어요</h4><div class="ws-pair">' +
       r.wrongList.map(function (w) { return '<span class="ws-chip"><b>' + esc(w.word) + '</b> ← 내 답 ' + esc(w.given || '(비어 있음)') + '</span>'; }).join('') + '</div></div>';
   } else {
-    ws = '<div class="wrong-summary-box"><h4>12문항 모두 정답! 완벽해요 👑</h4></div>';
+    ws = '<div class="wrong-summary-box"><h4>' + lv.total + '문항 모두 정답! 완벽해요 👑</h4></div>';
   }
   var body = '<div class="result-card">' +
     '<div class="result-top"><img class="res-img" src="' + IMG[imgMood] + '" alt="세종대왕">' +
       '<div><div class="result-title">🌟 나의 맞춤법 실력 테스트</div>' +
       '<div class="result-score">' + lv.score + '<small>점 / 100점</small></div>' +
-      '<div class="result-sub">12문항 중 ' + lv.correct + '개 맞혔어요</div></div></div>' +
+      '<div class="result-sub">' + lv.total + '문항 중 ' + lv.correct + '개 맞혔어요</div></div></div>' +
+    compareHTML +
     '<div class="lt-title-row"><span>세종대왕이 내린 호칭</span><span class="lt-grade">' + lv.gradeIcon + ' ' + esc(lv.gradeTitle) + '</span></div>' +
     '<div class="result-sub">' + esc(lv.gradeMsg) + '</div>' +
+    '<div class="bands-title">📈 1~6학년 학년별 정답률</div>' +
     '<div class="bands">' + bands + '</div>' +
     '<div class="lt-rec"><b>📚 추천 공부 학년: ' + esc(gradeLabel(lv.recommendedGrade)) + '</b><p>' + esc(lv.recommendedText) + '</p></div>' +
     ws +
@@ -3511,9 +3917,9 @@ function renderLevelResult() {
 function askExitExam() {
   if (!S) return;
   if (S.finished) { exitExam(); return; }
-  uiConfirm('그만둘까요?',
-    S.kind === 'class' ? '지금 나가면 아직 제출하지 않은 시험은 저장되지 않아요.' : '지금 나가면 이번 풀이는 기록되지 않아요.',
-    '그만두기', function () { exitExam(); }, '계속 풀기');
+  var msg = S.kind === 'class' ? '지금 나가면 아직 제출하지 않은 시험은 저장되지 않아요.'
+    : (S.kind === 'leveltest' ? '지금 나가면 이번 풀이는 기록되지 않아요. (' + (S.idx + 1) + ' / ' + S.qs.length + '번째 문제 진행 중)' : '지금 나가면 이번 풀이는 기록되지 않아요.');
+  uiConfirm('그만둘까요?', msg, '그만두기', function () { exitExam(); }, '계속 풀기');
 }
 function exitExam() {
   stopTimer(); stopSpeak();
@@ -3527,11 +3933,11 @@ function exitExam() {
   else if (curTab === 'teacher') renderTeacherGate();
   window.scrollTo(0, 0);
 }
-function startLevelTest() {
+function startLevelTest(seed) {
   if (!current) { showStart(); return; }
-  var items = LEVEL_WORDS.map(function (w) { return byWord.get(w); }).filter(Boolean);
-  if (items.length !== 12) { toast('실력 테스트 문제를 준비하지 못했어요.'); return; }
-  openSession({ kind: 'leveltest', mode: 'choice', items: items, title: '🌟 나의 맞춤법 실력 테스트', student: current });
+  var items = buildLevelTestItems(seed);
+  if (items.length !== LEVEL_TOTAL) { toast('실력 테스트 문제를 준비하지 못했어요.'); return; }
+  openSession({ kind: 'leveltest', mode: 'choice', items: items, title: '🌟 나의 맞춤법 실력 테스트 (24문항)', student: current });
 }
 
 /* ═══════════════ Firebase (선택) ═══════════════ */
@@ -3815,7 +4221,7 @@ function bindMCodeChips() {
 }
 function openClassExamEntryModal() {
   openModal(modalHead('🏫 우리말 과거시험 코드로 입장') +
-    '<div class="modal-body"><p class="muted">선생님이 칠판이나 TV에 띄워 준 4자리 시험 코드를 넣어 주세요. 로그인 전에도 바로 입장할 수 있어요. 우리 반 모두 같은 문제로 함께 응시해요.</p>' +
+    '<div class="modal-body"><p class="muted">선생님이 칠판이나 TV에 띄워 준 4자리 시험 코드를 넣어 주세요. 우리 반 모두 같은 문제로 함께 응시해요.</p>' +
     '<input id="mCode" type="text" inputmode="numeric" maxlength="4" placeholder="0000" aria-label="시험 코드" autocomplete="off" style="text-align:center;font-size:28px;letter-spacing:.25em;font-family:var(--ff-title);font-weight:900;min-height:56px">' +
     '<div class="err-msg" id="mCodeErr"></div>' + mCodeActiveHtml() +
     '<div class="modal-actions"><button class="btn ghost" type="button" data-act="close">취소</button>' +
@@ -5748,25 +6154,25 @@ function doPrintPreview() {
 /* ═══════════════ 이벤트 연결 ═══════════════ */
 function bindEvents() {
   /* 시작 화면 */
-  $('#btnStart').addEventListener('click', function () {
+  var doStartLogin = function () {
     var st = ensureStartStudent(false);
-    if (st) enterApp(st, 'status');
-  });
-  $('#inName').addEventListener('input', function () { $('#startErr').textContent = ''; updateLtBadge(); });
-  $('#inName').addEventListener('keydown', function (e) { if (e.key === 'Enter') { var st = ensureStartStudent(false); if (st) enterApp(st, 'status'); } });
+    if (!st) return;
+    handleRememberOnLogin(st);   // v7: 학생 기록하기 체크 → 바로 로그인용 저장 / 해제 → 삭제
+    enterApp(st, 'status');
+  };
+  $('#btnStart').addEventListener('click', doStartLogin);
+  $('#inName').addEventListener('input', function () { $('#startErr').textContent = ''; });
+  $('#inName').addEventListener('keydown', function (e) { if (e.key === 'Enter') doStartLogin(); });
   if ($('#inClassCode')) {
     $('#inClassCode').addEventListener('input', function () { var i = $('#inClassCode'); i.value = i.value.replace(/\D/g, '').slice(0, 4); $('#startErr').textContent = ''; });
-    $('#inClassCode').addEventListener('keydown', function (e) { if (e.key === 'Enter') { var st = ensureStartStudent(false); if (st) enterApp(st, 'status'); } });
+    $('#inClassCode').addEventListener('keydown', function (e) { if (e.key === 'Enter') doStartLogin(); });
   }
-  $('#btnLevelTest').addEventListener('click', function () {
-    var st = ensureStartStudent(true);
-    if (!st) return;
-    setCurrent(st);
-    applyStudentGradeFilter(st);
-    showShell('learn');
-    startLevelTest();
+  if ($('#btnQuickLogin')) $('#btnQuickLogin').addEventListener('click', quickLoginFromRemembered);
+  if ($('#btnForgetLogin')) $('#btnForgetLogin').addEventListener('click', function () {
+    clearRememberedLogin({ resetForm: true });
+    toast('저장된 학생 정보를 지웠어요. 공용 태블릿에서는 꼭 지우고 로그아웃해 주세요!', 2400);
   });
-  $('#btnOpenClassFromStart').addEventListener('click', openClassExamEntryModal);
+  /* v7.1: 첫 화면 맨 아래 버튼 제거 — 교사용 대시보드 입장만 로그인 카드 바로 위에 둠 */
   $('#btnTeacherFromStart').addEventListener('click', function () { showShell('teacher'); });
 
   /* 상단 */
@@ -5781,7 +6187,7 @@ function bindEvents() {
   });
 
   /* 단어장 */
-  $('#btnLearnLevelTest').addEventListener('click', startLevelTest);
+  $('#btnLearnLevelTest').addEventListener('click', function () { quizMode = 'leveltest'; goTab('quiz'); });
   $('#btnNextTip').addEventListener('click', function () { tipIdx = (tipIdx + 1) % SEJONG_TIPS.length; $('#learnTip').textContent = SEJONG_TIPS[tipIdx]; });
   $('#learnSearch').addEventListener('input', function () { learnQuery = $('#learnSearch').value; learnLimit = 20; renderLearnList(); });
   $('#learnClear').addEventListener('click', function () { learnQuery = ''; $('#learnSearch').value = ''; learnLimit = 20; renderLearnList(); });
@@ -5808,6 +6214,11 @@ function bindEvents() {
 
   /* 퀴즈 */
   $('#btnStartQuiz').addEventListener('click', startQuiz);
+  if ($('#btnStartLevelTest')) $('#btnStartLevelTest').addEventListener('click', function () { startLevelTest(); });
+  if ($('#levelCheckWrap')) $('#levelCheckWrap').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-lt-go]');
+    if (b) startLevelTest();
+  });
   $('#btnStartReviewChoice').addEventListener('click', function () { startReview('choice'); });
   $('#btnStartReviewWrite').addEventListener('click', function () { startReview('write'); });
 
@@ -6168,6 +6579,8 @@ function bindEvents() {
     if (actEl) {
       var a = actEl.getAttribute('data-act');
       if (a === 'close') { closeModal(); return; }
+      if (a === 'lt-go') { startLevelTestFromPrompt(); return; }
+      if (a === 'lt-later') { dismissLevelTestPrompt(); return; }
       if (a === 'cf-cancel') { closeModal(); return; }
       if (a === 'cf-ok') { var cb = modalConfirmCb; modalConfirmCb = null; closeModal(); if (cb) cb(); return; }
       return;
@@ -6202,6 +6615,7 @@ function init() {
   $('#learnSejongImg').src = IMG.explain;
   $('#quizSejongImg').src = IMG.praise;
   if ($('#quizWriteSejongImg')) $('#quizWriteSejongImg').src = IMG.praise;
+  if ($('#quizLevelSejongImg')) $('#quizLevelSejongImg').src = IMG.praise;
   $('#lockSejongImg').src = IMG.explain;
   initStaticSelects();
   bindEvents();
