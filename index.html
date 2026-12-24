@@ -1215,6 +1215,57 @@ input.err{border-color:var(--lose);box-shadow:0 0 0 3px rgba(178,58,46,.14)}
 }
 #bankCount{display:block;line-height:1.55}
 
+/* ═══════════ v10: 문항 엑셀 입출력 · 붙여넣기 · 추가 예문 ═══════════ */
+.bank-io-bar{display:flex;flex-wrap:wrap;gap:7px;min-width:0}
+.bank-io-bar .btn{flex:1 1 auto;min-width:0}
+.bank-io-hint{font-size:11.5px;font-weight:700;color:var(--quiet);line-height:1.5}
+.bc-custom-badge{display:inline-flex;align-items:center;gap:3px;font-size:11.5px;font-weight:900;color:var(--teal-deep);background:var(--teal-soft);border:1px solid #BFDEDA;border-radius:999px;padding:3px 9px;line-height:1.4}
+.bc-extra{margin-top:-2px;font-size:12px;font-weight:700;color:var(--quiet);line-height:1.5;background:var(--fill);border-radius:9px;padding:5px 8px;overflow-wrap:anywhere}
+.bc-extra b{color:var(--teal-deep);font-weight:900}
+.imp-source{font-size:12.5px;font-weight:800;color:var(--ink);line-height:1.5;overflow-wrap:anywhere}
+.imp-chips{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 4px}
+.imp-chip{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:5px 10px;font-size:12.5px;font-weight:800;background:var(--fill);color:var(--quiet)}
+.imp-chip b{font-size:15px;color:var(--ink);margin-left:2px}
+.imp-chip.upd{background:var(--amber-soft);color:var(--amber)} .imp-chip.upd b{color:var(--amber)}
+.imp-chip.add{background:var(--win-soft);color:#145C33} .imp-chip.add b{color:#145C33}
+.imp-chip.err{background:var(--lose-soft);color:#8E2A20} .imp-chip.err b{color:#8E2A20}
+.imp-table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:14px;background:var(--card);max-width:100%;min-width:0}
+.imp-table{border-collapse:collapse;width:100%;min-width:560px;font-size:12px;font-weight:700;color:var(--ink)}
+.imp-table th{position:sticky;top:0;background:var(--fill);color:var(--quiet);font-weight:900;text-align:left;padding:8px 8px;white-space:nowrap;border-bottom:1px solid var(--line)}
+.imp-table td{padding:7px 8px;border-bottom:1px dashed var(--line);vertical-align:top;line-height:1.45;overflow-wrap:anywhere;max-width:220px}
+.imp-table tr:last-child td{border-bottom:0}
+.imp-table tr.row-err td{background:#FFF7F5}
+.imp-badge{display:inline-flex;align-items:center;gap:3px;white-space:nowrap;border-radius:999px;padding:3px 8px;font-size:11.5px;font-weight:900;line-height:1.4;background:var(--fill);color:var(--quiet)}
+.imp-badge.upd{background:var(--amber-soft);color:var(--amber)}
+.imp-badge.add{background:var(--win-soft);color:#145C33}
+.imp-badge.err{background:var(--lose-soft);color:#8E2A20}
+.imp-reason{color:#8E2A20;font-weight:800}
+.imp-more{font-size:12px;font-weight:800;color:var(--quiet);text-align:center;padding:6px}
+.paste-area{width:100%;min-height:132px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);padding:10px 12px;font-size:13px;line-height:1.5;font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--ink);resize:vertical;min-width:0}
+.paste-row{display:flex;gap:7px;flex-wrap:wrap}
+.paste-row .btn{flex:1 1 auto}
+.imp-help{font-size:12.5px;font-weight:700;color:var(--quiet);line-height:1.6}
+.imp-help code{background:var(--fill);border-radius:6px;padding:1px 5px;font-size:11.5px}
+.imp-radio-group{display:flex;flex-direction:column;gap:6px}
+.imp-radio{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--ink);line-height:1.5;background:var(--fill);border-radius:12px;padding:9px 11px;min-height:44px;cursor:pointer;min-width:0}
+.imp-radio input{margin:0;width:18px;height:18px;accent-color:var(--teal);flex-shrink:0}
+.imp-radio span{min-width:0;overflow-wrap:anywhere}
+.imp-radio b{color:var(--burgundy);font-weight:900}
+.ie-extra-box{display:flex;flex-direction:column;gap:7px;background:var(--fill);border-radius:13px;padding:10px 11px;min-width:0}
+.ie-extra-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:12.5px;font-weight:800;color:var(--quiet);line-height:1.45}
+.ie-extra-row{display:flex;gap:6px;align-items:center;min-width:0}
+.ie-extra-row input{flex:1 1 auto;min-width:0;min-height:44px;border:1.5px solid var(--line);border-radius:11px;background:var(--card);padding:0 11px;font-size:13.5px;color:var(--ink)}
+.ie-extra-del{flex:0 0 auto;min-width:44px;min-height:44px;border-radius:11px;background:var(--card);border:1.5px solid #E7C3BD;color:var(--lose);font-weight:900;font-size:14px}
+.ie-extra-empty{font-size:12px;font-weight:700;color:var(--quiet);line-height:1.5}
+@media (max-width:430px){
+  .bank-io-bar .btn{flex-basis:100%}
+  .imp-table{min-width:520px}
+}
+
+@media (min-width:720px){
+  .modal-layer.import-layer .modal{max-width:780px}
+}
+
 /* ═══════════ v9: 과거 시험 메뉴 · 문항 수정 · 오답 별표 · 나의 점수 ═══════════ */
 #tabbar{grid-template-columns:repeat(6,minmax(0,1fr))}
 .tabbar button[data-open-exam] .tbi{font-size:19px}
@@ -1658,8 +1709,14 @@ input.err{border-color:var(--lose);box-shadow:0 0 0 3px rgba(178,58,46,.14)}
           <div id="ts-bank" class="ts-pane" hidden>
             <div class="card bank-toolbar">
               <h3 class="ts-title">📚 퀴즈 문항 관리</h3>
-              <p class="muted">196쌍 문항을 검색하고 여러 조건으로 걸러 <b>실력테스트로 보내기</b>로 교사만의 실력 테스트를 만들어요. 🇰🇷 <b>한국인이 많이 틀리는 문제 추천</b>도 여기서 모아 볼 수 있어요.</p>
+              <p class="muted">196쌍 기본 문항과 선생님이 추가한 문항을 검색·필터하고, <b>실력테스트로 보내기</b>로 교사만의 실력 테스트를 만들어요. 🇰🇷 <b>한국인이 많이 틀리는 문제 추천</b>도 여기서 모아 볼 수 있어요. 문항은 <b>엑셀 파일</b>이나 <b>복사·붙여넣기</b>로 한꺼번에 고치거나 추가할 수 있어요.</p>
               <div id="bankSummary" class="bank-summary"></div>
+              <div class="bank-io-bar" id="bankIoBar">
+                <button class="btn small teal" id="btnBankExport" type="button">📤 엑셀 내보내기</button>
+                <label class="btn small primary file-btn" id="lblBankImport">📥 엑셀·CSV 가져오기<input type="file" id="fileBankImport" accept=".xlsx,.csv,.tsv,text/csv,text/tab-separated-values,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden></label>
+                <button class="btn small ghost" id="btnBankPaste" type="button">📋 붙여넣기로 넣기</button>
+                <button class="btn small ghost" id="btnBankTemplate" type="button">📋 빈 양식 받기</button>
+              </div>
               <div class="search-wrap bank-search-wrap">
                 <span class="si" aria-hidden="true">🔍</span>
                 <input id="bankSearch" type="search" placeholder="정답·오답·예문·해설·ID 검색 (예: 되, 며칠, g2-01)" autocomplete="off" aria-label="문항 검색">
@@ -1806,7 +1863,8 @@ const LS = {
   ltprompt: 'sj_spell_lt_prompt_v1',
   ltcustom: 'sj_spell_level_test_custom_v1',
   ltsync: 'sj_spell_level_test_sync_v1',
-  itemover: 'sj_spell_item_overrides_v1'
+  itemover: 'sj_spell_item_overrides_v1',
+  customitems: 'sj_spell_custom_items_v1'
 };
 const SESSION_CUR = 'sj_spell_current_v1';
 const SESSION_TEACHER = 'sj_spell_teacher_unlocked';
@@ -3668,6 +3726,11 @@ function renderBook() {
     var bWord = curIt ? curIt.correct : e.word;
     var bWrong = curIt ? curIt.wrong : e.wrong;
     var bSent = curIt ? curIt.sentence : (e.sentence || '');
+    /* v10: 틀렸을 때 실제로 나온 예문(추가 예문 포함)이 지금 문항의 예문 중 하나면 그 예문을 보여 줘요 */
+    if (curIt && e.sentence) {
+      var sPool = itemSentencePool(curIt);
+      if (sPool.indexOf(e.sentence) !== -1) bSent = e.sentence;
+    }
     var bExpl = curIt ? curIt.explanation : (e.explanation || '');
     var bTip = curIt ? curIt.tip : (e.tip || '');
     var bGrade = curIt ? curIt.grade : e.grade;
@@ -3928,8 +3991,8 @@ function speakText(text, rate) {
     return false;
   }
 }
-function sentenceForTts(item, blankOut) {
-  var s = String(item.sentence || '').replace(/\u00a0/g, ' ');
+function sentenceForTts(item, blankOut, sentence) {
+  var s = String((sentence || item.sentence) || '').replace(/\u00a0/g, ' ');
   if (blankOut) return s.replace(/____/g, ' 빈칸 ');
   return s.replace(/____/g, item.correct);
 }
@@ -3951,7 +4014,11 @@ function openSession(cfg) {
     if (cfg.mode === 'mixed') {
       qm = (cfg.qmodes && cfg.qmodes[i]) ? (cfg.qmodes[i] === 'write' ? 'write' : 'choice') : (i % 2 === 0 ? 'choice' : 'write');
     }
-    return { item: it, mode: qm, opts: qm === 'choice' ? buildOpts(it, cfg.kind === 'class') : null };
+    /* v10: 기본 예문 + 추가 예문 중 하나를 골라 출제. 과거시험은 같은 시험 코드면 누가 풀어도 같은 예문(시드 고정) */
+    var sentSeed;
+    if (cfg.kind === 'class') sentSeed = 'class|' + String(cfg.code || '') + '|' + i + '|' + it.id;
+    else if (cfg.kind === 'leveltest' && cfg.seed !== undefined && cfg.seed !== null) sentSeed = 'lt|' + String(cfg.seed) + '|' + i + '|' + it.id;
+    return { item: it, mode: qm, opts: qm === 'choice' ? buildOpts(it, cfg.kind === 'class') : null, sentence: pickItemSentence(it, sentSeed) };
   });
   S = {
     kind: cfg.kind, mode: cfg.mode, qs: qs, idx: 0, correct: 0, hints: 0,
@@ -4021,6 +4088,7 @@ function renderQuestion() {
   var body = $('#examBody');
   if (!body || !S) return;
   var q = S.qs[S.idx], item = q.item;
+  var qSentence = q.sentence || item.sentence;
   var qMode = q.mode || S.mode;
   S.curMode = qMode;
   S.curOpts = q.opts;
@@ -4045,7 +4113,7 @@ function renderQuestion() {
     (S.hintUsedThis ? ' · 힌트 사용' : '') + '</span></div>';
   var blankCls = 'q-blank', blankTxt = '____';
   if (S.answered) { blankCls = 'q-blank filled'; blankTxt = item.correct; }
-  html += '<div class="q-sentence">' + sentenceBlankNode(item.sentence, blankCls, blankTxt) + '</div>';
+  html += '<div class="q-sentence">' + sentenceBlankNode(qSentence, blankCls, blankTxt) + '</div>';
   if (qMode === 'choice') {
     html += '<div class="q-opts">';
     q.opts.forEach(function (opt, i) {
@@ -4081,7 +4149,7 @@ function renderQuestion() {
     }
   }
 }
-function noteAnswer(item, correct, given, student, examCode) {
+function noteAnswer(item, correct, given, student, examCode, sentence) {
   var sk = student.key;
   var s = stats[item.correct];
   if (!s) {
@@ -4112,23 +4180,24 @@ function noteAnswer(item, correct, given, student, examCode) {
       note.graduated = e.status === 'graduated';
     }
   } else {
-    addWrong(item, given, sk, examCode);
+    addWrong(item, given, sk, examCode, sentence);
   }
   return note;
 }
-function addWrong(item, given, sk, examCode) {
+function addWrong(item, given, sk, examCode, sentence) {
   if (!wrongbook[sk]) wrongbook[sk] = {};
   var e = wrongbook[sk][item.id];
   if (!e) {
     e = wrongbook[sk][item.id] = {
       itemId: item.id, word: item.correct, wrong: item.wrong, grade: item.grade,
-      sentence: item.sentence, explanation: item.explanation, tip: item.tip,
+      sentence: sentence || item.sentence, explanation: item.explanation, tip: item.tip,
       wrongCount: 0, streak: 0, status: 'confused', lastWrongGiven: '', lastWrongAt: '', updatedAt: ''
     };
   }
   e.wrongCount = (e.wrongCount || 0) + 1;
   e.streak = 0; e.status = 'confused';
   e.lastWrongGiven = norm(given) || '';
+  if (sentence) e.sentence = sentence;   /* v10: 실제 출제된 예문(기본/추가)을 단어장에도 함께 보여 줘요 */
   e.lastWrongAt = nowIso(); e.updatedAt = e.lastWrongAt;
   /* v9: 우리말 과거시험에서 틀린 낱말에는 ★ 별표 플래그 (이미 단어장에 있던 낱말이어도 붙어요) */
   if (examCode) { e.examStar = true; e.starAt = e.lastWrongAt; e.starCode = String(examCode).slice(0, 4); }
@@ -4142,10 +4211,21 @@ function answerChoice(value) {
   S.answered = true; S.given = value; S.lastCorrect = correct;
   if (!correct) S.wrongList.push({ itemId: item.id, word: item.correct, given: value });
   S.answers[S.idx] = { itemId: item.id, given: value, correct: correct, mode: 'choice', hint: false };
-  S.lastNote = noteAnswer(item, correct, value, S.student, S.kind === 'class' ? (S.code || '1') : '');
+  S.lastNote = noteAnswer(item, correct, value, S.student, S.kind === 'class' ? (S.code || '1') : '', S.qs[S.idx].sentence);
   stopSpeak();
   playSfx(correct ? 'good' : 'bad');
   renderQuestion();
+}
+/* v10: 쓰기 채점 — 앞뒤 공백과 끝의 마침표(. 。 ． ｡) 유무는 정답/오답에 영향을 주지 않아요.
+   (낱말 중간의 철자·띄어쓰기는 기존처럼 정확히 비교해요) */
+function normWriteAnswer(s) {
+  var v = norm(s);
+  v = v.replace(/[.。．｡]+(\s*[.。．｡]+)*$/g, '');
+  return norm(v);
+}
+function isWriteAnswerCorrect(given, correct) {
+  var g = normWriteAnswer(given), c = normWriteAnswer(correct);
+  return !!g && g === c;
 }
 function answerWrite() {
   if (!S || S.answered) return;
@@ -4154,11 +4234,11 @@ function answerWrite() {
   var v = norm(inp.value);
   if (!v) { toast('답을 먼저 써 주세요!'); inp.focus(); return; }
   var item = S.qs[S.idx].item;
-  var correct = v === norm(item.correct);
+  var correct = isWriteAnswerCorrect(v, item.correct);
   S.answered = true; S.given = v; S.lastCorrect = correct;
   if (!correct) S.wrongList.push({ itemId: item.id, word: item.correct, given: v });
   S.answers[S.idx] = { itemId: item.id, given: v, correct: correct, mode: 'write', hint: !!S.hintUsedThis };
-  S.lastNote = noteAnswer(item, correct, v, S.student, S.kind === 'class' ? (S.code || '1') : '');
+  S.lastNote = noteAnswer(item, correct, v, S.student, S.kind === 'class' ? (S.code || '1') : '', S.qs[S.idx].sentence);
   stopSpeak();
   playSfx(correct ? 'good' : 'bad');
   renderQuestion();
@@ -4200,7 +4280,7 @@ function finishSession(timedOut) {
         var it = S.qs[i].item;
         S.answers[i] = { itemId: it.id, given: '', correct: false };
         S.wrongList.push({ itemId: it.id, word: it.correct, given: '' });
-        noteAnswer(it, false, '', S.student, S.kind === 'class' ? (S.code || '1') : '');
+        noteAnswer(it, false, '', S.student, S.kind === 'class' ? (S.code || '1') : '', S.qs[i].sentence);
       }
     }
   }
@@ -4448,7 +4528,7 @@ function startLevelTest(seed) {
   if (!items.length) { toast('실력 테스트 문제를 준비하지 못했어요.'); return; }
   var custom = isCustomLevelTest();
   var title = custom ? ('🌟 나의 맞춤법 실력 테스트 (' + items.length + '문항 · 선생님 맞춤)') : '🌟 나의 맞춤법 실력 테스트 (24문항)';
-  openSession({ kind: 'leveltest', mode: 'choice', items: items, title: title, student: current });
+  openSession({ kind: 'leveltest', mode: 'choice', items: items, title: title, student: current, seed: seed });
 }
 
 /* ═══════════════ Firebase (선택) ═══════════════ */
@@ -7086,8 +7166,9 @@ function bindEvents() {
     if (a === 'exit') { askExitExam(); return; }
     if (a === 'sound') { toggleSound(); return; }
     if (a === 'tts-full' || a === 'tts-slow' || a === 'tts-blank') {
-      var qit = S.qs[S.idx] ? S.qs[S.idx].item : null;
-      if (qit) speakText(sentenceForTts(qit, a === 'tts-blank'), a === 'tts-slow' ? 0.78 : 1);
+      var qNow = S.qs[S.idx] || null;
+      var qit = qNow ? qNow.item : null;
+      if (qit) speakText(sentenceForTts(qit, a === 'tts-blank', qNow.sentence), a === 'tts-slow' ? 0.78 : 1);
       return;
     }
     if (a === 'opt') { var oi = Number(el.getAttribute('data-oi')); if (S.curOpts && S.curOpts[oi] != null) answerChoice(S.curOpts[oi]); return; }
@@ -7190,6 +7271,19 @@ function bindEvents() {
         });
         return;
       }
+      var delBtn = e.target.closest('[data-bank-delete]');
+      if (delBtn) {
+        var did = delBtn.getAttribute('data-bank-delete');
+        var dit = byId.get(did);
+        uiConfirm('추가한 문항을 삭제할까요?', did + (dit ? ' (' + dit.correct + ' / ' + dit.wrong + ')' : '') + ' 문항을 삭제하면 퀴즈·실력테스트 목록에서도 빠져요. 기본 196쌍 문항은 지워지지 않아요.', '삭제', function () {
+          if (removeCustomItem(did)) {
+            renderBankFilters(); renderBankList();
+            if (teacherSub === 'leveltest') renderLevelTestTeacher();
+            toast('추가한 문항 ' + did + '을(를) 삭제했어요.', 2200);
+          }
+        });
+        return;
+      }
       var ltBtn = e.target.closest('[data-bank-lt]');
       if (ltBtn) { toggleLevelTestItem(ltBtn.getAttribute('data-bank-lt')); return; }
     });
@@ -7211,6 +7305,21 @@ function bindEvents() {
   if (bSend) bSend.addEventListener('click', sendBankSelectedToLevelTest);
   var bMore = $('#btnBankMore');
   if (bMore) bMore.addEventListener('click', function () { bankLimit += 20; renderBankList(); });
+  /* v10: 문항 엑셀 내보내기 · 가져오기 · 붙여넣기 · 빈 양식 */
+  var bExport = $('#btnBankExport');
+  if (bExport) bExport.addEventListener('click', openItemExportModal);
+  var bTemplate = $('#btnBankTemplate');
+  if (bTemplate) bTemplate.addEventListener('click', function () {
+    if (downloadTemplateXlsx()) toast('빈 문항 양식(엑셀)을 내려받았어요. 문항 시트에 한 줄씩 채워 다시 가져오세요.', 2600);
+  });
+  var bPaste = $('#btnBankPaste');
+  if (bPaste) bPaste.addEventListener('click', openBankPasteModal);
+  var fileImp = $('#fileBankImport');
+  if (fileImp) fileImp.addEventListener('change', function () {
+    var f = this.files && this.files[0];
+    try { this.value = ''; } catch (e) {}
+    if (f) handleBankImportFile(f);
+  });
 
   var ltPane = $('#ts-leveltest');
   if (ltPane) {
@@ -7345,6 +7454,8 @@ ITEMS.forEach(function (it) {
   var reason = KOREAN_COMMON_ERRORS[it.id] || '';
   it.koreanCommonError = !!reason;
   it.commonReason = reason;
+  /* v10: 추가 예문 목록 (기본 예문 sentence 는 그대로 두고, 출제 때 기본+추가 중 하나를 골라요) */
+  it.extraSentences = Array.isArray(it.extraSentences) ? it.extraSentences.filter(function (x) { return typeof x === 'string' && x; }) : [];
 });
 
 /* ═══════════════ v9: 교사 문항 직접 수정(오버라이드) ═══════════════
@@ -7358,7 +7469,8 @@ ITEMS.forEach(function (it) {
     grade: it.grade, correct: it.correct, wrong: it.wrong, sentence: it.sentence,
     explanation: it.explanation, tip: it.tip,
     choices: Array.isArray(it.choices) ? it.choices.slice() : null,
-    difficulty: it.difficulty, spellArea: it.spellArea
+    difficulty: it.difficulty, spellArea: it.spellArea,
+    extraSentences: Array.isArray(it.extraSentences) ? it.extraSentences.slice() : []
   };
 });
 var itemOverrides = load(LS.itemover, null);
@@ -7371,8 +7483,25 @@ function rebuildByWordMap() {
 }
 function cleanItemChoices(v) {
   if (Array.isArray(v)) return v.map(function (x) { return norm(x); }).filter(Boolean);
-  if (typeof v === 'string') return v.split(/[,\/]/).map(function (x) { return norm(x); }).filter(Boolean);
+  if (typeof v === 'string') return v.split(/[,\/\n]/).map(function (x) { return norm(x); }).filter(Boolean);
   return [];
+}
+/* v10: 추가 예문 정리 — 배열 또는 줄바꿈/| 로 이어 붙인 문자열을 받아 검증해요 */
+var ITEM_EXTRA_SENTENCE_MAX = 10;
+function cleanExtraSentences(v) {
+  var arr = [];
+  if (Array.isArray(v)) arr = v.slice();
+  else if (typeof v === 'string') arr = v.split(/\r?\n|\|/);
+  var out = [];
+  for (var i = 0; i < arr.length; i++) {
+    var s = norm(arr[i]);
+    if (!s) continue;
+    if (s.indexOf('____') === -1) return { err: '추가 예문 ' + (out.length + 1) + '번째에 빈칸 자리표시자 ____ (밑줄 4개)가 없어요.' };
+    if (s.length > 200) return { err: '추가 예문은 한 줄에 200자 이내로 써 주세요.' };
+    if (out.indexOf(s) === -1) out.push(s);
+  }
+  if (out.length > ITEM_EXTRA_SENTENCE_MAX) return { err: '추가 예문은 한 문항에 ' + ITEM_EXTRA_SENTENCE_MAX + '개까지 넣을 수 있어요.' };
+  return { list: out };
 }
 /* 교사가 고친 문항 내용 검증·정리 (문제가 있으면 { err } 반환) */
 function cleanItemOverride(data) {
@@ -7403,10 +7532,12 @@ function cleanItemOverride(data) {
   if (!diff) return { err: '난이도를 골라 주세요.' };
   var area = SPELL_AREA_LABEL[data.spellArea] ? data.spellArea : '';
   if (!area) return { err: '맞춤법 유형을 골라 주세요.' };
+  var extras = cleanExtraSentences(data.extraSentences);
+  if (extras.err) return { err: extras.err };
   return { grade: Math.floor(grade), correct: correct, wrong: wrong, sentence: sentence, explanation: explanation, tip: tip,
-    choices: (choices.length >= 2 ? choices : null), difficulty: diff, spellArea: area };
+    choices: (choices.length >= 2 ? choices : null), difficulty: diff, spellArea: area, extraSentences: extras.list };
 }
-function applyItemOverrideToItem(it, o) {
+function applyOverrideFields(it, o) {
   if (!it || !o) return;
   it.grade = Number(o.grade) || it.grade;
   it.correct = o.correct; it.wrong = o.wrong;
@@ -7415,6 +7546,10 @@ function applyItemOverrideToItem(it, o) {
   it.difficulty = DIFF_LABEL[o.difficulty] ? o.difficulty : it.difficulty;
   it.spellArea = SPELL_AREA_LABEL[o.spellArea] ? o.spellArea : it.spellArea;
   it.quizType = it.spellArea === 'sound' ? 'write' : 'choice';
+  if (Array.isArray(o.extraSentences)) it.extraSentences = o.extraSentences.slice();
+}
+function applyItemOverrideToItem(it, o) {
+  applyOverrideFields(it, o);
   it.edited = true;
 }
 function applyAllItemOverrides() {
@@ -7431,8 +7566,24 @@ function saveItemOverride(id, data) {
   if (!it) return { ok: false, err: '없는 문항이에요.' };
   var o = cleanItemOverride(data);
   if (o.err) return { ok: false, err: o.err };
-  if (!itemOverrides.items) itemOverrides.items = {};
   o.updatedAt = nowIso();
+  /* v10: 교사가 추가한 커스텀 문항이면 sj_spell_custom_items_v1 에서 고쳐요 */
+  if (it.custom) {
+    var ci = findCustomItem(id);
+    if (!ci) return { ok: false, err: '추가한 문항 정보를 찾을 수 없어요.' };
+    ci.grade = o.grade; ci.correct = o.correct; ci.wrong = o.wrong; ci.sentence = o.sentence;
+    ci.explanation = o.explanation; ci.tip = o.tip; ci.choices = o.choices;
+    ci.difficulty = o.difficulty; ci.spellArea = o.spellArea; ci.extraSentences = o.extraSentences.slice();
+    ci.updatedAt = o.updatedAt;
+    customItems.updatedAt = o.updatedAt;
+    applyOverrideFields(it, ci);
+    it.custom = true; it.edited = false; it.updatedAt = o.updatedAt;
+    rebuildByWordMap();
+    save(LS.customitems, customItems);
+    pushItemsToDb();
+    return { ok: true };
+  }
+  if (!itemOverrides.items) itemOverrides.items = {};
   itemOverrides.items[id] = o;
   itemOverrides.updatedAt = o.updatedAt;
   applyItemOverrideToItem(it, o);
@@ -7448,6 +7599,7 @@ function restoreItemOverride(id) {
   it.explanation = orig.explanation; it.tip = orig.tip;
   it.choices = Array.isArray(orig.choices) ? orig.choices.slice() : null;
   it.difficulty = orig.difficulty; it.spellArea = orig.spellArea;
+  it.extraSentences = Array.isArray(orig.extraSentences) ? orig.extraSentences.slice() : [];
   it.quizType = it.spellArea === 'sound' ? 'write' : 'choice';
   delete it.edited;
   if (itemOverrides.items) delete itemOverrides.items[id];
@@ -7458,23 +7610,51 @@ function restoreItemOverride(id) {
   return true;
 }
 /* ── 교사가 고친 문항 Firebase 동기화(c_items/{반}, v9 규칙) — 규칙이 아직 게시되지 않았으면 조용히 이 기기에만 저장 ── */
+/* v10: c_items 한 문서에 '기본 문항 수정(오버라이드)'과 '교사가 추가한 문항(custom:true)'을 함께 담아요.
+   v9 데이터(오버라이드만 있는 map)도 그대로 읽혀요. */
+function itemCloudMap() {
+  var map = {};
+  var ov = itemOverrides.items || {};
+  Object.keys(ov).forEach(function (id) {
+    var t = byId.get(id);
+    if (t && !t.custom) map[id] = ov[id];
+  });
+  var list = (typeof customItems !== 'undefined' && customItems && customItems.items) ? customItems.items : [];
+  list.forEach(function (c) {
+    if (!c || !c.id) return;
+    map[c.id] = { custom: true, grade: c.grade, correct: c.correct, wrong: c.wrong, sentence: c.sentence,
+      explanation: c.explanation, tip: c.tip || '',
+      choices: (Array.isArray(c.choices) && c.choices.length >= 2) ? c.choices.slice() : null,
+      difficulty: c.difficulty, spellArea: c.spellArea,
+      extraSentences: Array.isArray(c.extraSentences) ? c.extraSentences.slice() : [],
+      createdAt: c.createdAt || '', updatedAt: c.updatedAt || '' };
+  });
+  return map;
+}
 function itemOverridesPayload() {
-  var map = itemOverrides.items || {};
+  var map = itemCloudMap();
   var ids = Object.keys(map);
   var data = JSON.stringify(map);
-  while (data.length > ITEM_OVERRIDE_MAX_LEN && ids.length > 1) {
+  var maxLen = (typeof ITEM_CLOUD_MAX_LEN === 'number') ? ITEM_CLOUD_MAX_LEN : ITEM_OVERRIDE_MAX_LEN;
+  var maxCount = (typeof ITEM_CLOUD_MAX_COUNT === 'number') ? ITEM_CLOUD_MAX_COUNT : 196;
+  while ((data.length > maxLen || ids.length > maxCount) && ids.length > 1) {
     ids.sort(function (a, b) { return String((map[a] && map[a].updatedAt) || '').localeCompare(String((map[b] && map[b].updatedAt) || '')); });
-    delete map[ids.shift()];
+    var drop = ids.shift();
+    delete map[drop];
     data = JSON.stringify(map);
   }
-  return { data: data, updatedAt: itemOverrides.updatedAt || nowIso(), count: ids.length };
+  var at = (typeof itemsCloudUpdatedAt === 'function') ? itemsCloudUpdatedAt() : String(itemOverrides.updatedAt || '');
+  return { data: data, updatedAt: at || nowIso(), count: ids.length };
 }
 function itemCloudStateText() {
   var n = itemOverrideCount();
-  if (!fbBase()) return n ? '✏️ 수정한 문항 ' + n + '개 · 이 기기에만 저장됩니다.' : '';
-  if (itemCloudState.ok === true) return '✏️ 수정한 문항 ' + n + '개 · ☁ DB 동기화됨 — 같은 반 다른 기기에도 함께 반영돼요.';
-  if (itemCloudState.ok === false) return '✏️ 수정한 문항 ' + n + '개 · 이 기기에만 저장됨 (여러 기기 공유는 Firebase 규칙 firebase-rules-koreamunbub-v9.json 게시 후 켜져요).';
-  return n ? '✏️ 수정한 문항 ' + n + '개 저장됨' : '';
+  var cn = (typeof customItemCount === 'function') ? customItemCount() : 0;
+  var label = (cn ? '✏️ 수정 ' + n + '개 · ➕ 추가 ' + cn + '개' : '✏️ 수정한 문항 ' + n + '개');
+  if (!n && !cn) return '';
+  if (!fbBase()) return label + ' · 이 기기에만 저장됩니다.';
+  if (itemCloudState.ok === true) return label + ' · ☁ DB 동기화됨 — 같은 반 다른 기기에도 함께 반영돼요.';
+  if (itemCloudState.ok === false) return label + ' · 이 기기에만 저장됨 (여러 기기 공유는 Firebase 규칙 firebase-rules-koreamunbub-v10.json 게시 후 켜져요).';
+  return label + ' 저장됨';
 }
 function updateItemCloudState() {
   var el = $('#itemCloudState'); if (!el) return;
@@ -7518,21 +7698,54 @@ function syncItemsFromCloud(opts) {
         var cloudMap = null;
         try { cloudMap = JSON.parse(doc.data); } catch (e) { cloudMap = null; }
         var cloudV = String(doc.updatedAt || '');
-        if (cloudMap && typeof cloudMap === 'object' && cloudV > String(itemOverrides.updatedAt || '')) {
+        var localV = (typeof itemsCloudUpdatedAt === 'function') ? itemsCloudUpdatedAt() : String(itemOverrides.updatedAt || '');
+        if (cloudMap && typeof cloudMap === 'object' && cloudV > localV) {
+          var customChanged = false, overChanged = false;
           Object.keys(cloudMap).forEach(function (id) {
             var co = cloudMap[id];
-            if (!byId.get(id) || !co || typeof co !== 'object') return;
-            var cur = itemOverrides.items[id];
-            if (!cur || String(co.updatedAt || '') > String(cur.updatedAt || '')) {
-              itemOverrides.items[id] = co; changed = true;
+            if (!co || typeof co !== 'object' || !co.correct || !co.sentence) return;
+            if (co.custom) {
+              /* v10: 교사가 추가한 문항은 sj_spell_custom_items_v1 로 받아요 */
+              if (typeof findCustomItem !== 'function') return;
+              var ex = findCustomItem(id);
+              var nc = cleanItemOverride(co);
+              if (nc.err) return;
+              if (!ex) {
+                customItems.items.push({ id: id, grade: nc.grade, correct: nc.correct, wrong: nc.wrong, sentence: nc.sentence,
+                  explanation: nc.explanation, tip: nc.tip || '', choices: nc.choices, difficulty: nc.difficulty,
+                  spellArea: nc.spellArea, extraSentences: (nc.extraSentences || []).slice(),
+                  createdAt: String(co.createdAt || co.updatedAt || cloudV), updatedAt: String(co.updatedAt || cloudV) });
+                customChanged = true;
+              } else if (String(co.updatedAt || '') > String(ex.updatedAt || '')) {
+                ex.grade = nc.grade; ex.correct = nc.correct; ex.wrong = nc.wrong; ex.sentence = nc.sentence;
+                ex.explanation = nc.explanation; ex.tip = nc.tip || ''; ex.choices = nc.choices;
+                ex.difficulty = nc.difficulty; ex.spellArea = nc.spellArea; ex.extraSentences = (nc.extraSentences || []).slice();
+                ex.updatedAt = String(co.updatedAt || cloudV);
+                customChanged = true;
+              }
+            } else {
+              var it0 = byId.get(id);
+              if (!it0 || it0.custom) return;
+              var cur = itemOverrides.items[id];
+              if (!cur || String(co.updatedAt || '') > String(cur.updatedAt || '')) {
+                itemOverrides.items[id] = co; overChanged = true;
+              }
             }
           });
           itemOverrides.updatedAt = cloudV;
-          if (changed) { applyAllItemOverrides(); save(LS.itemover, itemOverrides); afterItemOverridesChanged(); }
-        } else if (String(itemOverrides.updatedAt || '') > cloudV) {
+          if (typeof customItems !== 'undefined' && customItems) customItems.updatedAt = cloudV;
+          changed = customChanged || overChanged;
+          if (changed) {
+            applyAllItemOverrides();
+            if (typeof applyAllCustomItems === 'function') applyAllCustomItems();
+            save(LS.itemover, itemOverrides);
+            save(LS.customitems, customItems);
+            afterItemOverridesChanged();
+          }
+        } else if (localV > cloudV) {
           pushItemsToDb();
         }
-      } else if (itemOverrideCount() > 0) {
+      } else if (itemOverrideCount() > 0 || (typeof customItemCount === 'function' && customItemCount() > 0)) {
         pushItemsToDb();
       }
       itemCloudState.at = Date.now();
@@ -7573,6 +7786,11 @@ function openItemEditModal(id) {
         '<label class="field"><span>오답 낱말</span><input id="ieWrong" type="text" maxlength="30" value="' + esc(it.wrong) + '" autocomplete="off"></label>' +
       '</div>' +
       '<label class="field"><span>예문 (빈칸 자리는 ____ 밑줄 4개)</span><textarea id="ieSentence" rows="2" maxlength="200">' + esc(it.sentence) + '</textarea></label>' +
+      '<div class="ie-extra-box">' +
+        '<div class="ie-extra-head"><span>➕ 추가 예문 (선택 · 빈칸 ____ 꼭 포함 · 최대 ' + ITEM_EXTRA_SENTENCE_MAX + '개) — 출제할 때 기본 예문과 번갈아 골라 써요</span><button class="btn tiny teal" type="button" id="ieExtraAdd">＋ 예문 추가</button></div>' +
+        '<div id="ieExtraRows"></div>' +
+        '<div class="ie-extra-empty" id="ieExtraEmpty">추가 예문이 없으면 기본 예문 하나로 출제돼요. 추가하면 퀴즈·쓰기·실력테스트·과거시험에서 기본 예문과 추가 예문 중 하나가 골라져요.</div>' +
+      '</div>' +
       '<label class="field"><span>보기 (선택 · 쉼표로 구분 · 비우면 정답/오답 2개)</span><input id="ieChoices" type="text" maxlength="120" value="' + esc(Array.isArray(it.choices) ? it.choices.join(', ') : '') + '" placeholder="예: ' + esc(it.correct) + ', ' + esc(it.wrong) + '" autocomplete="off"></label>' +
       '<label class="field"><span>해설</span><textarea id="ieExplanation" rows="2" maxlength="300">' + esc(it.explanation) + '</textarea></label>' +
       '<label class="field"><span>기억 팁</span><textarea id="ieTip" rows="2" maxlength="200">' + esc(it.tip || '') + '</textarea></label>' +
@@ -7580,11 +7798,45 @@ function openItemEditModal(id) {
       '<div class="modal-actions"><button class="btn ghost" type="button" data-act="close">취소</button>' +
       '<button class="btn primary" type="button" id="ieSave">수정 저장</button></div>' +
     '</div>');
+  /* v10: 추가 예문 입력 줄 관리 (＋ 예문 추가 / ✕ 삭제) */
+  var extraList = Array.isArray(it.extraSentences) ? it.extraSentences.slice() : [];
+  function ieCollectExtra() {
+    var out = [];
+    $$('.ie-extra-row input').forEach(function (inp) { var v = norm(inp.value); if (v) out.push(v); });
+    return out;
+  }
+  function ieDrawExtra() {
+    var box = $('#ieExtraRows'); if (!box) return;
+    box.innerHTML = extraList.map(function (s, i) {
+      return '<div class="ie-extra-row"><input type="text" class="ie-extra-input" maxlength="200" value="' + esc(s) + '" placeholder="예: 방학 때 시골에 ____ 동안 있었어요." autocomplete="off" aria-label="추가 예문 ' + (i + 1) + '"><button type="button" class="ie-extra-del" data-ie-extra-del="' + i + '" aria-label="추가 예문 삭제">✕</button></div>';
+    }).join('');
+    var emp = $('#ieExtraEmpty'); if (emp) emp.hidden = extraList.length > 0;
+  }
+  ieDrawExtra();
+  var addExtraBtn = $('#ieExtraAdd');
+  if (addExtraBtn) addExtraBtn.onclick = function () {
+    if (extraList.length >= ITEM_EXTRA_SENTENCE_MAX) {
+      var e0 = $('#ieErr'); if (e0) e0.textContent = '추가 예문은 한 문항에 ' + ITEM_EXTRA_SENTENCE_MAX + '개까지 넣을 수 있어요.';
+      return;
+    }
+    extraList = ieCollectExtra(); extraList.push(''); ieDrawExtra();
+    var ins = $$('.ie-extra-input');
+    if (ins.length) { try { ins[ins.length - 1].focus(); } catch (eF) {} }
+  };
+  var extraRowsBox = $('#ieExtraRows');
+  if (extraRowsBox) extraRowsBox.addEventListener('click', function (ev) {
+    var del = ev.target.closest('[data-ie-extra-del]');
+    if (!del) return;
+    extraList = ieCollectExtra();
+    extraList.splice(Number(del.getAttribute('data-ie-extra-del')), 1);
+    ieDrawExtra();
+  });
   var saveBtn = $('#ieSave');
   if (saveBtn) saveBtn.onclick = function () {
     var data = {
       grade: Number($('#ieGrade').value), difficulty: $('#ieDiff').value, spellArea: $('#ieArea').value,
       correct: $('#ieCorrect').value, wrong: $('#ieWrong').value, sentence: $('#ieSentence').value,
+      extraSentences: ieCollectExtra(),
       choices: $('#ieChoices').value, explanation: $('#ieExplanation').value, tip: $('#ieTip').value
     };
     var res = saveItemOverride(id, data);
@@ -7596,6 +7848,961 @@ function openItemEditModal(id) {
   };
 }
 applyAllItemOverrides();
+
+/* ═══════════════ v10: 문항 엑셀 내보내기 · 엑셀/CSV 가져오기 · 복사/붙여넣기 · 추가 예문 ═══════════════
+   - 오프라인·미니앱에서도 동작하도록 순수 JS 로 ZIP(stored) + OOXML(.xlsx) 를 만들고,
+     읽을 때는 순수 JS inflate(raw DEFLATE) + XML 파서로 .xlsx 를 풀어요. 외부 CDN 없음.
+   - 내보내기·가져오기·붙여넣기는 모두 같은 표(rows: 문자열 2차원 배열)와 같은 검증 엔진을 써요. */
+var ITEM_EXPORT_HEADERS = ['id', '학년', '난이도', '맞춤법유형', '정답낱말', '오답낱말', '예문', '추가예문', '보기', '해설', '기억팁', '출처', '수정여부'];
+var ITEM_IMPORT_ID_RE = /^[A-Za-z0-9][A-Za-z0-9_-]{0,11}$/;
+var ITEM_CLOUD_MAX_LEN = 200000;
+var ITEM_CLOUD_MAX_COUNT = 400;
+var XLSX_MIME = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
+var customItems = load(LS.customitems, null);
+if (!customItems || typeof customItems !== 'object' || !Array.isArray(customItems.items)) customItems = { items: [], updatedAt: '' };
+if (typeof customItems.updatedAt !== 'string') customItems.updatedAt = '';
+function customItemCount() { return (customItems.items || []).length; }
+function findCustomItem(id) {
+  var list = customItems.items || [];
+  for (var i = 0; i < list.length; i++) if (list[i] && list[i].id === id) return list[i];
+  return null;
+}
+function itemsCloudUpdatedAt() {
+  var a = String(itemOverrides.updatedAt || ''), b = String(customItems.updatedAt || '');
+  return b > a ? b : a;
+}
+
+/* ── 추가 예문(v10): 문항마다 기본 예문 + 추가 예문 중 하나를 골라 출제 ── */
+function itemSentencePool(it) {
+  var out = [];
+  if (!it) return out;
+  if (typeof it.sentence === 'string' && it.sentence) out.push(it.sentence);
+  var ex = Array.isArray(it.extraSentences) ? it.extraSentences : [];
+  ex.forEach(function (s) {
+    var x = String(s == null ? '' : s);
+    if (x && x.indexOf('____') !== -1 && out.indexOf(x) === -1) out.push(x);
+  });
+  return out;
+}
+function pickItemSentence(it, seed) {
+  var pool = itemSentencePool(it);
+  if (!pool.length) return '';
+  if (pool.length === 1) return pool[0];
+  var rnd = (seed !== undefined && seed !== null && seed !== '') ? randFn(hashStr(String(seed))) : Math.random;
+  var idx = Math.floor(rnd() * pool.length);
+  if (!(idx >= 0 && idx < pool.length)) idx = 0;
+  return pool[idx];
+}
+
+/* ── 커스텀 문항(교사가 추가) 런타임 반영 · 삭제 ── */
+function customItemRuntime(c) {
+  return {
+    id: c.id, grade: Number(c.grade), correct: c.correct, wrong: c.wrong, sentence: c.sentence,
+    explanation: c.explanation, tip: c.tip || '',
+    choices: (Array.isArray(c.choices) && c.choices.length >= 2) ? c.choices.slice() : null,
+    difficulty: c.difficulty, spellArea: c.spellArea,
+    quizType: c.spellArea === 'sound' ? 'write' : 'choice',
+    extraSentences: Array.isArray(c.extraSentences) ? c.extraSentences.slice() : [],
+    koreanCommonError: false, commonReason: '',
+    custom: true, createdAt: c.createdAt || '', updatedAt: c.updatedAt || ''
+  };
+}
+function applyAllCustomItems() {
+  var added = false;
+  (customItems.items || []).forEach(function (c) {
+    if (!c || !c.id || !c.correct || !c.sentence) return;
+    var ex = byId.get(c.id);
+    if (ex) {
+      if (ex.custom) { applyOverrideFields(ex, c); ex.custom = true; ex.edited = false; }
+      return;
+    }
+    var it = customItemRuntime(c);
+    ITEMS.push(it); byId.set(it.id, it); added = true;
+  });
+  if (added) rebuildByWordMap();
+}
+function removeCustomItem(id) {
+  var ci = findCustomItem(id);
+  if (!ci) return false;
+  customItems.items = (customItems.items || []).filter(function (c) { return c.id !== id; });
+  customItems.updatedAt = nowIso();
+  var it = byId.get(id);
+  if (it && it.custom) {
+    var idx = ITEMS.indexOf(it);
+    if (idx !== -1) ITEMS.splice(idx, 1);
+    byId.delete(id);
+  }
+  if (bankSelected) delete bankSelected[id];
+  rebuildByWordMap();
+  try { if (levelTestHas(id)) removeFromLevelTestCustom(id); } catch (e) {}
+  save(LS.customitems, customItems);
+  pushItemsToDb();
+  return true;
+}
+/* 시작 시: 저장해 둔 추가 문항을 ITEMS 에 더해요 (기본 문항 뒤에 붙어요) */
+applyAllCustomItems();
+
+/* ── UTF-8 (TextEncoder 없이도 동작) ── */
+function utf8Encode(str) {
+  str = String(str == null ? '' : str);
+  var out = [], i, c;
+  for (i = 0; i < str.length; i++) {
+    c = str.charCodeAt(i);
+    if (c >= 0xD800 && c <= 0xDBFF && i + 1 < str.length) {
+      var c2 = str.charCodeAt(i + 1);
+      if (c2 >= 0xDC00 && c2 <= 0xDFFF) { c = 0x10000 + ((c - 0xD800) << 10) + (c2 - 0xDC00); i++; }
+    }
+    if (c < 0x80) out.push(c);
+    else if (c < 0x800) out.push(0xC0 | (c >> 6), 0x80 | (c & 0x3F));
+    else if (c < 0x10000) out.push(0xE0 | (c >> 12), 0x80 | ((c >> 6) & 0x3F), 0x80 | (c & 0x3F));
+    else out.push(0xF0 | (c >> 18), 0x80 | ((c >> 12) & 0x3F), 0x80 | ((c >> 6) & 0x3F), 0x80 | (c & 0x3F));
+  }
+  return new Uint8Array(out);
+}
+function utf8Decode(bytes) {
+  var out = '', i = 0, n = bytes.length, b, c;
+  if (n >= 3 && bytes[0] === 0xEF && bytes[1] === 0xBB && bytes[2] === 0xBF) i = 3;
+  while (i < n) {
+    b = bytes[i++];
+    if (b < 0x80) { out += String.fromCharCode(b); continue; }
+    if (b >= 0xC0 && b < 0xE0 && i < n) { c = ((b & 0x1F) << 6) | (bytes[i++] & 0x3F); out += String.fromCharCode(c); }
+    else if (b >= 0xE0 && b < 0xF0 && i + 1 < n) { c = ((b & 0x0F) << 12) | ((bytes[i++] & 0x3F) << 6) | (bytes[i++] & 0x3F); out += String.fromCharCode(c); }
+    else if (b >= 0xF0 && i + 2 < n) {
+      c = ((b & 0x07) << 18) | ((bytes[i++] & 0x3F) << 12) | ((bytes[i++] & 0x3F) << 6) | (bytes[i++] & 0x3F);
+      c -= 0x10000; out += String.fromCharCode(0xD800 + (c >> 10), 0xDC00 + (c & 0x3FF));
+    } else out += '\uFFFD';
+  }
+  return out;
+}
+function decodeTextBytes(bytes) {
+  var b = bytes;
+  if (typeof TextDecoder !== 'undefined') {
+    if (b.length >= 3 && b[0] === 0xEF && b[1] === 0xBB && b[2] === 0xBF) { try { return new TextDecoder('utf-8').decode(b.subarray(3)); } catch (e0) {} }
+    try { return new TextDecoder('utf-8', { fatal: true }).decode(b); }
+    catch (e1) { try { return new TextDecoder('euc-kr').decode(b); } catch (e2) { return utf8Decode(b); } }
+  }
+  return utf8Decode(b);
+}
+
+/* ── CRC32 · ZIP(저장 방식) 쓰기 · ZIP 읽기 · raw DEFLATE 해제 ── */
+var CRC32_TABLE = null;
+function crc32Bytes(bytes) {
+  if (!CRC32_TABLE) {
+    CRC32_TABLE = [];
+    for (var n = 0; n < 256; n++) {
+      var c = n;
+      for (var k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+      CRC32_TABLE[n] = c >>> 0;
+    }
+  }
+  var crc = 0xFFFFFFFF;
+  for (var i = 0; i < bytes.length; i++) crc = (crc >>> 8) ^ CRC32_TABLE[(crc ^ bytes[i]) & 0xFF];
+  return (crc ^ 0xFFFFFFFF) >>> 0;
+}
+function concatU8(parts) {
+  var total = 0, i;
+  for (i = 0; i < parts.length; i++) total += parts[i].length;
+  var out = new Uint8Array(total), p = 0;
+  for (i = 0; i < parts.length; i++) { out.set(parts[i], p); p += parts[i].length; }
+  return out;
+}
+function zipBuild(files) {
+  var chunks = [], central = [], offset = 0, cdLen = 0;
+  function p16(arr, v) { arr.push(v & 0xFF, (v >>> 8) & 0xFF); }
+  function p32(arr, v) { arr.push(v & 0xFF, (v >>> 8) & 0xFF, (v >>> 16) & 0xFF, (v >>> 24) & 0xFF); }
+  files.forEach(function (f) {
+    var nameB = utf8Encode(f.name), data = f.data, crc = crc32Bytes(data);
+    var lh = []; p32(lh, 0x04034b50); p16(lh, 20); p16(lh, 0x0800); p16(lh, 0); p16(lh, 0); p16(lh, 0x21);
+    p32(lh, crc); p32(lh, data.length); p32(lh, data.length); p16(lh, nameB.length); p16(lh, 0);
+    var lhb = new Uint8Array(lh);
+    chunks.push(lhb, nameB, data);
+    var ch = []; p32(ch, 0x02014b50); p16(ch, 20); p16(ch, 20); p16(ch, 0x0800); p16(ch, 0); p16(ch, 0); p16(ch, 0x21);
+    p32(ch, crc); p32(ch, data.length); p32(ch, data.length); p16(ch, nameB.length); p16(ch, 0); p16(ch, 0); p16(ch, 0); p16(ch, 0); p32(ch, 0); p32(ch, offset);
+    var chb = new Uint8Array(ch);
+    central.push(chb, nameB);
+    offset += lhb.length + nameB.length + data.length;
+    cdLen += chb.length + nameB.length;
+  });
+  var eocd = []; p32(eocd, 0x06054b50); p16(eocd, 0); p16(eocd, 0); p16(eocd, files.length); p16(eocd, files.length); p32(eocd, cdLen); p32(eocd, offset); p16(eocd, 0);
+  return concatU8(chunks.concat(central, [new Uint8Array(eocd)]));
+}
+function inflateRaw(src) {
+  var pos = 0, bitbuf = 0, bitcnt = 0, out = [], outLen = 0;
+  function bits(n) {
+    while (bitcnt < n) { if (pos >= src.length) throw new Error('압축 데이터가 끝났어요.'); bitbuf |= src[pos++] << bitcnt; bitcnt += 8; }
+    var v = bitbuf & ((1 << n) - 1); bitbuf >>>= n; bitcnt -= n; return v;
+  }
+  function build(len, n) {
+    var count = [], symbol = [], offs = [], i;
+    for (i = 0; i <= 15; i++) count[i] = 0;
+    for (i = 0; i < n; i++) count[len[i]]++;
+    count[0] = 0;
+    for (i = 1; i <= 15; i++) offs[i] = (offs[i - 1] || 0) + count[i - 1];
+    for (i = 0; i < n; i++) if (len[i]) symbol[offs[len[i]]++] = i;
+    return { count: count, symbol: symbol };
+  }
+  function decode(t) {
+    var code = 0, first = 0, index = 0;
+    for (var l = 1; l <= 15; l++) {
+      code |= bits(1);
+      var c = t.count[l];
+      if (code - c < first) return t.symbol[index + (code - first)];
+      index += c; first += c; first <<= 1; code <<= 1;
+    }
+    throw new Error('압축 해제 오류');
+  }
+  var LB = [3,4,5,6,7,8,9,10,11,13,15,17,19,23,27,31,35,43,51,59,67,83,99,115,131,163,195,227,258];
+  var LE = [0,0,0,0,0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3,4,4,4,4,5,5,5,5,0];
+  var DB = [1,2,3,4,5,7,9,13,17,25,33,49,65,97,129,193,257,385,513,769,1025,1537,2049,3073,4097,6145,8193,12289,16385,24577];
+  var DE = [0,0,0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13];
+  var fixedLit = null, fixedDist = null;
+  var last, type;
+  do {
+    last = bits(1); type = bits(2);
+    if (type === 0) {
+      bitbuf = 0; bitcnt = 0;
+      if (pos + 4 > src.length) throw new Error('압축 데이터 오류');
+      var len = src[pos] | (src[pos + 1] << 8), nlen = src[pos + 2] | (src[pos + 3] << 8);
+      pos += 4;
+      if ((len ^ 0xFFFF) !== nlen) throw new Error('압축 데이터 오류');
+      for (var i0 = 0; i0 < len; i0++) { out.push(src[pos++]); outLen++; }
+      continue;
+    }
+    var lit, dist;
+    if (type === 1) {
+      if (!fixedLit) {
+        var fl = [], a;
+        for (a = 0; a < 288; a++) fl[a] = a < 144 ? 8 : (a < 256 ? 9 : (a < 280 ? 7 : 8));
+        fixedLit = build(fl, 288);
+        var fd = [], b;
+        for (b = 0; b < 30; b++) fd[b] = 5;
+        fixedDist = build(fd, 30);
+      }
+      lit = fixedLit; dist = fixedDist;
+    } else if (type === 2) {
+      var hlit = bits(5) + 257, hdist = bits(5) + 1, hclen = bits(4) + 4;
+      var order = [16,17,18,0,8,7,9,6,10,5,11,4,12,3,13,2,14,1,15];
+      var clen = [], c0;
+      for (c0 = 0; c0 < 19; c0++) clen[c0] = 0;
+      for (c0 = 0; c0 < hclen; c0++) clen[order[c0]] = bits(3);
+      var clt = build(clen, 19);
+      var lens = [], idx = 0;
+      while (idx < hlit + hdist) {
+        var sym = decode(clt);
+        if (sym < 16) lens[idx++] = sym;
+        else if (sym === 16) { var pr = lens[idx - 1]; var rpt = bits(2) + 3; while (rpt--) lens[idx++] = pr; }
+        else if (sym === 17) { var r2 = bits(3) + 3; while (r2--) lens[idx++] = 0; }
+        else { var r3 = bits(7) + 11; while (r3--) lens[idx++] = 0; }
+      }
+      lit = build(lens.slice(0, hlit), hlit);
+      dist = build(lens.slice(hlit), hdist);
+    } else throw new Error('압축 블록 형식 오류');
+    while (true) {
+      var s = decode(lit);
+      if (s < 256) { out.push(s); outLen++; }
+      else if (s === 256) break;
+      else {
+        s -= 257;
+        if (s >= 29) throw new Error('길이 코드 오류');
+        var lg = LB[s] + bits(LE[s]);
+        var ds = decode(dist);
+        if (ds >= 30) throw new Error('거리 코드 오류');
+        var d = DB[ds] + bits(DE[ds]);
+        if (d > outLen) throw new Error('거리 오류');
+        var start = out.length - d;
+        for (var k = 0; k < lg; k++) { out.push(out[start + k]); outLen++; }
+      }
+    }
+  } while (!last);
+  return new Uint8Array(out);
+}
+function zipRead(bytes) {
+  function u16(p) { return bytes[p] | (bytes[p + 1] << 8); }
+  function u32(p) { return (bytes[p] | (bytes[p + 1] << 8) | (bytes[p + 2] << 16) | (bytes[p + 3] << 24)) >>> 0; }
+  var eocd = -1;
+  for (var i = bytes.length - 22; i >= 0 && i >= bytes.length - 65557; i--) {
+    if (bytes[i] === 0x50 && bytes[i + 1] === 0x4B && bytes[i + 2] === 0x05 && bytes[i + 3] === 0x06) { eocd = i; break; }
+  }
+  if (eocd < 0) throw new Error('엑셀 파일(.xlsx) 형식이 아니에요.');
+  var count = u16(eocd + 10), cdOff = u32(eocd + 16), p = cdOff, files = {};
+  for (var n = 0; n < count; n++) {
+    if (u32(p) !== 0x02014b50) throw new Error('압축 목록을 읽지 못했어요.');
+    var method = u16(p + 10), csize = u32(p + 20), nlen = u16(p + 28), elen = u16(p + 30), clen = u16(p + 32), lho = u32(p + 42);
+    var name = utf8Decode(bytes.subarray(p + 46, p + 46 + nlen));
+    var lnlen = u16(lho + 26), lelen = u16(lho + 28);
+    var start = lho + 30 + lnlen + lelen;
+    var raw = bytes.subarray(start, start + csize);
+    var data;
+    if (method === 0) data = raw;
+    else if (method === 8) data = inflateRaw(raw);
+    else throw new Error('지원하지 않는 압축 방식이에요.');
+    files[name] = data;
+    p += 46 + nlen + elen + clen;
+  }
+  return files;
+}
+
+/* ── XLSX 쓰기 (inlineStr · styles: 1=굵은 머리글, 2=줄바꿈) ── */
+function xmlEsc(s) {
+  return String(s == null ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '');
+}
+function xmlColName(n) {
+  var s = '';
+  while (n > 0) { var m = (n - 1) % 26; s = String.fromCharCode(65 + m) + s; n = Math.floor((n - 1) / 26); }
+  return s;
+}
+function sheetXmlFromRows(rows, opts) {
+  var widths = (opts && opts.widths) || [];
+  var out = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+    '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
+    '<sheetViews><sheetView workbookViewId="0">' + ((opts && opts.freezeHeader) ? '<pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/>' : '') + '</sheetView></sheetViews>';
+  if (widths.length) {
+    out += '<cols>';
+    widths.forEach(function (w, i) { out += '<col min="' + (i + 1) + '" max="' + (i + 1) + '" width="' + w + '" customWidth="1"/>'; });
+    out += '</cols>';
+  }
+  out += '<sheetData>';
+  rows.forEach(function (row, ri) {
+    out += '<row r="' + (ri + 1) + '">';
+    (row || []).forEach(function (cell, ci) {
+      var ref = xmlColName(ci + 1) + (ri + 1);
+      var style = (ri === 0 && opts && opts.boldHeader) ? ' s="1"' : ((opts && opts.wrapText) ? ' s="2"' : '');
+      if (cell && typeof cell === 'object' && cell.num !== undefined) {
+        out += '<c r="' + ref + '"' + style + '><v>' + xmlEsc(String(cell.num)) + '</v></c>';
+      } else if (cell === null || cell === undefined || cell === '') {
+        out += '<c r="' + ref + '"' + style + '/>';
+      } else {
+        out += '<c r="' + ref + '"' + style + ' t="inlineStr"><is><t xml:space="preserve">' + xmlEsc(String(cell)) + '</t></is></c>';
+      }
+    });
+    out += '</row>';
+  });
+  out += '</sheetData></worksheet>';
+  return out;
+}
+function buildXlsxBytes(sheets) {
+  var ct = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+    '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
+    '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
+    '<Default Extension="xml" ContentType="application/xml"/>' +
+    '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>' +
+    sheets.map(function (s, i) { return '<Override PartName="/xl/worksheets/sheet' + (i + 1) + '.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>'; }).join('') +
+    '<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>' +
+    '</Types>';
+  var rootRels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>';
+  var wb = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>' +
+    sheets.map(function (s, i) { return '<sheet name="' + xmlEsc(s.name) + '" sheetId="' + (i + 1) + '" r:id="rId' + (i + 1) + '"/>'; }).join('') +
+    '</sheets></workbook>';
+  var wbRels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+    sheets.map(function (s, i) { return '<Relationship Id="rId' + (i + 1) + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet' + (i + 1) + '.xml"/>'; }).join('') +
+    '<Relationship Id="rId' + (sheets.length + 1) + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>';
+  var styles = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
+    '<fonts count="2"><font><sz val="11"/><name val="맑은 고딕"/></font><font><b/><sz val="11"/><name val="맑은 고딕"/></font></fonts>' +
+    '<fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills>' +
+    '<borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders>' +
+    '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>' +
+    '<cellXfs count="3"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf></cellXfs>' +
+    '<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+  var files = [];
+  files.push({ name: '[Content_Types].xml', data: utf8Encode(ct) });
+  files.push({ name: '_rels/.rels', data: utf8Encode(rootRels) });
+  files.push({ name: 'xl/workbook.xml', data: utf8Encode(wb) });
+  files.push({ name: 'xl/_rels/workbook.xml.rels', data: utf8Encode(wbRels) });
+  files.push({ name: 'xl/styles.xml', data: utf8Encode(styles) });
+  sheets.forEach(function (sh, i) { files.push({ name: 'xl/worksheets/sheet' + (i + 1) + '.xml', data: utf8Encode(sheetXmlFromRows(sh.rows, sh)) }); });
+  return zipBuild(files);
+}
+
+/* ── XLSX 읽기 (sharedStrings · inlineStr 모두 지원) ── */
+function xmlUnesc(s) {
+  return String(s == null ? '' : s)
+    .replace(/&#x([0-9a-fA-F]+);/g, function (m, h) { return String.fromCharCode(parseInt(h, 16)); })
+    .replace(/&#([0-9]+);/g, function (m, d) { return String.fromCharCode(parseInt(d, 10)); })
+    .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, '&')
+    .replace(/_x000D_/g, '\r');
+}
+function xmlTextOf(frag) {
+  var out = '', m, re = /<(?:[A-Za-z0-9]+:)?t(?:\s[^>]*)?>([\s\S]*?)<\/(?:[A-Za-z0-9]+:)?t>/g;
+  while ((m = re.exec(frag))) out += m[1];
+  return xmlUnesc(out);
+}
+function xlsxBytesToRows(bytes) {
+  var files = zipRead(bytes);
+  var shared = [], m;
+  var ssB = files['xl/sharedStrings.xml'];
+  if (ssB) {
+    var ss = utf8Decode(ssB);
+    var reSi = /<(?:[A-Za-z0-9]+:)?si(?:\s[^>]*)?>([\s\S]*?)<\/(?:[A-Za-z0-9]+:)?si>/g;
+    while ((m = reSi.exec(ss))) shared.push(xmlTextOf(m[1]));
+  }
+  var sheetPath = 'xl/worksheets/sheet1.xml';
+  var wbB = files['xl/workbook.xml'];
+  if (wbB) {
+    var wb = utf8Decode(wbB);
+    var rid = /<(?:[A-Za-z0-9]+:)?sheet\b[^>]*?r:id="([^"]+)"/i.exec(wb);
+    var relB = files['xl/_rels/workbook.xml.rels'];
+    if (rid && relB) {
+      var rels = utf8Decode(relB);
+      var rr = new RegExp('<[^>]*Relationship\\b[^>]*Id="' + rid[1].replace(/[^A-Za-z0-9_\-]/g, '') + '"[^>]*>', 'i').exec(rels);
+      if (rr) {
+        var tgt = /Target="([^"]+)"/.exec(rr[0]);
+        if (tgt) { var t = tgt[1].replace(/^\//, ''); sheetPath = t.indexOf('xl/') === 0 ? t : 'xl/' + t; }
+      }
+    }
+  }
+  var sheetB = files[sheetPath] || files['xl/worksheets/sheet1.xml'];
+  if (!sheetB) throw new Error('엑셀 시트를 찾지 못했어요.');
+  var xml = utf8Decode(sheetB);
+  var rows = [];
+  var rowRe = /<(?:[A-Za-z0-9]+:)?row\b[^>]*>([\s\S]*?)<\/(?:[A-Za-z0-9]+:)?row>/g, rm;
+  while ((rm = rowRe.exec(xml))) {
+    var rowXml = rm[1], cells = [];
+    var cellRe = /<(?:[A-Za-z0-9]+:)?c\b([^>]*?)(?:\/>|>([\s\S]*?)<\/(?:[A-Za-z0-9]+:)?c>)/g, cm;
+    var autoCol = 0;
+    while ((cm = cellRe.exec(rowXml))) {
+      var attrs = cm[1] || '', body = cm[2] || '';
+      var refM = /\br="([A-Za-z]+)\d+"/.exec(attrs);
+      var col = autoCol;
+      if (refM) {
+        col = 0; var letters = refM[1].toUpperCase();
+        for (var li = 0; li < letters.length; li++) col = col * 26 + (letters.charCodeAt(li) - 64);
+        col -= 1;
+      }
+      autoCol = col + 1;
+      var tm = /\bt="([^"]+)"/.exec(attrs);
+      var ty = tm ? tm[1] : '';
+      var val = '';
+      if (ty === 'inlineStr') {
+        var isM = /<(?:[A-Za-z0-9]+:)?is\b[^>]*>([\s\S]*?)<\/(?:[A-Za-z0-9]+:)?is>/.exec(body);
+        val = xmlTextOf(isM ? isM[1] : body);
+      } else {
+        var vm = /<(?:[A-Za-z0-9]+:)?v\b[^>]*>([\s\S]*?)<\/(?:[A-Za-z0-9]+:)?v>/.exec(body);
+        var raw = vm ? vm[1] : '';
+        if (ty === 's') { var si = parseInt(raw, 10); val = shared[si] !== undefined ? shared[si] : ''; }
+        else val = xmlUnesc(raw);
+      }
+      while (cells.length < col) cells.push('');
+      cells[col] = val;
+    }
+    rows.push(cells);
+  }
+  return rows;
+}
+
+/* ── CSV 쓰기 · 읽기 ── */
+function csvCellText(v) {
+  v = String(v == null ? '' : v);
+  if (/[",\r\n]/.test(v)) return '"' + v.replace(/"/g, '""') + '"';
+  return v;
+}
+function rowsToCsvText(rows) {
+  return rows.map(function (r) { return (r || []).map(csvCellText).join(','); }).join('\r\n') + '\r\n';
+}
+function detectDelimiter(text) {
+  var s = String(text || '').replace(/^\uFEFF/, '');
+  var line = s.split(/\r?\n/)[0] || '';
+  var tabs = 0, commas = 0, inQ = false;
+  for (var i = 0; i < line.length; i++) {
+    var ch = line[i];
+    if (ch === '"') inQ = !inQ;
+    else if (!inQ) { if (ch === '\t') tabs++; else if (ch === ',') commas++; }
+  }
+  if (tabs > 0 && tabs >= commas) return '\t';
+  if (commas > 0) return ',';
+  return tabs > 0 ? '\t' : ',';
+}
+function parseDelimitedText(text) {
+  var raw = String(text || '').replace(/^\uFEFF/, '');
+  var delim = detectDelimiter(raw);
+  var rows = [], row = [], cur = '', inQ = false, i = 0, n = raw.length;
+  while (i < n) {
+    var ch = raw[i];
+    if (inQ) {
+      if (ch === '"') { if (raw[i + 1] === '"') { cur += '"'; i += 2; continue; } inQ = false; i++; continue; }
+      cur += ch; i++; continue;
+    }
+    if (ch === '"' && cur === '') { inQ = true; i++; continue; }
+    if (ch === delim) { row.push(cur); cur = ''; i++; continue; }
+    if (ch === '\r' || ch === '\n') {
+      if (ch === '\r' && raw[i + 1] === '\n') i++;
+      row.push(cur); cur = ''; rows.push(row); row = []; i++; continue;
+    }
+    cur += ch; i++;
+  }
+  if (cur !== '' || row.length) { row.push(cur); rows.push(row); }
+  return { rows: rows, delimiter: delim };
+}
+
+/* ── 내보내기: 문항 → 표(rows) ── */
+function itemExportRow(it) {
+  var extras = Array.isArray(it.extraSentences) ? it.extraSentences : [];
+  return [
+    String(it.id == null ? '' : it.id),
+    String(it.grade == null ? '' : it.grade),
+    DIFF_LABEL[it.difficulty] || '',
+    SPELL_AREA_LABEL[it.spellArea] || '',
+    it.correct || '', it.wrong || '', it.sentence || '',
+    extras.join(' | '),
+    (Array.isArray(it.choices) && it.choices.length >= 2) ? it.choices.join(', ') : '',
+    it.explanation || '', it.tip || '',
+    it.custom ? '추가' : '기본',
+    it.edited ? '수정됨' : ''
+  ];
+}
+function itemsToExportRows(items) {
+  var rows = [ITEM_EXPORT_HEADERS.slice()];
+  (items || []).forEach(function (it) { rows.push(itemExportRow(it)); });
+  return rows;
+}
+function itemsToXlsxBytes(items) {
+  return buildXlsxBytes([{ name: '문항', rows: itemsToExportRows(items), widths: [10,6,8,14,14,14,44,44,24,44,30,8,10], freezeHeader: true, boldHeader: true, wrapText: true }]);
+}
+function itemsToCsvBytes(items) {
+  return utf8Encode('\uFEFF' + rowsToCsvText(itemsToExportRows(items)));
+}
+function templateXlsxBytes() {
+  var guide = [
+    ['열', '설명', '예시'],
+    ['id', '기존 문항을 고치려면 그 ID를 그대로 두세요. 비우면 새 문항으로 추가돼요. (영문·숫자·-·_ 12자 이내)', 'g1-01 또는 비움'],
+    ['학년', '1~6 (숫자)', '2'],
+    ['난이도', '쉬움 / 보통 / 어려움 (비우면 학년 기준 자동)', '쉬움'],
+    ['맞춤법유형', '되·돼 / 안·않 / 든·던 / 발음·받침 혼동 / 띄어쓰기 / 비슷한 낱말 혼동 / 합성어·표기 규칙 (비우면 자동)', '되·돼'],
+    ['정답낱말', '바른 낱말 (필수)', '며칠'],
+    ['오답낱말', '틀린 낱말 (필수)', '몇일'],
+    ['예문', '문제 문장. 빈칸 자리에 밑줄 4개 ____ (필수)', '할머니 댁에 ____ 동안 머물렀어요.'],
+    ['추가예문', '같은 낱말로 더 낼 다른 예문들. | 또는 줄바꿈으로 구분하고 각각 ____ 를 꼭 넣어요 (선택 · 최대 10개)', '방학 때 시골에 ____ 동안 있었어요. | 약을 먹고 ____ 만에 나았어요.'],
+    ['보기', '쉼표로 구분한 2~6개 (선택. 비우면 정답·오답 2개로 자동)', '며칠, 몇일, 몇칠'],
+    ['해설', '정답 풀이 (필수)', "'몇일'은 틀린 말이에요. 날짜를 셀 때는 '며칠'이라고 써요."],
+    ['기억팁', '짧은 암기 팁 (선택)', "언제나 '며칠'!"],
+    ['출처', '기본 / 추가 (참고용 — 가져올 때는 무시)', '기본'],
+    ['수정여부', '비워 두세요 (참고용 — 가져올 때는 무시)', '']
+  ];
+  return buildXlsxBytes([
+    { name: '문항', rows: [ITEM_EXPORT_HEADERS.slice()], widths: [10,6,8,14,14,14,44,44,24,44,30,8,10], freezeHeader: true, boldHeader: true, wrapText: true },
+    { name: '작성안내', rows: guide, widths: [12,70,40], freezeHeader: true, boldHeader: true, wrapText: true }
+  ]);
+}
+function downloadBytes(name, bytes, mime) {
+  try {
+    var blob = new Blob([bytes], { type: mime || 'application/octet-stream' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = name; a.style.display = 'none';
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { try { if (a.parentNode) a.parentNode.removeChild(a); URL.revokeObjectURL(url); } catch (e) {} }, 1500);
+    return true;
+  } catch (e) {
+    toast('파일을 만들지 못했어요: ' + (e && e.message ? e.message : e), 2600);
+    return false;
+  }
+}
+function exportStamp() { var d = new Date(); return d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate()); }
+function downloadItemsXlsx(items) { return downloadBytes('우리말맞춤법_문항_' + exportStamp() + '.xlsx', itemsToXlsxBytes(items), XLSX_MIME); }
+function downloadItemsCsv(items) { return downloadBytes('우리말맞춤법_문항_' + exportStamp() + '.csv', itemsToCsvBytes(items), 'text/csv;charset=utf-8'); }
+function downloadTemplateXlsx() { return downloadBytes('우리말맞춤법_문항_양식.xlsx', templateXlsxBytes(), XLSX_MIME); }
+
+/* ── 가져오기 엔진: 헤더 자동 매핑 · 검증 · 미리보기 레코드 ── */
+function importNormHeader(s) { return String(s == null ? '' : s).toLowerCase().replace(/\s+/g, '').replace(/[·•\/()\-_.:\[\]]/g, ''); }
+function importFieldOfHeader(h) {
+  var s = importNormHeader(h);
+  if (!s) return '';
+  if (s === 'id' || s === '아이디' || s === '문항id' || s === '문항아이디' || s === '번호' || s === '코드' || s === '문항번호') return 'id';
+  if (s === '학년' || s === 'grade') return 'grade';
+  if (s === '난이도' || s === 'difficulty' || s === '수준') return 'difficulty';
+  if (s === '맞춤법유형' || s === '유형' || s === '맞춤법' || s === '영역' || s === 'spellarea' || s === 'area' || s === '유형명') return 'spellArea';
+  if (s === '정답낱말' || s === '정답' || s === '정답단어' || s === 'correct' || s === '바른말') return 'correct';
+  if (s === '오답낱말' || s === '오답' || s === '오답단어' || s === 'wrong' || s === '틀린말') return 'wrong';
+  if (s === '예문' || s === '문장' || s === '문제' || s === '문제문장' || s === 'sentence') return 'sentence';
+  if (s === '추가예문' || s === '추가예문목록' || s === '예문추가' || s === '추가문장' || s === 'extrasentences' || s === 'extrasentence') return 'extraSentences';
+  if (s === '보기' || s === '선택지' || s === 'choices' || s === 'choice') return 'choices';
+  if (s === '해설' || s === '설명' || s === 'explanation') return 'explanation';
+  if (s === '기억팁' || s === '팁' || s === '암기팁' || s === 'tip') return 'tip';
+  if (s === '출처' || s === 'source') return 'source';
+  if (s === '수정여부' || s === '수정' || s === '상태' || s === 'edited') return 'edited';
+  return '';
+}
+function detectImportHeader(row) {
+  var map = {}, n = 0;
+  (row || []).forEach(function (cell, i) {
+    var f = importFieldOfHeader(cell);
+    if (f && map[f] === undefined) { map[f] = i; n++; }
+  });
+  if (n >= 3 && (map.correct !== undefined || map.sentence !== undefined)) return map;
+  return null;
+}
+var IMPORT_STD_FIELDS = ['id', 'grade', 'difficulty', 'spellArea', 'correct', 'wrong', 'sentence', 'extraSentences', 'choices', 'explanation', 'tip', 'source', 'edited'];
+var IMPORT_NOID_FIELDS = ['grade', 'difficulty', 'spellArea', 'correct', 'wrong', 'sentence', 'extraSentences', 'choices', 'explanation', 'tip', 'source', 'edited'];
+function gradeToken(v) {
+  var s = norm(v).replace(/학년$/, '');
+  if (/^[1-6]$/.test(s)) return Number(s);
+  return 0;
+}
+function mapDifficultyCell(v) {
+  var s = String(v == null ? '' : v).toLowerCase().replace(/\s+/g, '');
+  if (!s) return '';
+  if (s === 'easy' || s.indexOf('쉬움') === 0 || s.indexOf('쉬') === 0) return 'easy';
+  if (s === 'normal' || s.indexOf('보통') === 0 || s === '중') return 'normal';
+  if (s === 'hard' || s.indexOf('어려움') === 0 || s.indexOf('어려') === 0 || s.indexOf('도전') === 0 || s === '상') return 'hard';
+  return '';
+}
+function mapAreaCell(v) {
+  var s = String(v == null ? '' : v).toLowerCase().replace(/\s+/g, '').replace(/[·•.\-_\/]/g, '');
+  if (!s) return '';
+  if (s === 'dwe' || s === '되돼') return 'dwe';
+  if (s === 'an' || s === '안않') return 'an';
+  if (s === 'deun' || s === '든던') return 'deun';
+  if (s === 'sound' || s.indexOf('발음') === 0) return 'sound';
+  if (s === 'space' || s.indexOf('띄어쓰기') === 0) return 'space';
+  if (s === 'confuse' || s.indexOf('비슷한') === 0) return 'confuse';
+  if (s === 'rule' || s.indexOf('합성어') === 0 || s.indexOf('표기규칙') === 0) return 'rule';
+  return '';
+}
+function sameAsItem(it, c) {
+  if (!it || !c) return false;
+  if (Number(it.grade) !== Number(c.grade)) return false;
+  if (it.difficulty !== c.difficulty) return false;
+  if (it.spellArea !== c.spellArea) return false;
+  if (norm(it.correct) !== norm(c.correct)) return false;
+  if (norm(it.wrong) !== norm(c.wrong)) return false;
+  if (norm(it.sentence) !== norm(c.sentence)) return false;
+  if (norm(it.explanation) !== norm(c.explanation)) return false;
+  if (norm(it.tip) !== norm(c.tip)) return false;
+  var a = Array.isArray(it.choices) ? it.choices.map(norm) : [];
+  var b = Array.isArray(c.choices) ? c.choices.map(norm) : [];
+  if (a.length !== b.length) return false;
+  for (var i = 0; i < a.length; i++) if (a[i] !== b[i]) return false;
+  var ea = Array.isArray(it.extraSentences) ? it.extraSentences.map(norm) : [];
+  var eb = Array.isArray(c.extraSentences) ? c.extraSentences.map(norm) : [];
+  if (ea.length !== eb.length) return false;
+  for (var j = 0; j < ea.length; j++) if (ea[j] !== eb[j]) return false;
+  return true;
+}
+function nextCustomId(seen) {
+  for (var i = 1; i < 1000; i++) {
+    var id = 'custom-' + (i < 10 ? '0' : '') + i;
+    if (!byId.has(id) && !(seen && seen[id])) return id;
+  }
+  return 'custom-' + Date.now();
+}
+function buildImportRecords(rows) {
+  var rr = [], i;
+  for (i = 0; i < (rows || []).length; i++) {
+    var r = rows[i] || [];
+    var any = false;
+    for (var j = 0; j < r.length; j++) { if (norm(r[j]) !== '') { any = true; break; } }
+    if (any) rr.push({ cells: r, line: i + 1 });
+  }
+  if (!rr.length) return { records: [], error: '가져올 내용이 비어 있어요.' };
+  var headerMap = detectImportHeader(rr[0].cells);
+  var hasHeader = !!headerMap;
+  var dataRows = hasHeader ? rr.slice(1) : rr;
+  if (!hasHeader) {
+    var firstCell = rr[0].cells[0];
+    var isNoId = gradeToken(firstCell) && !gradeToken(rr[0].cells[1]);
+    var fields = isNoId ? IMPORT_NOID_FIELDS : IMPORT_STD_FIELDS;
+    headerMap = {};
+    fields.forEach(function (f, k) { headerMap[f] = k; });
+  } else {
+    var req = [['grade', '학년'], ['correct', '정답낱말'], ['wrong', '오답낱말'], ['sentence', '예문'], ['explanation', '해설']];
+    var missing = [];
+    req.forEach(function (p) { if (headerMap[p[0]] === undefined) missing.push(p[1]); });
+    if (missing.length) return { records: [], error: '머리글에 꼭 있어야 할 열이 없어요: ' + missing.join(', '), hasHeader: true };
+  }
+  if (!dataRows.length) return { records: [], error: '머리글만 있고 문항 줄이 없어요.', hasHeader: hasHeader };
+  var records = [], seen = {};
+  dataRows.forEach(function (entry) {
+    var cells = entry.cells;
+    function cellOf(f) { var k = headerMap[f]; if (k === undefined) return ''; return cells[k] == null ? '' : String(cells[k]); }
+    var providedId = norm(cellOf('id'));
+    var gradeRaw = norm(cellOf('grade'));
+    var gradeNum = gradeToken(gradeRaw);
+    var diffRaw = norm(cellOf('difficulty')), areaRaw = norm(cellOf('spellArea'));
+    var diff = mapDifficultyCell(diffRaw);
+    if (!diff && !diffRaw && gradeNum) diff = gradeNum <= 2 ? 'easy' : (gradeNum <= 4 ? 'normal' : 'hard');
+    var correctRaw = norm(cellOf('correct')), wrongRaw = norm(cellOf('wrong'));
+    var area = mapAreaCell(areaRaw);
+    if (!area && !areaRaw) area = spellAreaOf({ id: providedId, correct: correctRaw, wrong: wrongRaw });
+    /* v10: 머리글에 '추가예문' 열이 아예 없는 시트(양식 밖에서 만든 표)면, 수정할 때 기존 추가 예문을 지우지 않고 그대로 둬요 */
+    var extraCell = cellOf('extraSentences');
+    if (headerMap.extraSentences === undefined && providedId) {
+      var tgt0 = byId.get(providedId);
+      if (tgt0 && Array.isArray(tgt0.extraSentences)) extraCell = tgt0.extraSentences.slice();
+    }
+    var data = {
+      grade: gradeNum || cellOf('grade'), difficulty: diff, spellArea: area,
+      correct: cellOf('correct'), wrong: cellOf('wrong'), sentence: cellOf('sentence'),
+      extraSentences: extraCell, choices: cellOf('choices'),
+      explanation: cellOf('explanation'), tip: cellOf('tip')
+    };
+    var rec = {
+      line: entry.line, rawId: providedId, id: '', kind: 'error', errors: [], data: null,
+      preview: { grade: gradeRaw, correct: correctRaw, wrong: wrongRaw, sentence: norm(cellOf('sentence')) }
+    };
+    var idErr = '';
+    if (providedId) {
+      if (!ITEM_IMPORT_ID_RE.test(providedId)) idErr = 'ID는 영문·숫자·-·_ 로 12자 이내로 써 주세요. (' + providedId + ')';
+      else if (seen[providedId]) idErr = '같은 목록 안에 같은 ID(' + providedId + ')가 두 번 있어요.';
+    }
+    var cleaned = cleanItemOverride(data);
+    if (cleaned.err) rec.errors.push(cleaned.err);
+    if (idErr) rec.errors.push(idErr);
+    if (rec.errors.length) { rec.kind = 'error'; records.push(rec); return; }
+    if (providedId) {
+      seen[providedId] = true;
+      rec.id = providedId;
+      var target = byId.get(providedId);
+      if (target) rec.kind = sameAsItem(target, cleaned) ? 'same' : 'update';
+      else rec.kind = 'add';
+    } else {
+      var nid = nextCustomId(seen);
+      seen[nid] = true;
+      rec.id = nid; rec.kind = 'add';
+    }
+    rec.data = cleaned;
+    records.push(rec);
+  });
+  return { records: records, hasHeader: hasHeader, error: '' };
+}
+function importRecordCounts(recs) {
+  var c = { update: 0, add: 0, same: 0, error: 0 };
+  (recs || []).forEach(function (r) { if (r.kind === 'update') c.update++; else if (r.kind === 'add') c.add++; else if (r.kind === 'same') c.same++; else c.error++; });
+  return c;
+}
+/* 검증 통과한 행을 ITEMS · 저장소에 반영 (기본 문항은 오버라이드, 새 문항은 커스텀 저장소) */
+function applyImportRecords(records) {
+  var stamp = nowIso();
+  var upd = 0, add = 0, changed = false;
+  (records || []).forEach(function (rec) {
+    if (!rec || rec.kind === 'error' || rec.kind === 'same' || !rec.data) return;
+    var o = cleanItemOverride(rec.data);
+    if (o.err) return;
+    o.updatedAt = stamp;
+    if (rec.kind === 'update') {
+      var it = byId.get(rec.id);
+      if (!it) return;
+      if (it.custom) {
+        var ci = findCustomItem(rec.id);
+        if (!ci) return;
+        ci.grade = o.grade; ci.correct = o.correct; ci.wrong = o.wrong; ci.sentence = o.sentence;
+        ci.explanation = o.explanation; ci.tip = o.tip; ci.choices = o.choices;
+        ci.difficulty = o.difficulty; ci.spellArea = o.spellArea; ci.extraSentences = o.extraSentences.slice();
+        ci.updatedAt = stamp;
+        customItems.updatedAt = stamp;
+        applyOverrideFields(it, ci); it.custom = true; it.edited = false; it.updatedAt = stamp;
+      } else {
+        if (!itemOverrides.items) itemOverrides.items = {};
+        itemOverrides.items[rec.id] = o;
+        itemOverrides.updatedAt = stamp;
+        applyItemOverrideToItem(it, o);
+      }
+      upd++; changed = true;
+    } else if (rec.kind === 'add') {
+      var id = rec.id;
+      if (!id || byId.has(id)) return;
+      var c = { id: id, grade: o.grade, correct: o.correct, wrong: o.wrong, sentence: o.sentence,
+        explanation: o.explanation, tip: o.tip, choices: o.choices, difficulty: o.difficulty, spellArea: o.spellArea,
+        extraSentences: o.extraSentences.slice(), createdAt: stamp, updatedAt: stamp };
+      customItems.items.push(c);
+      customItems.updatedAt = stamp;
+      var ni = customItemRuntime(c);
+      ITEMS.push(ni); byId.set(id, ni);
+      add++; changed = true;
+    }
+  });
+  if (changed) {
+    save(LS.itemover, itemOverrides);
+    save(LS.customitems, customItems);
+    rebuildByWordMap();
+    pushItemsToDb();
+  }
+  return { ok: true, updated: upd, added: add, changed: changed };
+}
+
+/* ── 미리보기 HTML (파일 가져오기·붙여넣기 공용) ── */
+function importPreviewHTML(recs) {
+  var c = importRecordCounts(recs);
+  var chips = '<div class="imp-chips">' +
+    '<span class="imp-chip upd">✏️ 수정 <b>' + c.update + '</b></span>' +
+    '<span class="imp-chip add">➕ 신규 추가 <b>' + c.add + '</b></span>' +
+    (c.same ? '<span class="imp-chip">– 변경 없음 <b>' + c.same + '</b></span>' : '') +
+    '<span class="imp-chip err">⚠️ 오류 <b>' + c.error + '</b></span>' +
+    '</div>';
+  if (!recs.length) return chips;
+  var shown = recs.slice(0, 100);
+  var rowsHtml = shown.map(function (r) {
+    var badge = r.kind === 'update' ? '<span class="imp-badge upd">✏️ 수정</span>'
+      : r.kind === 'add' ? '<span class="imp-badge add">➕ 신규 추가</span>'
+      : r.kind === 'same' ? '<span class="imp-badge">– 변경 없음</span>'
+      : '<span class="imp-badge err">⚠️ 오류</span>';
+    var did = r.id || r.rawId || (r.kind === 'add' ? '(자동)' : '—');
+    var p = r.preview || {};
+    return '<tr class="row-' + (r.kind === 'error' ? 'err' : r.kind) + '">' +
+      '<td>' + esc(r.line) + '</td><td>' + badge + '</td>' +
+      '<td>' + esc(did) + '</td>' +
+      '<td>' + esc(p.grade || '') + '</td>' +
+      '<td>' + esc(p.correct || '') + ' <s style="color:#8E2A20">' + esc(p.wrong || '') + '</s></td>' +
+      '<td>' + esc(p.sentence || '') + '</td>' +
+      '<td>' + (r.errors && r.errors.length ? '<div class="imp-reason">' + esc(r.errors.join(' / ')) + '</div>' : '') + '</td>' +
+      '</tr>';
+  }).join('');
+  var more = recs.length > 100 ? '<div class="imp-more">… ' + (recs.length - 100) + '개 더 있어요. (앞의 100개만 보이고, 모두 반영돼요)</div>' : '';
+  return chips + '<div class="imp-table-wrap"><table class="imp-table"><thead><tr><th>행</th><th>결과</th><th>ID</th><th>학년</th><th>정답 / 오답</th><th>예문</th><th>사유</th></tr></thead><tbody>' + rowsHtml + '</tbody></table></div>' + more;
+}
+var bankImportState = null;
+function renderImportPreview() {
+  var st = bankImportState || { records: [], error: '' };
+  var box = $('#importPreview'), btn = $('#importApplyBtn');
+  if (box) {
+    if (st.error) box.innerHTML = '<div class="err-msg" role="alert">' + esc(st.error) + '</div>';
+    else box.innerHTML = importPreviewHTML(st.records || []);
+  }
+  if (btn) {
+    var c = importRecordCounts((st && st.records) || []);
+    var n = c.update + c.add;
+    btn.disabled = !n;
+    btn.textContent = n ? ('✅ ' + n + '건 반영하기') : '반영할 문항이 없어요';
+  }
+}
+function applyBankImportFromModal() {
+  var st = bankImportState;
+  if (!st || !st.records) return;
+  var before = importRecordCounts(st.records);
+  var res = applyImportRecords(st.records);
+  bankImportState = null;
+  closeModal();
+  if (teacherSub === 'bank') { renderBankFilters(); renderBankList(); updateItemCloudState(); }
+  if (teacherSub === 'leveltest') renderLevelTestTeacher();
+  if (!res.changed) { toast('반영할 문항이 없어요.' + (before.error ? ' (오류 ' + before.error + '건)' : ''), 2200); return; }
+  toast('문항 반영 완료 — ✏️ 수정 ' + res.updated + '개 · ➕ 추가 ' + res.added + '개' + (before.error ? ' · ⚠️ 오류 ' + before.error + '개 건너뜀' : ''), 3000);
+}
+
+/* ── 모달: 엑셀 내보내기 ── */
+function bankHasActiveFilter() {
+  return !!(norm(bankQuery) || bankType !== 'all' || bankGrade !== 'all' || bankDiff !== 'all' || bankArea !== 'all' || bankWrong !== 'all' || bankLt !== 'all' || bankCommon !== 'all');
+}
+function openItemExportModal() {
+  var total = ITEMS.length;
+  var filt = filteredBankItems();
+  var hasFilter = bankHasActiveFilter();
+  var radio = function (name, val, checked, label) {
+    return '<label class="imp-radio"><input type="radio" name="' + name + '" value="' + val + '"' + (checked ? ' checked' : '') + '><span>' + label + '</span></label>';
+  };
+  openModal(modalHead('📤 문항 엑셀 내보내기') +
+    '<div class="modal-body import-body">' +
+      '<p class="imp-help">지금 있는 문항을 엑셀 파일(.xlsx)로 내려받아요. 엑셀·구글 시트·넘버스에서 바로 열어 고친 뒤 <b>📥 엑셀·CSV 가져오기</b>로 다시 넣을 수 있어요.</p>' +
+      '<div class="imp-radio-group">' +
+        radio('expScope', 'filtered', hasFilter, '현재 검색·필터 결과 <b>' + filt.length + '건</b>') +
+        radio('expScope', 'all', !hasFilter, '전체 문항 <b>' + total + '건</b>') +
+      '</div>' +
+      '<div class="imp-radio-group">' +
+        radio('expFmt', 'xlsx', true, '엑셀 파일 <b>.xlsx</b> (추천 — 한글 깨짐 없음)') +
+        radio('expFmt', 'csv', false, 'CSV 파일 <b>.csv</b> (UTF-8)') +
+      '</div>' +
+      '<div class="imp-help">열 순서: ' + esc(ITEM_EXPORT_HEADERS.join(', ')) + '</div>' +
+      '<div class="modal-actions">' +
+        '<button class="btn ghost" type="button" data-act="close">닫기</button>' +
+        '<button class="btn primary" type="button" id="expGoBtn">⬇ 내려받기</button>' +
+      '</div>' +
+    '</div>', 'import-layer');
+  var go = $('#expGoBtn');
+  if (go) go.onclick = function () {
+    var scopeEl = document.querySelector('input[name="expScope"]:checked');
+    var fmtEl = document.querySelector('input[name="expFmt"]:checked');
+    var scope = scopeEl ? scopeEl.value : 'all';
+    var fmt = fmtEl ? fmtEl.value : 'xlsx';
+    var items = scope === 'filtered' ? filteredBankItems() : ITEMS.slice();
+    if (!items.length) { toast('내보낼 문항이 없어요.', 1800); return; }
+    var ok = fmt === 'csv' ? downloadItemsCsv(items) : downloadItemsXlsx(items);
+    if (ok) { closeModal(); toast('문항 ' + items.length + '건을 ' + (fmt === 'csv' ? 'CSV' : '엑셀') + ' 파일로 내려받았어요.', 2400); }
+  };
+}
+
+/* ── 모달: 파일 가져오기 미리보기 ── */
+function openImportPreviewModal(sourceLabel, parsed) {
+  bankImportState = parsed || { records: [], error: '' };
+  openModal(modalHead('📥 엑셀 · CSV 파일 가져오기') +
+    '<div class="modal-body import-body">' +
+      '<div class="imp-source">📄 ' + esc(sourceLabel) + '</div>' +
+      '<div class="imp-help">아래 미리보기를 확인하고 <b>반영하기</b>를 누르면 문항 관리에 적용돼요. <b>⚠️ 오류</b> 줄은 건너뛰고 정상인 줄만 반영해요.</div>' +
+      '<div id="importPreview" class="import-preview"></div>' +
+      '<div class="modal-actions">' +
+        '<button class="btn ghost" type="button" data-act="close">닫기</button>' +
+        '<button class="btn primary" type="button" id="importApplyBtn" disabled>반영하기</button>' +
+      '</div>' +
+    '</div>', 'import-layer');
+  var btn = $('#importApplyBtn');
+  if (btn) btn.onclick = applyBankImportFromModal;
+  renderImportPreview();
+}
+function pasteSampleText() {
+  return [ITEM_EXPORT_HEADERS.join('\t'),
+    ['', '2', '쉬움', '발음·받침 혼동', '베개', '배개', '잘 때는 ____를 베고 자요.', '', '베개, 배개, 배게', "'베개'가 바른 말이에요. '배개'는 틀려요.", "잘 때 쓰는 건 '베개'!", '', ''].join('\t')
+  ].join('\n');
+}
+function openBankPasteModal() {
+  bankImportState = null;
+  openModal(modalHead('📋 붙여넣기로 문항 넣기') +
+    '<div class="modal-body import-body">' +
+      '<p class="imp-help">엑셀이나 구글 시트에서 문항 표를 복사(Ctrl+C)해 아래 칸에 붙여넣으세요. 첫 줄에 머리글(<code>id</code>, <code>학년</code>, <code>정답낱말</code> …)이 있으면 자동으로 맞춰 읽고, 머리글이 없으면 내보내기와 같은 열 순서로 읽어요. <b>id</b>가 있으면 그 문항을 수정하고, 비어 있으면 새 문항으로 추가해요.</p>' +
+      '<textarea id="pasteArea" class="paste-area" rows="7" spellcheck="false" aria-label="붙여넣을 문항 표" placeholder="id\t학년\t난이도\t맞춤법유형\t정답낱말\t오답낱말\t예문\t추가예문\t보기\t해설\t기억팁"></textarea>' +
+      '<div class="paste-row">' +
+        '<button class="btn teal" type="button" id="pastePreviewBtn">👀 미리보기</button>' +
+        '<button class="btn ghost" type="button" id="pasteSampleBtn">예시 채우기</button>' +
+      '</div>' +
+      '<div id="importPreview" class="import-preview"><div class="imp-help">아직 미리보기 전이에요. 붙여넣고 <b>👀 미리보기</b>를 눌러 주세요.</div></div>' +
+      '<div class="modal-actions">' +
+        '<button class="btn ghost" type="button" data-act="close">닫기</button>' +
+        '<button class="btn primary" type="button" id="importApplyBtn" disabled>반영하기</button>' +
+      '</div>' +
+    '</div>', 'import-layer');
+  var pb = $('#pastePreviewBtn'); if (pb) pb.onclick = runPastePreview;
+  var sb = $('#pasteSampleBtn'); if (sb) sb.onclick = function () { var a = $('#pasteArea'); if (a) a.value = pasteSampleText(); runPastePreview(); };
+  var btn = $('#importApplyBtn'); if (btn) btn.onclick = applyBankImportFromModal;
+}
+function runPastePreview() {
+  var a = $('#pasteArea'); if (!a) return;
+  var text = String(a.value || '');
+  if (!norm(text)) { toast('붙여넣은 내용이 비어 있어요.', 1800); return; }
+  try {
+    var parsed = parseDelimitedText(text);
+    bankImportState = buildImportRecords(parsed.rows);
+  } catch (e) {
+    bankImportState = { records: [], error: '붙여넣은 내용을 읽지 못했어요: ' + (e && e.message ? e.message : e) };
+  }
+  renderImportPreview();
+}
+/* ── 파일 가져오기 (.xlsx / .csv / .tsv) ── */
+function handleBankImportFile(file) {
+  if (!file) return;
+  var name = String(file.name || '문항 파일');
+  var ext = (name.split('.').pop() || '').toLowerCase();
+  var finish = function (bytes) {
+    try {
+      var rows;
+      if (ext === 'xlsx' || (bytes.length > 1 && bytes[0] === 0x50 && bytes[1] === 0x4B)) rows = xlsxBytesToRows(bytes);
+      else rows = parseDelimitedText(decodeTextBytes(bytes)).rows;
+      openImportPreviewModal(name, buildImportRecords(rows));
+    } catch (e) {
+      openImportPreviewModal(name, { records: [], error: '파일을 읽지 못했어요: ' + (e && e.message ? e.message : e) + ' — 엑셀(.xlsx)이나 UTF-8 CSV 파일인지 확인해 주세요.' });
+    }
+  };
+  try {
+    if (file && typeof file.arrayBuffer === 'function') {
+      file.arrayBuffer().then(function (buf) { finish(new Uint8Array(buf)); }).catch(function (e) {
+        openImportPreviewModal(name, { records: [], error: '파일을 읽지 못했어요: ' + (e && e.message ? e.message : e) });
+      });
+    } else if (typeof FileReader !== 'undefined') {
+      var fr = new FileReader();
+      fr.onload = function () { finish(new Uint8Array(fr.result)); };
+      fr.onerror = function () { openImportPreviewModal(name, { records: [], error: '파일을 읽지 못했어요.' }); };
+      fr.readAsArrayBuffer(file);
+    }
+  } catch (e) {
+    openImportPreviewModal(name, { records: [], error: '파일을 읽지 못했어요: ' + (e && e.message ? e.message : e) });
+  }
+}
 
 /* ── 실력테스트 교사 구성 세트 (localStorage: sj_spell_level_test_custom_v1) ── */
 if (levelTestCustom) {
@@ -7920,7 +9127,7 @@ function filteredBankItems() {
   var wc = bankWrongCounts();
   return ITEMS.filter(function (it) {
     if (q) {
-      var hay = [it.id, it.correct, it.wrong, it.sentence, it.explanation, it.tip, it.commonReason || ''].join(' ').toLowerCase();
+      var hay = [it.id, it.correct, it.wrong, it.sentence, (it.extraSentences || []).join(' '), it.explanation, it.tip, it.commonReason || ''].join(' ').toLowerCase();
       if (hay.indexOf(q) === -1) return false;
     }
     if (bankGrade !== 'all' && Number(it.grade) !== Number(bankGrade)) return false;
@@ -8058,10 +9265,12 @@ function bankCardHTML(it, wrongCount) {
       '<span class="pill bc-diff ' + it.difficulty + '">난이도 ' + esc(DIFF_LABEL[it.difficulty]) + '</span>' +
       '<span class="pill bc-area">' + esc(SPELL_AREA_LABEL[it.spellArea]) + '</span>' +
       (it.edited ? '<span class="bc-edit-badge">✏️ 수정됨</span>' : '') +
+      (it.custom ? '<span class="bc-custom-badge">➕ 추가한 문항</span>' : '') +
       (it.koreanCommonError ? '<span class="bc-common-badge">🇰🇷 한국인 단골 오답 · ' + esc(it.commonReason) + '</span>' : '') +
     '</div>' +
     '<div class="bc-pair"><b class="ok">' + esc(it.correct) + '</b><span class="vs">✓</span><s class="bad">' + esc(it.wrong) + '</s></div>' +
     '<div class="bc-sentence">' + sentenceMarkedHTML(it.sentence, it.correct) + '</div>' +
+    ((Array.isArray(it.extraSentences) && it.extraSentences.length) ? '<div class="bc-extra"><b>➕ 추가 예문 ' + it.extraSentences.length + '개</b> · ' + it.extraSentences.map(function (x) { return esc(x); }).join(' / ') + '</div>' : '') +
     '<div class="bc-expl">' + esc(it.explanation) + '</div>' +
     '<div class="bc-tip">💡 기억 팁: ' + esc(it.tip) + '</div>' +
     '<div class="bc-meta">' +
@@ -8073,6 +9282,7 @@ function bankCardHTML(it, wrongCount) {
     '</div>' +
     '<div class="bc-actions">' +
       '<button type="button" class="btn small ghost" data-bank-edit="' + esc(it.id) + '">✏️ 수정</button>' +
+      (it.custom ? '<button type="button" class="btn small ghost" data-bank-delete="' + esc(it.id) + '">🗑️ 삭제</button>' : '') +
       (it.edited ? '<button type="button" class="btn small ghost" data-bank-restore="' + esc(it.id) + '">↺ 원본 복원</button>' : '') +
       '<button type="button" class="btn small ' + (inLt ? 'ghost' : 'teal') + '" data-bank-lt="' + esc(it.id) + '">' + (inLt ? '− 실력테스트에서 빼기' : '＋ 실력테스트로 보내기') + '</button>' +
     '</div>' +
