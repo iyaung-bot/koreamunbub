@@ -312,8 +312,11 @@ input.err{border-color:var(--lose);box-shadow:0 0 0 3px rgba(178,58,46,.14)}
 .pin-card{width:100%;max-width:420px;display:flex;flex-direction:column;gap:12px;text-align:center;align-items:center}
 .pin-card img{width:96px;height:96px;border-radius:22px;object-fit:cover;background:#F9F5EC}
 .pin-card h2{font-family:var(--ff-title);font-weight:400;font-size:24px;color:var(--burgundy)}
-.pin-card form{display:flex;gap:8px;width:100%}
-.pin-card input{text-align:center;font-size:24px;letter-spacing:.3em;font-family:var(--ff-title);font-weight:900}
+.pin-card form{display:flex;flex-direction:column;gap:10px;width:100%}
+.pin-card form .pin-field{display:flex;flex-direction:column;gap:4px;text-align:left}
+.pin-card form .pin-field span{font-size:12px;font-weight:800;color:var(--quiet);padding-left:2px}
+.pin-card input#teacherIdInput{text-align:center;font-size:17px;letter-spacing:.04em;font-family:var(--ff-body);font-weight:800}
+.pin-card input#pinInput{text-align:center;font-size:24px;letter-spacing:.3em;font-family:var(--ff-title);font-weight:900}
 .shake{animation:shake .32s}
 @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
 .teacher-subnav{margin-top:2px;overflow-x:auto}
@@ -1561,13 +1564,18 @@ input.err{border-color:var(--lose);box-shadow:0 0 0 3px rgba(178,58,46,.14)}
           <div class="card pin-card">
             <img id="lockSejongImg" alt="세종대왕">
             <h2>👩‍🏫 교사용 대시보드</h2>
-            <p class="muted">선생님만 볼 수 있도록 PIN을 넣어 주세요.</p>
+            <p class="muted">선생님만 볼 수 있도록 <b>교사용 아이디</b>와 <b>PIN</b>을 모두 넣어 주세요.</p>
             <form id="pinForm" autocomplete="off">
-              <input id="pinInput" type="password" inputmode="numeric" maxlength="4" placeholder="PIN 4자리" aria-label="교사 PIN">
-              <button class="btn primary" type="submit">열기</button>
+              <label class="pin-field"><span>교사용 아이디</span>
+                <input id="teacherIdInput" type="text" maxlength="24" placeholder="교사용 아이디" autocomplete="username" autocapitalize="none" spellcheck="false" aria-label="교사용 아이디">
+              </label>
+              <label class="pin-field"><span>교사 PIN (숫자 4자리)</span>
+                <input id="pinInput" type="password" inputmode="numeric" maxlength="4" placeholder="PIN 4자리" autocomplete="current-password" aria-label="교사 PIN">
+              </label>
+              <button class="btn primary" type="submit">교사 로그인</button>
             </form>
             <div id="pinErr" class="err-msg" role="alert"></div>
-            <p class="muted">PIN은 학생 기기로 내려가지 않아요. 선생님만 아는 PIN을 넣어 주세요.</p>
+            <p class="muted">학생으로 로그인하면 교사용 탭은 보이지 않고, 교사용 아이디와 PIN을 모두 맞춰야만 열려요.</p>
           </div>
         </div>
 
@@ -1776,6 +1784,14 @@ input.err{border-color:var(--lose);box-shadow:0 0 0 3px rgba(178,58,46,.14)}
               <div id="classCodeStatus" class="muted"></div>
             </div>
             <div class="card settings-card">
+              <h3>🆔 교사용 아이디 바꾸기</h3>
+              <p class="muted">교사용 대시보드에 들어갈 때 PIN과 함께 입력하는 전용 아이디예요(영문·숫자·<code>.</code>·<code>_</code>·<code>-</code>, 3~24자). 아이디도 해시로만 저장돼요.</p>
+              <div class="inline-row">
+                <input id="teacherIdNew" type="text" maxlength="24" placeholder="새 교사용 아이디" autocapitalize="none" spellcheck="false" aria-label="새 교사용 아이디">
+                <button class="btn teal" id="btnChangeTeacherId" type="button">아이디 바꾸기</button>
+              </div>
+            </div>
+            <div class="card settings-card">
               <h3>🔐 교사 PIN 바꾸기</h3>
               <p class="muted">PIN은 해시(암호화)로만 저장되고 학생 기기에는 내려가지 않아요. 처음 로그인한 뒤 꼭 바꿔 주세요.</p>
               <div class="inline-row">
@@ -1828,7 +1844,7 @@ input.err{border-color:var(--lose);box-shadow:0 0 0 3px rgba(178,58,46,.14)}
       <button type="button" data-tab="quiz"><span class="tbi">🎯</span><span class="tbl">퀴즈</span></button>
       <button type="button" data-tab="book"><span class="tbi">📖</span><span class="tbl">오답 단어장</span></button>
       <button type="button" data-open-exam="exam"><span class="tbi">🏫</span><span class="tbl tbl-short">과거 시험</span><span class="tbl tbl-full">우리말 과거 시험</span></button>
-      <button type="button" data-tab="teacher"><span class="tbi">👩‍🏫</span><span class="tbl">교사</span></button>
+      <button type="button" data-tab="teacher" id="tabBtnTeacher" hidden><span class="tbi">👩‍🏫</span><span class="tbl">교사</span></button>
     </nav>
   </div>
 </div>
@@ -1994,6 +2010,15 @@ function hashPin(pin) {
 }
 var _defaultPinHash = '';
 function defaultPinHash() { if (!_defaultPinHash) _defaultPinHash = hashPin('1234'); return _defaultPinHash; }
+const DEFAULT_TEACHER_ID = 'teacher';
+function normTeacherId(v) { return String(v == null ? '' : v).trim().toLowerCase().replace(/[^a-z0-9._-]/g, '').slice(0, 24); }
+function hashTeacherId(id) {
+  var h = sha256Hex('sj_spell_tid_v1:' + normTeacherId(id));
+  for (var i = 1; i < PIN_ROUNDS; i++) h = sha256Hex(h + ':sj_spell_tid_v1');
+  return h;
+}
+var _defaultTeacherIdHash = '';
+function defaultTeacherIdHash() { if (!_defaultTeacherIdHash) _defaultTeacherIdHash = hashTeacherId(DEFAULT_TEACHER_ID); return _defaultTeacherIdHash; }
 function randFn(seed) {
   var t = seed >>> 0;
   return function () {
@@ -2043,6 +2068,9 @@ settings = Object.assign({ sound: true, firebaseUrl: DEFAULT_FB_URL, classCode: 
 if (settings.pin) { if (!settings.pinHash) settings.pinHash = hashPin(normPin(settings.pin)); }
 delete settings.pin;
 if (typeof settings.pinHash !== 'string' || !/^[0-9a-f]{64}$/.test(settings.pinHash)) settings.pinHash = '';
+if (settings.teacherId) { if (!settings.teacherIdHash) settings.teacherIdHash = hashTeacherId(settings.teacherId); }
+delete settings.teacherId;
+if (typeof settings.teacherIdHash !== 'string' || !/^[0-9a-f]{64}$/.test(settings.teacherIdHash)) settings.teacherIdHash = '';
 settings.allowRetake = settings.allowRetake !== false;
 if (!String(settings.firebaseUrl || '').trim()) settings.firebaseUrl = DEFAULT_FB_URL;
 if (normClassCode(settings.classCode).length !== 4) settings.classCode = DEFAULT_CLASS;
@@ -3364,7 +3392,15 @@ function applyStudentGradeFilter(st) {
   learnGrade = (g >= 1 && g <= 6) ? String(g) : 'all';
   learnLimit = 20;
 }
+function syncTeacherTabVisibility() {
+  var btn = $('#tabBtnTeacher');
+  if (btn) btn.hidden = !teacherUnlocked;
+}
 function enterApp(st, tab) {
+  /* 학생으로 로그인하면 공용 기기에서도 교사 모드를 항상 잠그고 교사 탭을 숨겨요 */
+  teacherUnlocked = false;
+  try { sessionStorage.removeItem(SESSION_TEACHER); } catch (e) {}
+  syncTeacherTabVisibility();
   setCurrent(st);
   quizGrades = null; writeGrades = null;
   applyStudentGradeFilter(st);
@@ -3392,6 +3428,7 @@ function enterApp(st, tab) {
   });
 }
 function showShell(tab) {
+  syncTeacherTabVisibility();
   $('#screenStart').hidden = true;
   $('#shell').hidden = false;
   renderHeader();
@@ -3401,6 +3438,11 @@ function showShell(tab) {
 /* ═══════════════ 탭 전환 ═══════════════ */
 function goTab(tab, force) {
   if (tab === 'write') tab = 'quiz';
+  if (tab === 'teacher' && !teacherUnlocked && !force) {
+    toast('교사용 대시보드는 첫 화면의 ‘교사용 대시보드 입장’에서 아이디와 PIN으로 열어 주세요.');
+    return;
+  }
+  syncTeacherTabVisibility();
   if (!force && !current && tab !== 'teacher') { toast('이름과 학년을 먼저 입력해 주세요'); showStart(); return; }
   curTab = tab;
   if (tab === 'exam' && !force && !current) { toast('이름과 학년을 먼저 입력해 주세요'); showStart(); return; }
@@ -4630,6 +4672,7 @@ async function putSettingToDb(field) {
   if (!fbBase()) return { ok: false, skipped: true };
   var val;
   if (field === 'pinHash') val = String(settings.pinHash || '');
+  else if (field === 'teacherIdHash') val = String(settings.teacherIdHash || '');
   else if (field === 'allowRetake') val = !!settings.allowRetake;
   else val = normClassCode(settings.classCode);
   var r = await fbWrite('c_settings/' + field, 'PUT', val, { kind: 'settings' });
@@ -4696,6 +4739,25 @@ async function verifyTeacherPin(pin) {
   }
   if (localHash && localHash !== h) return false;
   return h === defaultPinHash();
+}
+async function verifyTeacherId(idRaw) {
+  var id = normTeacherId(idRaw);
+  if (id.length < 3) return false;
+  var h = hashTeacherId(id);
+  var localHash = (typeof settings.teacherIdHash === 'string' && /^[0-9a-f]{64}$/.test(settings.teacherIdHash)) ? settings.teacherIdHash : '';
+  if (localHash && localHash === h) { if (settings.teacherId) { delete settings.teacherId; save(LS.settings, settings); } return true; }
+  if (fbBase()) {
+    var r = await fbReq('c_settings', 'GET');
+    if (r && r.ok && r.data && typeof r.data === 'object') {
+      var dbHash = (typeof r.data.teacherIdHash === 'string' && /^[0-9a-f]{64}$/.test(r.data.teacherIdHash)) ? r.data.teacherIdHash : '';
+      if (dbHash) {
+        if (dbHash === h) { settings.teacherIdHash = dbHash; delete settings.teacherId; save(LS.settings, settings); return true; }
+        return false;
+      }
+    }
+  }
+  if (localHash && localHash !== h) return false;
+  return h === defaultTeacherIdHash();
 }
 function usedExamCodes() {
   var used = {};
@@ -4936,10 +4998,12 @@ function launchClassExam(exam, student) {
 
 /* ═══════════════ 교사: 잠금 · 탭 ═══════════════ */
 function renderTeacherGate() {
+  syncTeacherTabVisibility();
   $('#teacherLock').hidden = teacherUnlocked;
   $('#teacherPanel').hidden = !teacherUnlocked;
   if (!teacherUnlocked) {
     syncSettingsFromDb({ force: true });
+    if ($('#teacherIdInput')) $('#teacherIdInput').value = '';
     $('#pinInput').value = '';
     $('#pinErr').textContent = '';
     return;
@@ -7027,30 +7091,35 @@ function bindEvents() {
   });
   $('#btnStartWrite').addEventListener('click', startWrite);
 
-  /* 교사 PIN — P2: 해시로만 비교, 시도 제한, 기본 PIN 안내 없음 */
+  /* 교사용 아이디 + PIN — 둘 다 해시로만 비교, 시도 제한 */
   $('#pinForm').addEventListener('submit', async function (e) {
     e.preventDefault();
+    var tidRaw = $('#teacherIdInput') ? String($('#teacherIdInput').value || '').trim() : '';
+    var tid = normTeacherId(tidRaw);
     var v = String($('#pinInput').value || '').replace(/\D/g, '');
-    if (v.length !== 4) { $('#pinErr').textContent = 'PIN 4자리를 넣어 주세요.'; return; }
+    if (tid.length < 3) { $('#pinErr').textContent = '교사용 아이디(3자 이상)를 넣어 주세요.'; if ($('#teacherIdInput')) $('#teacherIdInput').focus(); return; }
+    if (v.length !== 4) { $('#pinErr').textContent = 'PIN 4자리를 넣어 주세요.'; $('#pinInput').focus(); return; }
     var nowT = Date.now();
     if (pinLockUntil && nowT < pinLockUntil) {
       $('#pinErr').textContent = '시도 횟수가 많아요. ' + Math.ceil((pinLockUntil - nowT) / 1000) + '초 뒤에 다시 시도해 주세요.';
       return;
     }
-    var ok = await verifyTeacherPin(v);
-    if (ok) {
+    var okId = await verifyTeacherId(tid);
+    var okPin = await verifyTeacherPin(v);
+    if (okId && okPin) {
       pinFailCount = 0; pinLockUntil = 0;
       teacherUnlocked = true;
       try { sessionStorage.setItem(SESSION_TEACHER, '1'); } catch (e2) {}
+      syncTeacherTabVisibility();
       $('#pinErr').textContent = '';
       renderTeacherGate();
     } else {
       pinFailCount++;
       if (pinFailCount >= 5) {
         pinFailCount = 0; pinLockUntil = Date.now() + 30000;
-        $('#pinErr').textContent = 'PIN을 5번 잘못 입력했어요. 30초 뒤에 다시 시도해 주세요.';
+        $('#pinErr').textContent = '아이디 또는 PIN을 5번 잘못 입력했어요. 30초 뒤에 다시 시도해 주세요.';
       } else {
-        $('#pinErr').textContent = 'PIN이 맞지 않아요. 다시 확인해 주세요.';
+        $('#pinErr').textContent = '교사용 아이디 또는 PIN이 맞지 않아요. 다시 확인해 주세요.';
       }
       var c = $('.pin-card'); if (c) { c.classList.remove('shake'); void c.offsetWidth; c.classList.add('shake'); }
       $('#pinInput').value = ''; $('#pinInput').focus();
@@ -7060,7 +7129,8 @@ function bindEvents() {
   $('#btnTeacherLock').addEventListener('click', function () {
     teacherUnlocked = false;
     try { sessionStorage.removeItem(SESSION_TEACHER); } catch (e) {}
-    renderTeacherGate();
+    syncTeacherTabVisibility();
+    showStart();
   });
 
   /* 교사 기록 */
@@ -7201,6 +7271,20 @@ function bindEvents() {
     putSettingToDb('classCode').then(function (r) {
       if (r && r.ok) toast('☁ 반 코드 ' + v + '을(를) DB에도 저장했어요. 다른 패드에도 적용돼요.', 2400);
       else if (!(r && r.skipped)) toast('이 기기엔 저장됐지만 DB 규칙(c_settings) 확인이 필요해요', 3200);
+    });
+  });
+  if ($('#btnChangeTeacherId')) $('#btnChangeTeacherId').addEventListener('click', function () {
+    var raw = String($('#teacherIdNew').value || '').trim();
+    var v = normTeacherId(raw);
+    if (v.length < 3 || v !== raw.toLowerCase()) { toast('교사용 아이디는 영문·숫자·._- 로 3~24자로 정해 주세요.'); return; }
+    settings.teacherIdHash = hashTeacherId(v); delete settings.teacherId;
+    save(LS.settings, settings);
+    $('#teacherIdNew').value = '';
+    toast('교사용 아이디를 ' + v + '(으)로 바꿨어요.');
+    markSettingPending('teacherIdHash');
+    putSettingToDb('teacherIdHash').then(function (r) {
+      if (r && r.ok) toast('☁ 교사용 아이디(해시)를 DB에도 저장했어요. 다른 기기에도 적용돼요.', 2400);
+      else if (!(r && r.skipped)) toast('이 기기엔 저장됐어요. (DB 동기화는 규칙에 teacherIdHash 추가가 필요해요)', 3000);
     });
   });
   $('#btnChangePin').addEventListener('click', function () {
@@ -9597,6 +9681,7 @@ function init() {
     }
   } catch (e) {}
   try { if (sessionStorage.getItem(SESSION_TEACHER) === '1') teacherUnlocked = true; } catch (e) {}
+  syncTeacherTabVisibility();
   try { if (ttsSupported()) window.speechSynthesis.getVoices(); } catch (e) {}
 
   /* 순위 실시간 갱신(P7): 8초마다 c_meta 버전만 확인 → 바뀈을 때만 c_students 읽기. 화면이 숨겨지면(document.hidden) 폴링을 쉬어요 */
