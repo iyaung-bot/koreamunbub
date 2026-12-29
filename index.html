@@ -960,6 +960,9 @@ input.err{border-color:var(--lose);box-shadow:0 0 0 3px rgba(178,58,46,.14)}
 .pr-q-choices{display:flex;flex-wrap:wrap;gap:1mm 4mm;margin-top:1mm;font-size:11pt;font-weight:700}
 .pr-choice{white-space:nowrap}
 .pr-q-answerline{margin-top:2.4mm;font-size:9.8pt;font-weight:800;color:#4A443D;display:flex;align-items:flex-end;gap:1.4mm}
+.pr-q-hint{margin-top:1mm;font-size:8.6pt;line-height:1.38;font-weight:700;color:#5A5046;background:#F7F3EC;border:.6pt solid #DED5C7;border-radius:1.4mm;padding:.8mm 1.8mm;word-break:keep-all}
+.pr-q-hint b{font-weight:900;color:#1F1D1A}
+.pr-q-hint-sep{margin:0 1.4mm;color:#9A8F82}
 .pr-answer-line{flex:1;display:inline-block;border-bottom:1pt solid #1F1D1A;height:6.5mm;min-width:36mm}
 .pr-test-foot{margin-top:auto;padding-top:1.6mm;font-size:7.5pt;color:#7A6E62;border-top:.6pt solid #DDD4C7;display:flex;justify-content:space-between}
 /* 🔑 정답 · 해설지 */
@@ -1743,6 +1746,7 @@ input.err{border-color:var(--lose);box-shadow:0 0 0 3px rgba(178,58,46,.14)}
               <div class="print-bulk-row">
                 <button class="btn primary" id="btnPrintAllReports" type="button">📄 우리반 전체 리포트 출력</button>
                 <button class="btn teal" id="btnPrintAllTests" type="button">📝 우리반 전체 테스트지 출력</button>
+                <button class="btn gold" id="btnPrintCommonTest" type="button">🏫 우리반 공통 테스트지 출력</button>
               </div>
             </div>
             <div class="card print-options-card">
@@ -6118,6 +6122,7 @@ function applyBackup(obj) {
 /* ═══════════════ v6: 인쇄용 성장 리포트 · 학생별 맞춤 테스트지 ═══════════════ */
 var DIFFICULTY_LABELS = { easy: '쉬움(1~2학년)', normal: '보통(3~4학년)', hard: '도전(5~6학년)', all: '전체(1~6학년)' };
 var DIFFICULTY_GRADES = { easy: [1, 2], normal: [3, 4], hard: [5, 6], all: [1, 2, 3, 4, 5, 6] };
+var HINT_MODE_LABELS = { both: '초성 + 뜻 힌트', chosung: '초성만', meaning: '뜻 힌트만', none: '힌트 없음' };
 var printPreviewState = null;
 var printOpts = (function () {
   var saved = load(LS.printopts, null);
@@ -6127,6 +6132,7 @@ var printOpts = (function () {
     customCount: clampInt(saved.customCount, 1, 40, 12),
     mode: (saved.mode === 'choice' || saved.mode === 'write' || saved.mode === 'mixed') ? saved.mode : 'mixed',
     difficulty: DIFFICULTY_LABELS[saved.difficulty] ? saved.difficulty : 'easy',
+    hintMode: HINT_MODE_LABELS[saved.hintMode] ? saved.hintMode : 'both',
     sourceTag: saved.sourceTag !== false,
     answers: saved.answers !== false,
     teacherNote: String(saved.teacherNote || '').slice(0, 120)
@@ -6139,6 +6145,7 @@ function copyPrintOpts(o) {
     customCount: clampInt(o.customCount, 1, 40, 12),
     mode: (o.mode === 'choice' || o.mode === 'write' || o.mode === 'mixed') ? o.mode : 'mixed',
     difficulty: DIFFICULTY_LABELS[o.difficulty] ? o.difficulty : 'easy',
+    hintMode: HINT_MODE_LABELS[o.hintMode] ? o.hintMode : 'both',
     sourceTag: o.sourceTag !== false,
     answers: o.answers !== false,
     teacherNote: String(o.teacherNote || '').slice(0, 120),
@@ -6539,6 +6546,91 @@ function buildCustomTestItems(student, opts) {
     return { item: q.item, mode: qm, sourceTag: q.sourceTag, choices: choices, no: i + 1 };
   });
 }
+/* ── 인쇄용 뜻/초성 힌트 (정답·오답 낱말이 노출되지 않도록 마스킹) ── */
+function maskWordInHint(text, it) {
+  var s = String(text || '').trim();
+  if (!s || !it) return s;
+  var toks = [String(it.correct || '').trim(), String(it.wrong || '').trim()].filter(Boolean)
+    .sort(function (a, b) { return b.length - a.length; });
+  toks.forEach(function (tok) {
+    var escRe = tok.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    s = s.replace(new RegExp("'" + escRe + "'", 'g'), '□□');
+    s = s.replace(new RegExp(escRe, 'g'), '□□');
+  });
+  s = s.replace(/\[[^\]]+\]/g, '').replace(/\s+/g, ' ').trim();
+  return s;
+}
+function printMeaningHint(it) {
+  if (!it) return '';
+  if (it.meaning && String(it.meaning).trim()) return maskWordInHint(it.meaning, it);
+  var raw = String(it.explanation || '').trim();
+  if (!raw) return '';
+  var parts = (raw.match(/[^.?!]+[.?!]*/g) || [raw]).map(function (p) { return p.trim(); }).filter(Boolean);
+  var good = parts.filter(function (p) {
+    if (/틀린\s*말|틀려요|맞아요|안\s*돼요|소리\s*나는\s*대로|들려도|들리지만/.test(p)) return false;
+    return true;
+  });
+  var picked = (good.length ? good[0] : (parts[0] || raw));
+  var masked = maskWordInHint(picked, it);
+  if (!masked || /^□□/.test(masked) && masked.replace(/[□\s.,은는이가을를와과도로요예요이에요]/g, '').length < 2) {
+    var alt = good.length > 1 ? maskWordInHint(good[1], it) : maskWordInHint(it.tip || raw, it);
+    if (alt) masked = alt;
+  }
+  return masked.replace(/[.!?]+$/, '').trim();
+}
+function printHintHTML(it, opts) {
+  opts = opts || {};
+  var hm = HINT_MODE_LABELS[opts.hintMode] ? opts.hintMode : 'both';
+  if (hm === 'none' || !it) return '';
+  var chunks = [];
+  if (hm === 'both' || hm === 'chosung') {
+    var ch = choseong(it.correct || '');
+    var len = String(it.correct || '').replace(/\s/g, '').length;
+    if (ch) chunks.push('초성 <b>' + esc(ch) + '</b> (' + len + '글자)');
+  }
+  if (hm === 'both' || hm === 'meaning') {
+    var mn = printMeaningHint(it);
+    if (mn) chunks.push('뜻 힌트: ' + esc(mn));
+  }
+  if (!chunks.length) return '';
+  return '<div class="pr-q-hint">💡 ' + chunks.join('<span class="pr-q-hint-sep">·</span>') + '</div>';
+}
+
+/* ── 우리반 공통 테스트지: 우리반 많이 틀리는 문제 위주 ── */
+function buildClassCommonTestItems(opts) {
+  opts = opts || {};
+  var count = clampInt(opts.count != null ? opts.count : printOptsCount(opts), 1, 40, 15);
+  var modeOpt = (opts.mode === 'choice' || opts.mode === 'write' || opts.mode === 'mixed') ? opts.mode : 'mixed';
+  var diff = DIFFICULTY_LABELS[opts.difficulty] ? opts.difficulty : 'easy';
+  var picked = [], used = {};
+  function add(it, tag) {
+    if (!it || used[it.id] || picked.length >= count) return false;
+    used[it.id] = true;
+    picked.push({ item: it, sourceTag: tag });
+    return true;
+  }
+  /* 1순위 — 우리반 자주 틀리는 문제 (오답 빈도순) */
+  wrongStatsFromRecords().forEach(function (x) {
+    if (picked.length >= count) return;
+    var it = byId.get(x.itemId) || byWord.get(x.correct);
+    if (it) add(it, '우리반 오답');
+  });
+  /* 2순위 — 선택한 난이도(학년대) 랜덤 (반 공통 시드로 모두 같은 문제지) */
+  var grades = DIFFICULTY_GRADES[diff] || DIFFICULTY_GRADES.all;
+  var seed = (opts.seed != null) ? String(opts.seed) : ('class-common|' + clsCode() + '|' + ymdCompact(new Date()));
+  var pool = ITEMS.filter(function (it) { return grades.indexOf(Number(it.grade)) !== -1 && !used[it.id]; });
+  shuffled(pool, seed + '|' + diff).forEach(function (it) { if (picked.length < count) add(it, '난이도 맞춤'); });
+  if (picked.length < count) {
+    shuffled(ITEMS.filter(function (it) { return !used[it.id]; }), seed + '|fallback').forEach(function (it) { if (picked.length < count) add(it, '난이도 맞춤'); });
+  }
+  return picked.map(function (q, i) {
+    var qm = modeOpt === 'write' ? 'write' : (modeOpt === 'choice' ? 'choice' : (i % 2 === 0 ? 'choice' : 'write'));
+    var choices = null;
+    if (qm === 'choice') choices = shuffled(buildOpts(q.item, false), seed + '|opt|' + q.item.id);
+    return { item: q.item, mode: qm, sourceTag: q.sourceTag, choices: choices, no: i + 1 };
+  });
+}
+
 function testQuestionHTML(q, opts) {
   opts = opts || {};
   var it = q.item;
@@ -6551,6 +6643,7 @@ function testQuestionHTML(q, opts) {
       return '<span class="pr-choice">' + (marks[i] || (i + 1) + '.') + ' ' + esc(c) + '</span>';
     }).join('') + '</div>';
   } else {
+    h += printHintHTML(it, opts);
     h += '<div class="pr-q-answerline">정답: <span class="pr-answer-line"></span></div>';
   }
   return h + '</div>';
@@ -6575,9 +6668,34 @@ function testSheetHTML(st, items, opts) {
     '<footer class="pr-test-foot"><span>세종대왕의 우리말 맞춤법 · 빈칸에 알맞은 말을 고르거나 써 보세요.</span><span>' + esc(fmtDateDot(new Date())) + '</span></footer>' +
   '</section>';
 }
+function commonTestSheetHTML(items, opts) {
+  opts = opts || {};
+  var n = items.length;
+  var modeTxt = opts.mode === 'choice' ? '빈칸 고르기' : (opts.mode === 'write' ? '직접 쓰기' : '혼합(빈칸 + 쓰기)');
+  var diffTxt = DIFFICULTY_LABELS[opts.difficulty] || DIFFICULTY_LABELS.easy;
+  var classWrongCnt = items.filter(function (q) { return q.sourceTag === '우리반 오답'; }).length;
+  var body = items.map(function (q) { return testQuestionHTML(q, opts); }).join('');
+  return '<section class="pr-page pr-test" data-test-key="__class__">' +
+    '<header class="pr-test-head">' +
+      '<div class="pr-test-title"><span class="pr-brand-ico" aria-hidden="true">🏫</span><h1>우리말 맞춤법 우리반 공통 테스트지</h1></div>' +
+      '<div class="pr-test-meta">' +
+        '<span class="pr-tm-name">반 ' + esc(clsCode()) + ' · 번호: _____ · 이름: <b>____________</b></span>' +
+        '<span>날짜: ' + esc(fmtDateDot(new Date())) + '</span>' +
+        '<span class="pr-tm-score">점수: ________ / ' + n + '</span>' +
+      '</div>' +
+      '<div class="pr-test-sub">우리반 공통 오답 위주(' + classWrongCnt + '문제 반영) · ' + esc(modeTxt) + ' · ' + n + '문제 · 난이도 ' + esc(diffTxt) + '</div>' +
+    '</header>' +
+    '<div class="pr-questions">' + body + '</div>' +
+    '<footer class="pr-test-foot"><span>세종대왕의 우리말 맞춤법 · 빈칸에 알맞은 말을 고르거나 써 보세요.</span><span>' + esc(fmtDateDot(new Date())) + '</span></footer>' +
+  '</section>';
+}
 function answerSheetHTML(st, items, opts) {
   opts = opts || {};
   var modeTxt = opts.mode === 'choice' ? '빈칸 고르기' : (opts.mode === 'write' ? '직접 쓰기' : '혼합(빈칸 + 쓰기)');
+  var isCommon = !st || st.key === '__class__';
+  var whoHTML = isCommon
+    ? '<span class="pr-tm-name"><b>우리반 공통 테스트지</b> (반 ' + esc(clsCode()) + ')</span>'
+    : '<span class="pr-tm-name">' + gradeLabel(st.grade) + ' ' + (st.num ? esc(st.num) + '번 ' : '') + '<b>' + esc(st.name) + '</b></span>';
   var rows = items.map(function (q) {
     return '<tr><td class="pr-ans-no">' + q.no + '</td>' +
       '<td class="pr-ans-word"><b>' + esc(q.item.correct) + '</b> <s>' + esc(q.item.wrong) + '</s></td>' +
@@ -6585,11 +6703,11 @@ function answerSheetHTML(st, items, opts) {
       '<td>' + esc(sourceTagLabel(q.sourceTag)) + '</td>' +
       '<td class="pr-ans-tip">' + esc(q.item.tip) + '</td></tr>';
   }).join('');
-  return '<section class="pr-page pr-answer" data-answer-key="' + esc(st.key) + '">' +
+  return '<section class="pr-page pr-answer" data-answer-key="' + esc(isCommon ? '__class__' : st.key) + '">' +
     '<header class="pr-test-head pr-answer-head">' +
       '<div class="pr-test-title"><span class="pr-brand-ico" aria-hidden="true">🔑</span><h1>정답 · 해설지 <small>(교사용)</small></h1></div>' +
       '<div class="pr-test-meta">' +
-        '<span class="pr-tm-name">' + gradeLabel(st.grade) + ' ' + (st.num ? esc(st.num) + '번 ' : '') + '<b>' + esc(st.name) + '</b></span>' +
+        whoHTML +
         '<span>' + esc(modeTxt) + ' · ' + items.length + '문제</span>' +
       '</div>' +
     '</header>' +
@@ -6601,6 +6719,12 @@ function buildPrintHTML(state) {
   var keys = state.keys || [];
   var opts = state.opts || {};
   var pages = [], answerPages = [];
+  if (state.kind === 'common-test') {
+    var cItems = buildClassCommonTestItems(opts);
+    pages.push(commonTestSheetHTML(cItems, opts));
+    if (opts.answers !== false) answerPages.push(answerSheetHTML({ key: '__class__' }, cItems, opts));
+    return pages.concat(answerPages).join('');
+  }
   var isReport = state.kind === 'report' || state.kind === 'bulk-report';
   keys.forEach(function (sk) {
     var st = printStudentOf(sk);
@@ -6620,6 +6744,7 @@ function printTestOptsHTML(prefix, o) {
   var cs = o.countSel || '15';
   var mode = o.mode || 'mixed';
   var diff = o.difficulty || 'easy';
+  var hm = HINT_MODE_LABELS[o.hintMode] ? o.hintMode : 'both';
   function opt(v, label, sel) { return '<option value="' + v + '"' + (String(sel) === String(v) ? ' selected' : '') + '>' + label + '</option>'; }
   return '<label class="pr-tf"><span>문항 수</span><select id="' + prefix + 'Count" aria-label="문항 수">' +
       opt('10', '10문제', cs) + opt('15', '15문제', cs) + opt('20', '20문제', cs) + opt('custom', '직접 입력', cs) + '</select></label>' +
@@ -6629,6 +6754,8 @@ function printTestOptsHTML(prefix, o) {
       opt('mixed', '혼합(빈칸 + 쓰기)', mode) + opt('choice', '빈칸 고르기', mode) + opt('write', '직접 쓰기', mode) + '</select></label>' +
     '<label class="pr-tf"><span>난이도 (다 맞은 학생용)</span><select id="' + prefix + 'Difficulty" aria-label="난이도">' +
       opt('easy', DIFFICULTY_LABELS.easy, diff) + opt('normal', DIFFICULTY_LABELS.normal, diff) + opt('hard', DIFFICULTY_LABELS.hard, diff) + opt('all', DIFFICULTY_LABELS.all, diff) + '</select></label>' +
+    '<label class="pr-tf"><span>쓰기 힌트</span><select id="' + prefix + 'HintMode" aria-label="쓰기 힌트">' +
+      opt('both', HINT_MODE_LABELS.both, hm) + opt('chosung', HINT_MODE_LABELS.chosung, hm) + opt('meaning', HINT_MODE_LABELS.meaning, hm) + opt('none', HINT_MODE_LABELS.none, hm) + '</select></label>' +
     '<label class="inline-check pr-tc"><input type="checkbox" id="' + prefix + 'SourceTag"' + (o.sourceTag !== false ? ' checked' : '') + '> <span>문제 출처 태그 표시</span></label>' +
     '<label class="inline-check pr-tc"><input type="checkbox" id="' + prefix + 'Answers"' + (o.answers !== false ? ' checked' : '') + '> <span>교사용 정답·해설지 함께 출력</span></label>';
 }
@@ -6639,7 +6766,7 @@ function bindPrintTestOpts(prefix, onChange) {
     if (cs && cw) cw.hidden = (cs.value !== 'custom');
     if (onChange) onChange();
   }
-  ['Count', 'CustomCount', 'Mode', 'Difficulty', 'SourceTag', 'Answers'].forEach(function (suf) {
+  ['Count', 'CustomCount', 'Mode', 'Difficulty', 'HintMode', 'SourceTag', 'Answers'].forEach(function (suf) {
     var el = document.getElementById(prefix + suf);
     if (!el) return;
     el.addEventListener('change', fire);
@@ -6653,6 +6780,7 @@ function readPrintTestOpts(prefix, base) {
   var cc = getEl('CustomCount'); if (cc && cc.value !== '' && cc.value != null) o.customCount = clampInt(cc.value, 1, 40, o.customCount);
   var md = getEl('Mode'); if (md && md.value) o.mode = md.value;
   var df = getEl('Difficulty'); if (df && df.value) o.difficulty = df.value;
+  var hm = getEl('HintMode'); if (hm && HINT_MODE_LABELS[hm.value]) o.hintMode = hm.value;
   var stg = getEl('SourceTag'); if (stg) o.sourceTag = !!stg.checked;
   var ans = getEl('Answers'); if (ans) o.answers = !!ans.checked;
   o.count = printOptsCount(o);
@@ -6661,7 +6789,8 @@ function readPrintTestOpts(prefix, base) {
 function printOptsSummaryText(o) {
   var p = copyPrintOpts(o);
   return p.count + '문제 · ' + (p.mode === 'mixed' ? '혼합(빈칸+쓰기)' : (p.mode === 'choice' ? '빈칸 고르기' : '직접 쓰기')) +
-    ' · ' + DIFFICULTY_LABELS[p.difficulty] + ' · 출처 태그 ' + (p.sourceTag ? '표시' : '숨김') + ' · 정답지 ' + (p.answers ? '포함' : '제외');
+    ' · ' + DIFFICULTY_LABELS[p.difficulty] + ' · 힌트 ' + (HINT_MODE_LABELS[p.hintMode] || '초성 + 뜻 힌트') +
+    ' · 출처 태그 ' + (p.sourceTag ? '표시' : '숨김') + ' · 정답지 ' + (p.answers ? '포함' : '제외');
 }
 function updatePrintTabSummary() {
   var el = $('#prOptSummary');
@@ -6695,7 +6824,7 @@ function renderPrintTab() {
     bindPrintTestOpts('pr', function () {
       var n = readPrintTestOpts('pr', printOpts);
       printOpts.countSel = n.countSel; printOpts.customCount = n.customCount; printOpts.mode = n.mode;
-      printOpts.difficulty = n.difficulty; printOpts.sourceTag = n.sourceTag; printOpts.answers = n.answers;
+      printOpts.difficulty = n.difficulty; printOpts.hintMode = n.hintMode; printOpts.sourceTag = n.sourceTag; printOpts.answers = n.answers;
       savePrintOpts();
       updatePrintTabSummary();
     });
@@ -6708,8 +6837,12 @@ function updatePrintRoot(html) {
   if (root) root.innerHTML = html || '';
 }
 function openPrintPreview(kind, keys) {
-  keys = (keys || []).filter(function (k) { return !!printStudentOf(k); });
-  if (!keys.length) { toast('출력할 학생이 없어요. 먼저 학생 명단을 등록해 주세요.'); return; }
+  if (kind !== 'common-test') {
+    keys = (keys || []).filter(function (k) { return !!printStudentOf(k); });
+    if (!keys.length) { toast('출력할 학생이 없어요. 먼저 학생 명단을 등록해 주세요.'); return; }
+  } else {
+    keys = ['__class__'];
+  }
   var opts = copyPrintOpts(printOpts);
   opts.count = printOptsCount(opts);
   var state = { kind: kind, keys: keys.slice(), opts: opts, note: printOpts.teacherNote || '' };
@@ -6717,6 +6850,7 @@ function openPrintPreview(kind, keys) {
   var isReport = kind === 'report' || kind === 'bulk-report';
   var title = kind === 'report' ? '📄 맞춤법 성장 리포트 미리보기'
     : kind === 'bulk-report' ? '📄 우리반 전체 성장 리포트 미리보기 (' + keys.length + '명)'
+    : kind === 'common-test' ? '🏫 우리반 공통 테스트지 미리보기'
     : kind === 'test' ? '📝 맞춤 테스트지 미리보기'
     : '📝 우리반 전체 맞춤 테스트지 미리보기 (' + keys.length + '명)';
   var html = buildPrintHTML(state);
@@ -6753,7 +6887,7 @@ function openPrintPreview(kind, keys) {
       var newOpts = readPrintTestOpts('pv', state.opts);
       state.opts = newOpts;
       printOpts.countSel = newOpts.countSel; printOpts.customCount = newOpts.customCount; printOpts.mode = newOpts.mode;
-      printOpts.difficulty = newOpts.difficulty; printOpts.sourceTag = newOpts.sourceTag; printOpts.answers = newOpts.answers;
+      printOpts.difficulty = newOpts.difficulty; printOpts.hintMode = newOpts.hintMode; printOpts.sourceTag = newOpts.sourceTag; printOpts.answers = newOpts.answers;
       savePrintOpts();
       updatePrintTabSummary();
       rerender();
@@ -7017,6 +7151,10 @@ function bindEvents() {
     var list = printClassStudents();
     if (!list.length) { toast('출력할 학생이 없어요. 먼저 학생 명단을 등록해 주세요.'); return; }
     openPrintPreview('bulk-test', list.map(function (s) { return s.key; }));
+  });
+  var btnCommonTst = $('#btnPrintCommonTest');
+  if (btnCommonTst) btnCommonTst.addEventListener('click', function () {
+    openPrintPreview('common-test', ['__class__']);
   });
 
   /* 교사 우리말 과거시험 */
