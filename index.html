@@ -6132,7 +6132,7 @@ var printOpts = (function () {
     customCount: clampInt(saved.customCount, 1, 40, 12),
     mode: (saved.mode === 'choice' || saved.mode === 'write' || saved.mode === 'mixed') ? saved.mode : 'mixed',
     difficulty: DIFFICULTY_LABELS[saved.difficulty] ? saved.difficulty : 'easy',
-    hintMode: HINT_MODE_LABELS[saved.hintMode] ? saved.hintMode : 'both',
+    hintMode: (saved.hintMode && HINT_MODE_LABELS[saved.hintMode]) ? saved.hintMode : 'chosung',
     sourceTag: saved.sourceTag !== false,
     answers: saved.answers !== false,
     teacherNote: String(saved.teacherNote || '').slice(0, 120)
@@ -6145,7 +6145,7 @@ function copyPrintOpts(o) {
     customCount: clampInt(o.customCount, 1, 40, 12),
     mode: (o.mode === 'choice' || o.mode === 'write' || o.mode === 'mixed') ? o.mode : 'mixed',
     difficulty: DIFFICULTY_LABELS[o.difficulty] ? o.difficulty : 'easy',
-    hintMode: HINT_MODE_LABELS[o.hintMode] ? o.hintMode : 'both',
+    hintMode: (o.hintMode && HINT_MODE_LABELS[o.hintMode]) ? o.hintMode : 'chosung',
     sourceTag: o.sourceTag !== false,
     answers: o.answers !== false,
     teacherNote: String(o.teacherNote || '').slice(0, 120),
@@ -6566,21 +6566,21 @@ function printMeaningHint(it) {
   var raw = String(it.explanation || '').trim();
   if (!raw) return '';
   var parts = (raw.match(/[^.?!]+[.?!]*/g) || [raw]).map(function (p) { return p.trim(); }).filter(Boolean);
+  /* 철자·활용·결합 방식('뭐'에 '-예요'가 붙으면, '줄어든 말', '변한 말' 등)이 들어간 문장은 제외 */
+  var badRe = /틀린\s*말|틀려요|맞아요|안\s*돼요|소리\s*나는\s*대로|들려도|들리지만|붙으면|붙여|붙인|줄인|줄어서|줄어든|변한|어미|받침|표기|써요|쓰는|쓰면|쓰고|적어요|적는|읽어요|발음|구분|헷갈|원래/;
   var good = parts.filter(function (p) {
-    if (/틀린\s*말|틀려요|맞아요|안\s*돼요|소리\s*나는\s*대로|들려도|들리지만/.test(p)) return false;
+    if (badRe.test(p)) return false;
+    if (/'[^']{1,6}'/.test(p)) return false; /* 인용된 형태소/단어 조각이 있는 문장 제외 */
     return true;
   });
-  var picked = (good.length ? good[0] : (parts[0] || raw));
-  var masked = maskWordInHint(picked, it);
-  if (!masked || /^□□/.test(masked) && masked.replace(/[□\s.,은는이가을를와과도로요예요이에요]/g, '').length < 2) {
-    var alt = good.length > 1 ? maskWordInHint(good[1], it) : maskWordInHint(it.tip || raw, it);
-    if (alt) masked = alt;
-  }
+  if (!good.length) return '';
+  var masked = maskWordInHint(good[0], it);
+  if (!masked || /□□/.test(masked)) return '';
   return masked.replace(/[.!?]+$/, '').trim();
 }
 function printHintHTML(it, opts) {
   opts = opts || {};
-  var hm = HINT_MODE_LABELS[opts.hintMode] ? opts.hintMode : 'both';
+  var hm = HINT_MODE_LABELS[opts.hintMode] ? opts.hintMode : 'chosung';
   if (hm === 'none' || !it) return '';
   var chunks = [];
   if (hm === 'both' || hm === 'chosung') {
@@ -6590,7 +6590,7 @@ function printHintHTML(it, opts) {
   }
   if (hm === 'both' || hm === 'meaning') {
     var mn = printMeaningHint(it);
-    if (mn) chunks.push('뜻 힌트: ' + esc(mn));
+    if (mn) chunks.push('뜻: ' + esc(mn));
   }
   if (!chunks.length) return '';
   return '<div class="pr-q-hint">💡 ' + chunks.join('<span class="pr-q-hint-sep">·</span>') + '</div>';
@@ -6744,7 +6744,7 @@ function printTestOptsHTML(prefix, o) {
   var cs = o.countSel || '15';
   var mode = o.mode || 'mixed';
   var diff = o.difficulty || 'easy';
-  var hm = HINT_MODE_LABELS[o.hintMode] ? o.hintMode : 'both';
+  var hm = HINT_MODE_LABELS[o.hintMode] ? o.hintMode : 'chosung';
   function opt(v, label, sel) { return '<option value="' + v + '"' + (String(sel) === String(v) ? ' selected' : '') + '>' + label + '</option>'; }
   return '<label class="pr-tf"><span>문항 수</span><select id="' + prefix + 'Count" aria-label="문항 수">' +
       opt('10', '10문제', cs) + opt('15', '15문제', cs) + opt('20', '20문제', cs) + opt('custom', '직접 입력', cs) + '</select></label>' +
@@ -6789,7 +6789,7 @@ function readPrintTestOpts(prefix, base) {
 function printOptsSummaryText(o) {
   var p = copyPrintOpts(o);
   return p.count + '문제 · ' + (p.mode === 'mixed' ? '혼합(빈칸+쓰기)' : (p.mode === 'choice' ? '빈칸 고르기' : '직접 쓰기')) +
-    ' · ' + DIFFICULTY_LABELS[p.difficulty] + ' · 힌트 ' + (HINT_MODE_LABELS[p.hintMode] || '초성 + 뜻 힌트') +
+    ' · ' + DIFFICULTY_LABELS[p.difficulty] + ' · 힌트 ' + (HINT_MODE_LABELS[p.hintMode] || '초성만') +
     ' · 출처 태그 ' + (p.sourceTag ? '표시' : '숨김') + ' · 정답지 ' + (p.answers ? '포함' : '제외');
 }
 function updatePrintTabSummary() {
